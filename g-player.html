@@ -11,7 +11,29 @@
 <button onclick="let x=document.getElementById('vid');x.paused?x.play():x.pause()">⏯ Pause</button>
 <button onclick="document.getElementById('vid').currentTime+=10">10s ⏩</button>
 <div class="card"><h3>🌐 Language Converter</h3>
-<p>वीडियो / माइक भाषा</p><select id="from"><option value="hi-IN">Hindi</option><option value="en-US">English</option><option value="bn-IN">Bengali</option><option value="mr-IN">Marathi</option><option value="ta-IN">Tamil</option></select>
+<p>वीडियो / माइक भाषा</p><select id="from">
+<option>Hindi</option>
+<option>English</option>
+<option>Bengali</option>
+<option>Tamil</option>
+<option>Telugu</option>
+<option>Marathi</option>
+<option>Gujarati</option>
+<option>Punjabi</option>
+<option>Urdu</option>
+<option>Kannada</option>
+<option>Malayalam</option>
+<option>Odia</option>
+<option>Assamese</option>
+<option>Spanish</option>
+<option>French</option>
+<option>German</option>
+<option>Japanese</option>
+<option>Korean</option>
+<option>Chinese</option>
+<option>Russian</option>
+<option>Arabic</option>
+</select>
 <p>अनुवाद भाषा</p><select id="to"><option value="hi">Hindi</option><option value="en">English</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select><br>
 <button onclick="startListen()">🎤 वीडियो से सुनें (AI)</button>
 <p id="txt" style="background:#0f172a;padding:10px;border-radius:10px">यहाँ अनुवाद आएगा...</p></div><button onclick="bol3()">🔊 अनुवाद बोलकर सुनें</button>
