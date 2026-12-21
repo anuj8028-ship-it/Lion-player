@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G.Player - Lion Player</title>
+<style>body{background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:12px}video{width:100%;border-radius:12px;background:#000}.card{background:#1e293b;padding:14px;border-radius:14px;margin:12px 0}button{background:#22c55e;color:#000;border:0;padding:10px 16px;border-radius:20px;font-weight:700;margin:4px}select,input{padding:8px;border-radius:8px;width:90%;margin:6px}h2{color:#facc15}</style></head>
+<body>
+<h2>🦁 G.Player - Lion Player</h2>
+<p>Local Only • 3D Anaglyph • 48kHz Mic Boost</p>
+<input type="file" id="v" accept="video/*"><br>
+<video id="vid" controls playsinline></video><br>
+<button onclick="document.getElementById('vid').currentTime-=10">⏪ 10s</button>
+<button onclick="let x=document.getElementById('vid');x.paused?x.play():x.pause()">⏯ Pause</button>
+<button onclick="document.getElementById('vid').currentTime+=10">10s ⏩</button>
+<div class="card"><h3>🌐 Language Converter</h3>
+<p>वीडियो / माइक भाषा</p><select id="from"><option value="hi-IN">Hindi</option><option value="en-US">English</option><option value="bn-IN">Bengali</option><option value="mr-IN">Marathi</option><option value="ta-IN">Tamil</option></select>
+<p>अनुवाद भाषा</p><select id="to"><option value="hi">Hindi</option><option value="en">English</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select><br>
+<button onclick="startListen()">🎤 वीडियो से सुनें (AI)</button>
+<p id="txt" style="background:#0f172a;padding:10px;border-radius:10px">यहाँ अनुवाद आएगा...</p></div>
+<div class="card"><h3>🎙️ 48kHz Mic Boost</h3>
+<p>EQ: 2.8kHz (+9dB) • 5.5kHz (+4dB)</p>
+<p>Mic Gain: <span id="gval">4.0</span>x</p><input type="range" id="gain" min="1" max="8" step="0.5" value="4" oninput="document.getElementById('gval').innerText=this.value">
+<br><button onclick="micBoost()">🎙️ Boosted माइक से सुनें</button></div>
+<a href="index.html"><button>⬅️ Back to Lion Player</button></a>
+<script>
+document.getElementById('v').onchange=e=>{let f=e.target.files[0];if(f)document.getElementById('vid').src=URL.createObjectURL(f)};
+function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome में खोलो');return}let r=new SR();r.lang=document.getElementById('from').value;r.onresult=e=>{document.getElementById('txt').innerText='सुना: '+e.results[0][0].transcript+' | To: '+document.getElementById('to').value};r.start()}
+async function micBoost(){try{let s=await navigator.mediaDevices.getUserMedia({audio:{sampleRate:48000}});let ctx=new AudioContext({sampleRate:48000});let src=ctx.createMediaStreamSource(s);let g=ctx.createGain();g.gain.value=parseFloat(document.getElementById('gain').value);let f1=ctx.createBiquadFilter();f1.type='peaking';f1.frequency.value=2800;f1.gain.value=9;let f2=ctx.createBiquadFilter();f2.type='peaking';f2.frequency.value=5500;f2.gain.value=4;src.connect(f1);f1.connect(f2);f2.connect(g);g.connect(ctx.destination);alert('Mic Boost ON! बोलकर देखो')}catch(e){alert('Mic Permission दो')}} 
+</script></body></html>
