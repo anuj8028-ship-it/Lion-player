@@ -39,10 +39,8 @@ input[type=range]{width:100%}
 <script>
 let mp={"Hindi":"hi","English":"en","Tamil":"ta","Telugu":"te","Malayalam":"ml","Kannada":"kn","Assamese":"as","Bengali":"bn","Gujarati":"gu","Nepali":"ne","Arabic":"ar","French":"fr","Spanish":"es","Marathi":"mr","Punjabi":"pa","Urdu":"ur","Odia":"or","Chinese":"zh","Japanese":"ja","Korean":"ko","German":"de","Russian":"ru"};
 let lastText="",lastLang="hi";
-let audioCtx=null, gainNode=null, srcNode=null;
-document.getElementById('vid').onchange=function(e){let f=e.target.files[0];if(!f)return;let v=document.getElementById('v');v.src=URL.createObjectURL(f);v.play();try{setupBoost(v)}catch(e){}};
-function setupBoost(v){if(audioCtx)return;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();srcNode=audioCtx.createMediaElementSource(v);gainNode=audioCtx.createGain();gainNode.gain.value=1;srcNode.connect(gainNode);gainNode.connect(audioCtx.destination)}catch(e){}}
-function setVol(p){document.getElementById('volT').innerText=p+"%";if(gainNode)gainNode.gain.value=p/100;document.getElementById('v').volume=1}
+document.getElementById('vid').onchange=function(e){let f=e.target.files[0];if(!f)return;let v=document.getElementById('v');v.src=URL.createObjectURL(f);v.load();};
+function setVol(p){document.getElementById('volT').innerText=p+"%";document.getElementById('v').volume=1}
 function toBhojpuri(t){let m={"कैसे हो":"कइसे बाड़ा","कैसा है":"कइसा बा","कहाँ हो":"कहाँ बाड़ा","क्या कर रहे हो":"का करत बाड़ा","बहुत अच्छा":"बहुत बढ़िया","धन्यवाद":"धन्यवाद बा","नमस्ते":"प्रणाम","कहाँ जा रहे हो":"कहाँ जात बाड़ा","क्या हाल है":"का हाल बा"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
 function toHaryanvi(t){let m={"कैसे हो":"किसा सै","कैसा है":"किसा सै","कहाँ हो":"कड़े सै","क्या कर रहे हो":"के कर रहया सै","बहुत अच्छा":"घणा बढ़िया","धन्यवाद":"धन्यवाद सै","नमस्ते":"राम राम","कहाँ जा रहे हो":"कड़े जा रहया सै","क्या हाल है":"के हाल सै"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
 async function doTrans(s){let toV=document.getElementById('to').value;let f=mp[document.getElementById('from').value]||'hi';let target=(toV=="Bhojpuri"||toV=="Haryanvi")?"hi":mp[toV]||'hi';let d=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(s)+"&langpair="+f+"|"+target).then(r=>r.json()).catch(()=>null);let a=d&&d.responseData?d.responseData.translatedText:s;if(toV=="Bhojpuri")a=toBhojpuri(a);if(toV=="Haryanvi")a=toHaryanvi(a);lastText=a;lastLang=(toV=="English")?"en":"hi";document.getElementById('txt').innerHTML="<b>सुना:</b> "+s+"<br><b>अनुवाद ("+toV+"):</b> "+a;return a}
