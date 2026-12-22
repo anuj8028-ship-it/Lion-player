@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G Player</title></head><body style="font-family:sans-serif;text-align:center;padding:15px">
+<h2>🎬 G Player</h2>
+<select id="from"><option>Hindi</option><option>English</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Gujarati</option><option>Punjabi</option><option>Urdu</option><option>Kannada</option><option>Malayalam</option><option>Odia</option><option>Assamese</option><option>Spanish</option><option>French</option><option>German</option><option>Japanese</option><option>Korean</option><option>Chinese</option><option>Russian</option><option>Arabic</option></select>
+<select id="to"><option>English</option><option>Hindi</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Gujarati</option><option>Punjabi</option><option>Urdu</option><option>Kannada</option><option>Malayalam</option><option>Odia</option><option>Assamese</option><option>Spanish</option><option>French</option><option>German</option><option>Japanese</option><option>Korean</option><option>Chinese</option><option>Russian</option><option>Arabic</option></select>
+<br><br>
+<input type="file" id="vid" accept="video/*"><br><br>
+<video id="v" width="100%" controls></video><br><br>
+<button onclick="startListen()" style="padding:12px;background:#4CAF50;color:white;border:none;border-radius:8px">🎤 वीडियो से सुनें (AI)</button>
+<button onclick="bol3()" style="padding:12px;background:#2196F3;color:white;border:none;border-radius:8px">🔊 बोलकर सुनें</button>
+<p id="txt">यहाँ अनुवाद आएगा...</p>
+<script>
+let mp={"Hindi":"hi","English":"en","Bengali":"bn","Tamil":"ta","Telugu":"te","Marathi":"mr","Gujarati":"gu","Punjabi":"pa","Urdu":"ur","Kannada":"kn","Malayalam":"ml","Odia":"or","Assamese":"as","Spanish":"es","French":"fr","German":"de","Japanese":"ja","Korean":"ko","Chinese":"zh","Russian":"ru","Arabic":"ar"};
+document.getElementById('vid').onchange=function(e){let f=e.target.files[0];if(f){document.getElementById('v').src=URL.createObjectURL(f);document.getElementById('v').play()}};
+async function doTrans(s){let to=mp[document.getElementById('to').value]||'en';let f=mp[document.getElementById('from').value]||'hi';let d=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(s)+"&langpair="+f+"|"+to).then(r=>r.json());let a=d.responseData.translatedText;document.getElementById('txt').innerText="सुना: "+s+" | अनुवाद: "+a;return {a:a,to:to}};
+function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Chrome में खोलो");return}let r=new SR();r.lang=mp[document.getElementById('from').value]||'hi';r.onresult=async function(e){let s=e.results[0][0].transcript;let o=await doTrans(s);let u=new SpeechSynthesisUtterance(o.a);u.lang=o.to;speechSynthesis.cancel();speechSynthesis.speak(u)};r.start()};
+async function bol3(){let t=document.getElementById('txt').innerText;let s=t.replace("सुना: ","").split(" | ")[0].trim();if(!s||s=="यहाँ अनुवाद आएगा..."){alert("पहले वीडियो से सुनें दबाओ");return}let o=await doTrans(s);let u=new SpeechSynthesisUtterance(o.a);u.lang=o.to;speechSynthesis.cancel();speechSynthesis.speak(u)}
+</script></body></html>
