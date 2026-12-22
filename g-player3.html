@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lion Converter - Local Video Language Converter</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0f0f12;color:#fff;min-height:100vh}
+.top{padding:16px 14px 10px;text-align:center;background:linear-gradient(135deg,#ff6a00,#ff2d55)}
+.top h1{margin:0;font-size:26px;letter-spacing:.5px}.top p{margin:4px 0 0;opacity:.9;font-size:13px}
+.card{margin:12px;background:#1a1a20;border:1px solid #2a2a33;border-radius:16px;padding:14px}
+label{font-size:12px;color:#aaa}.row{display:flex;gap:10px}.col{flex:1}
+select,textarea{width:100%;background:#111118;color:#fff;border:1px solid #333;border-radius:10px;padding:12px;font-size:15px;outline:none}
+textarea{resize:vertical;min-height:70px;margin-top:8px}
+video{width:100%;border-radius:14px;background:#000;max-height:320px}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;margin-top:10px}
+.b1{background:#ff6a00}.b2{background:#1e88ff}.b3{background:#00b894}.b4{background:#7c4dff}
+.out{background:#111118;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;min-height:64px;line-height:1.6;font-size:15px}
+.small{font-size:12px;color:#999;text-align:center;margin:10px}.pill{display:inline-block;background:#222;padding:4px 8px;border-radius:20px;font-size:11px;margin:2px}
+input[type=range]{width:100%}
+</style></head><body>
+<div class="top"><h1>🦁 LION CONVERTER</h1><p>Local Video Language Converter • HDR • All Format</p></div>
+
+<div class="card">
+<div class="row"><div class="col"><label>🎧 सुनने वाली भाषा</label>
+<select id="from"><option>Hindi</option><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Assamese</option><option>Bengali</option><option>Gujarati</option><option>Nepali</option><option>Arabic</option><option>French</option><option>Spanish</option><option>Marathi</option><option>Punjabi</option><option>Urdu</option><option>Odia</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>German</option><option>Russian</option></select></div>
+<div class="col"><label>🔊 बोलने वाली भाषा</label>
+<select id="to"><option>Hindi</option><option>English</option><option>Bhojpuri</option><option>Haryanvi</option></select></div></div>
+
+<label style="display:block;margin-top:12px">✍️ यहाँ लिखो</label>
+<textarea id="mytext" placeholder="जैसे - कैसे हो? / How are you?"></textarea>
+<button class="btn b1" onclick="typeTrans()">✍️ लिखे हुए का अनुवाद + बोलो</button>
+
+<label style="display:block;margin-top:14px">🎬 Video चुनो (MP4 / MKV / WEBM / MOV • HDR)</label>
+<input type="file" id="vid" accept="video/*" style="margin-top:8px">
+<video id="v" controls playsinline style="margin-top:10px"></video>
+<div class="row" style="margin-top:8px"><div class="col"><label>🔊 Volume Booster (धीमी आवाज के लिए)</label><input type="range" id="vol" min="1" max="300" value="100" oninput="setVol(this.value)"><span id="volT">100%</span></div></div>
+<button class="btn b2" onclick="startListen()">🎤 Video की आवाज सुनो + अनुवाद करो</button>
+<button class="btn b3" onclick="speakAgain()">🔊 फिर से बोलकर सुनाओ</button>
+<button class="btn b4" onclick="micSpeak()">🎙️ मैं बोलूँगा - तुम अनुवाद करो</button>
+<div class="out" id="txt">यहाँ अनुवाद आएगा...</div>
+<div style="text-align:center;margin-top:8px"><span class="pill">⚡ Fast</span><span class="pill">📱 Mobile Friendly</span><span class="pill">🔒 100% Local File</span></div>
+</div>
+<p class="small">Tip: Video की धीमी आवाज के लिए Volume 200% करो + फोन को Speaker के पास रखो। Bhojpuri / Haryanvi Hindi आवाज में बोलेगी।</p>
+<script>
+let mp={"Hindi":"hi","English":"en","Tamil":"ta","Telugu":"te","Malayalam":"ml","Kannada":"kn","Assamese":"as","Bengali":"bn","Gujarati":"gu","Nepali":"ne","Arabic":"ar","French":"fr","Spanish":"es","Marathi":"mr","Punjabi":"pa","Urdu":"ur","Odia":"or","Chinese":"zh","Japanese":"ja","Korean":"ko","German":"de","Russian":"ru"};
+let lastText="",lastLang="hi";
+let audioCtx=null, gainNode=null, srcNode=null;
+document.getElementById('vid').onchange=function(e){let f=e.target.files[0];if(!f)return;let v=document.getElementById('v');v.src=URL.createObjectURL(f);v.play();try{setupBoost(v)}catch(e){}};
+function setupBoost(v){if(audioCtx)return;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();srcNode=audioCtx.createMediaElementSource(v);gainNode=audioCtx.createGain();gainNode.gain.value=1;srcNode.connect(gainNode);gainNode.connect(audioCtx.destination)}catch(e){}}
+function setVol(p){document.getElementById('volT').innerText=p+"%";if(gainNode)gainNode.gain.value=p/100;document.getElementById('v').volume=1}
+function toBhojpuri(t){let m={"कैसे हो":"कइसे बाड़ा","कैसा है":"कइसा बा","कहाँ हो":"कहाँ बाड़ा","क्या कर रहे हो":"का करत बाड़ा","बहुत अच्छा":"बहुत बढ़िया","धन्यवाद":"धन्यवाद बा","नमस्ते":"प्रणाम","कहाँ जा रहे हो":"कहाँ जात बाड़ा","क्या हाल है":"का हाल बा"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
+function toHaryanvi(t){let m={"कैसे हो":"किसा सै","कैसा है":"किसा सै","कहाँ हो":"कड़े सै","क्या कर रहे हो":"के कर रहया सै","बहुत अच्छा":"घणा बढ़िया","धन्यवाद":"धन्यवाद सै","नमस्ते":"राम राम","कहाँ जा रहे हो":"कड़े जा रहया सै","क्या हाल है":"के हाल सै"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
+async function doTrans(s){let toV=document.getElementById('to').value;let f=mp[document.getElementById('from').value]||'hi';let target=(toV=="Bhojpuri"||toV=="Haryanvi")?"hi":mp[toV]||'hi';let d=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(s)+"&langpair="+f+"|"+target).then(r=>r.json()).catch(()=>null);let a=d&&d.responseData?d.responseData.translatedText:s;if(toV=="Bhojpuri")a=toBhojpuri(a);if(toV=="Haryanvi")a=toHaryanvi(a);lastText=a;lastLang=(toV=="English")?"en":"hi";document.getElementById('txt').innerHTML="<b>सुना:</b> "+s+"<br><b>अनुवाद ("+toV+"):</b> "+a;return a}
+async function typeTrans(){let s=document.getElementById('mytext').value.trim();if(!s){alert("पहले कुछ लिखो");return}let a=await doTrans(s);speak(a)}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang=lastLang;u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function speakAgain
