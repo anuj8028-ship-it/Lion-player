@@ -78,4 +78,4 @@ rec.onend=function(){if(listening){try{rec.start()}catch(e){}}};
 rec.onerror=function(){document.getElementById('txt').innerText="Mic Permission Allow करो"};
 rec.start()}
 function stopListen(){listening=false;if(rec)rec.stop();v.onended=null;document.getElementById('txt').innerText="⏹️ सुनना बंद हो गया - पूरा अनुवाद नीचे है";}
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script></body></html>
