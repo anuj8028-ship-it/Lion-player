@@ -45,4 +45,4 @@ async function typeTrans(){let s=document.getElementById('mytext').value.trim();
 function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang=lastLang;u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function speakAgain(){if(!lastText){alert("पहले अनुवाद करो");return}speak(lastText)}
 function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Chrome में खोलो");return}let r=new SR();r.lang=mp[document.getElementById('from').value]||'hi';document.getElementById('txt').innerText="🎧 सुन रहा हूँ... Video चलाओ...";r.onresult=async function(e){let s=e.results[0][0].transcript;let a=await doTrans(s);speak(a)};r.onerror=function(){document.getElementById('txt').innerText="Mic Permission Allow करो"};r.start()}
-</script></body></html>
+</script></body><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script></html>
