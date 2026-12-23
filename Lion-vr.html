@@ -5,8 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>लायन प्लेयर — 3D · VR Cardboard · Curved TV · AI Voice · HDR</title>
   <style>
-    :root {
-      --bg: #05070c;
+  #conv-panel{position:fixed;inset:0;background:#05070c;z-index:60;display:none;flex-direction:column}
+#conv-panel.open{display:flex}
+#conv-panel iframe{flex:1;width:100%;border:0;background:#fff}  :root {
+   </style> <script>
+document.addEventListener('DOMContentLoaded',()=>{
+let p=document.createElement('div');p.id='conv-panel';
+p.innerHTML='<button class="btn" onclick="document.getElementById(\'conv-panel\').classList.remove(\'open\')" style="margin:10px;">✕ बंद करें - Player पर वापस</button><iframe src="index.html"></iframe>';
+document.body.appendChild(p);
+let d=document.getElementById('settings-drawer');
+if(d){let s=document.createElement('div');s.className='drawer-section';s.innerHTML='<h3>🌐 भाषा Converter</h3><div class="pill-grid"><button class="btn btn-primary" onclick="document.getElementById(\'conv-panel\').classList.add(\'open\')">🌐 पूरा Converter खोलें</button></div>';d.appendChild(s);}
+});
+</script> <style> :root{--bg: #05070c;
       --glass-bg: rgba(255, 255, 255, 0.11);
       --glass-bg-hover: rgba(255, 255, 255, 0.22);
       --glass-panel: rgba(16, 22, 36, 0.62);
