@@ -2866,5 +2866,21 @@ setInterval(function(){
   });
 },400);
 </script>
+<!-- VIDEO UPAR -->
+<script>
+setInterval(function(){
+  var f=document.querySelector('iframe'),v=document.querySelector('video');
+  if(f&&v&&f.getBoundingClientRect().height>200){
+    v.style.position='fixed';
+    v.style.left='0';
+    v.style.top='52px';
+    v.style.width='100%';
+    v.style.height='32vh';
+    v.style.zIndex='600';
+    v.style.background='#000';
+    v.style.objectFit='contain';
+  }
+},400);
+</script>
 </body>
 </html>
