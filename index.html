@@ -79,4 +79,58 @@ rec.onend=function(){if(listening){try{rec.start()}catch(e){}}};
 rec.onerror=function(){document.getElementById('txt').innerText="Mic Permission Allow करो"};
 rec.start()}
 function stopListen(){listening=false;if(rec)rec.stop();v.onended=null;document.getElementById('txt').innerText="⏹️ सुनना बंद हो गया - पूरा अनुवाद नीचे है";}
-</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script><a href="Lion-vr.html" style="display:block;text-align:center;background:#f5b301;color:#000;padding:12px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px;">🦁 Lion Player खोलो</a></body></html>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script><a href="Lion-vr.html" style="display:block;text-align:center;background:#f5b301;color:#000;padding:12px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px;">🦁 Lion Player खोलो</a><!-- LION MODIFY 1: PLAYER MAIN + BOTTOM BUTTON + SETTINGS LANGUAGE -->
+<style>
+body{padding-bottom:86px!important}
+#lion-nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;display:flex;gap:8px;background:rgba(0,0,0,.88);border:2px solid #ff9800;border-radius:20px;padding:8px}
+#lion-nav button{flex:1;border:0;border-radius:14px;padding:13px 4px;font-weight:900;color:#fff;background:#333;font-size:15px}
+#lion-nav button.on{background:linear-gradient(90deg,#ff5722,#ff9800)}
+#lion-player,#lion-settings{background:#1e1e1e;border-radius:18px;padding:16px;margin:14px}
+#lion-player h2,#lion-settings h2{margin:0 0 12px;text-align:center}
+#lion-player video{width:100%;border-radius:14px;background:#000}
+#lion-player input{width:100%;padding:14px;border-radius:12px;background:#333;color:#fff}
+#lion-settings{display:none}
+#lion-settings select{width:100%;padding:12px;border-radius:10px;font-size:16px}
+</style>
+<script>
+(function(){
+  var top=document.querySelector('.top');
+  var card=document.querySelector('.card');
+  var v=document.getElementById('v');
+  var vid=document.getElementById('vid');
+  var from=document.getElementById('from');
+  if(!top||!card||!v||document.getElementById('lion-nav'))return;
+
+  /* Main पर LION PLAYER */
+  var player=document.createElement('div');player.id='lion-player';
+  player.innerHTML='<h2>🦁 LION PLAYER</h2>';
+  top.after(player);
+  player.appendChild(vid);player.appendChild(v);
+
+  /* Settings में भाषा वाले बटन */
+  var set=document.createElement('div');set.id='lion-settings';
+  set.innerHTML='<h2>⚙️ Settings</h2><p>🌐 भाषा बदलो</p>';
+  player.after(set);
+  if(from)set.appendChild(from.parentElement.parentElement);
+
+  /* Converter शुरू में छिपा */
+  card.style.display='none';
+
+  /* नीचे बटन वाली पट्टी */
+  var nav=document.createElement('div');nav.id='lion-nav';
+  nav.innerHTML='<button class="on">▶ Player</button><button>🔄 Converter</button><button>⚙️ Settings</button>';
+  document.body.appendChild(nav);
+  var btns=nav.querySelectorAll('button');
+  function show(n){
+    player.style.display=n===0?'block':'none';
+    card.style.display=n===1?'block':'none';
+    set.style.display=n===2?'block':'none';
+    btns.forEach(function(b,i){b.classList.toggle('on',i===n);});
+    window.scrollTo(0,0);
+  }
+  btns[0].onclick=function(){show(0);};
+  btns[1].onclick=function(){show(1);};
+  btns[2].onclick=function(){show(2);};
+})();
+</script>
+</body></html>
