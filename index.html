@@ -254,4 +254,28 @@ setTimeout(function(){
   }
 },1800);
 </script>
+<!-- SETTING CHHIPAO PAR VIDEO DIKHE -->
+<script>
+setTimeout(function(){
+  var btn=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Setting'));
+  var v=document.querySelector('video');
+  if(!btn||!v)return;
+  var jagah=document.createComment('video');
+  v.parentNode.insertBefore(jagah,v);
+  var chhipa=false;
+  btn.onclick=function(){
+    chhipa=!chhipa;
+    [...document.body.children].forEach(function(el){
+      if(el!==btn&&el.id!=='bhashaBox')el.style.opacity=chhipa?'0.08':'1';
+    });
+    if(chhipa){
+      document.body.appendChild(v);
+      v.style.cssText='position:fixed;top:200px;left:0;width:100%;z-index:9998;background:#000;opacity:1';
+    }else{
+      jagah.parentNode.insertBefore(v,jagah.nextSibling);
+      v.style.cssText='';
+    }
+  };
+},2200);
+</script>
 </body></html>
