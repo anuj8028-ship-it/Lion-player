@@ -133,4 +133,52 @@ body{padding-bottom:86px!important}
   btns[2].onclick=function(){show(2);};
 })();
 </script>
+<!-- LION MODIFY 2: SUNDAR PLAYER + BACK STEP BY STEP -->
+<style>
+#lion-pick{border:2px dashed #ff9800;border-radius:16px;padding:34px 12px;text-align:center;background:linear-gradient(180deg,#2b2b2b,#171717);cursor:pointer}
+#lion-pick .big{font-size:54px}
+#lion-pick b{display:block;font-size:20px;margin:8px 0 4px}
+#lion-pick span{color:#bbb}
+#lion-player input[type=file]{display:none!important}
+</style>
+<script>
+(function(){
+  var v=document.getElementById('v');
+  var vid=document.getElementById('vid');
+  var player=document.getElementById('lion-player');
+  var nav=document.getElementById('lion-nav');
+  if(!v||!vid||!player||!nav)return;
+
+  /* पीला वाला पुराना बटन छिपाओ */
+  document.querySelectorAll('a').forEach(function(a){
+    if(a.textContent.indexOf('Lion Player')>-1)a.style.display='none';
+  });
+
+  /* खाली डिब्बे की जगह सुंदर बटन */
+  var pick=document.createElement('div');pick.id='lion-pick';
+  pick.innerHTML='<div class="big">🦁</div><b>▶ Video चुनो</b><span>यहाँ दबाकर Video लगाओ</span>';
+  v.before(pick);
+  v.style.display='none';
+  pick.onclick=function(){vid.click();};
+  vid.addEventListener('change',function(){
+    if(vid.files&&vid.files.length){
+      pick.style.display='none';v.style.display='block';
+    }
+  });
+
+  /* Back Step by Step */
+  var btns=nav.querySelectorAll('button');
+  var backSe=false;
+  history.replaceState({lion:0},'');
+  btns.forEach(function(b,i){
+    b.addEventListener('click',function(){
+      if(!backSe)history.pushState({lion:i},'');
+    });
+  });
+  window.addEventListener('popstate',function(e){
+    var n=(e.state&&typeof e.state.lion==='number')?e.state.lion:0;
+    backSe=true;btns[n].click();backSe=false;
+  });
+})();
+</script>
 </body></html>
