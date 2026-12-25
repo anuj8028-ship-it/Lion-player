@@ -298,28 +298,27 @@ window.addEventListener('pagehide',sabBand);
 document.addEventListener('visibilitychange',function(){
   if(document.hidden)sabBand();
 });
-</script><!-- BACK KE DO STEP -->
+</script><!-- BACK KE TEEN STEP -->
 <script>
 var step=0;
 history.pushState({lion:1},'');
-document.addEventListener('play',function(){step=2;},true);
+document.addEventListener('play',function(){step=3;},true);
 window.addEventListener('popstate',function(){
   document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
   if(window.speechSynthesis)speechSynthesis.cancel();
-  if(step===2){
+  if(step===3){
+    step=2;
+    history.pushState({lion:1},'');
+    var f=document.querySelector('input[type=file]');
+    if(f)f.click();
+  }else if(step===2){
     step=1;
     history.pushState({lion:1},'');
-    var p=[...document.querySelectorAll('button,div,a')].find(function(el){
-      return el.textContent.trim()==='Player';
-    });
-    if(p)p.click();
-  }else if(step===1){
-    step=0;
-    history.pushState({lion:1},'');
-    window.scrollTo(0,0);
     var v=document.querySelector('video');
     if(v)v.style.display='none';
+    window.scrollTo(0,0);
   }else{
+    step=0;
     history.back();
   }
 });
