@@ -2830,5 +2830,25 @@ setInterval(function(){
   });
 },500);
 </script>
-</body>
+<<!-- ICON CONVERTER PAR CHHUPAO -->
+<script>
+setTimeout(function(){
+  document.querySelectorAll('img').forEach(function(e){
+    if(e.src.indexOf('IMG-20261225-WA0081')>-1&&e.style.position==='fixed')e.remove();
+  });
+  var i=document.createElement('img');
+  i.src='IMG-20261225-WA0081.webp';
+  i.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);width:2.8in;height:2.8in;object-fit:cover;border-radius:24px;z-index:999;pointer-events:none;background:#000';
+  document.body.appendChild(i);
+  setInterval(function(){
+    var v=document.querySelector('video'),f=false;
+    document.querySelectorAll('iframe').forEach(function(x){
+      var r=x.getBoundingClientRect();
+      if(r.height>300&&r.width>200)f=true;
+    });
+    i.style.display=((v&&!v.paused)||f)?'none':'block';
+  },300);
+},1200);
+</script>
+</body>>
 </html>
