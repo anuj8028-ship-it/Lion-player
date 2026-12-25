@@ -298,27 +298,31 @@ window.addEventListener('pagehide',sabBand);
 document.addEventListener('visibilitychange',function(){
   if(document.hidden)sabBand();
 });
-</script><!-- BACK KE TEEN STEP -->
+</script><!-- BACK FINAL -->
 <script>
 var step=0;
 history.pushState({lion:1},'');
 document.addEventListener('play',function(){step=3;},true);
+var patti=document.createElement('div');
+patti.innerHTML='🎬 VIDEO COLLECTION';
+patti.style.cssText='display:none;position:fixed;inset:0;z-index:99999;background:#000;color:#ffd700;font-size:34px;font-weight:bold;text-align:center;padding-top:45vh;';
+document.body.appendChild(patti);
+patti.onclick=function(){
+  patti.style.display='none';
+  var f=document.querySelector('input[type=file]');
+  if(f)f.click();
+};
 window.addEventListener('popstate',function(){
   document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
   if(window.speechSynthesis)speechSynthesis.cancel();
   if(step===3){
-    step=2;
-    history.pushState({lion:1},'');
-    var f=document.querySelector('input[type=file]');
-    if(f)f.click();
+    step=2;history.pushState({lion:1},'');
+    patti.style.display='block';
   }else if(step===2){
-    step=1;
-    history.pushState({lion:1},'');
-    var v=document.querySelector('video');
-    if(v)v.style.display='none';
-    window.scrollTo(0,0);
+    step=1;history.pushState({lion:1},'');
+    patti.style.display='none';
+    location.reload();
   }else{
-    step=0;
     history.back();
   }
 });
