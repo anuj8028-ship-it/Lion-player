@@ -2882,5 +2882,16 @@ setInterval(function(){
   }
 },400);
 </script>
+<!-- CONVERTER TRANSPARENT -->
+<script>
+setInterval(function(){
+  document.querySelectorAll('iframe').forEach(function(f){
+    f.style.background='transparent';
+    f.setAttribute('allowtransparency','true');
+    var p=f.parentElement;
+    while(p&&p!==document.body){p.style.background='transparent';p=p.parentElement;}
+  });
+},400);
+</script>
 </body>
 </html>
