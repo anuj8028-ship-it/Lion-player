@@ -2919,5 +2919,18 @@ setInterval(function(){
   });
 },500);
 </script>
+<!-- BACK DABATE HI AWAAZ BAND -->
+<script>
+function sabBand(){
+  document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
+  if(window.speechSynthesis)speechSynthesis.cancel();
+}
+window.addEventListener('popstate',sabBand);
+window.addEventListener('hashchange',sabBand);
+window.addEventListener('pagehide',sabBand);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)sabBand();
+});
+</script>
 </body>
 </html>
