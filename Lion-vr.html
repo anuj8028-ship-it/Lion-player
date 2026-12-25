@@ -2907,5 +2907,17 @@ setInterval(function(){
 <style>
 iframe{transform:none!important;top:52px!important;height:calc(100vh - 128px)!important}
 </style>
+<!-- NEECHE WALE BUTTON HAMESHA SAAF -->
+<script>
+setInterval(function(){
+  [...document.querySelectorAll('button,div,a')].forEach(function(el){
+    var t=el.textContent.trim();
+    if(['Player','Converter','Settings','Download'].includes(t)){
+      var x=el;
+      while(x&&x!==document.body){x.style.opacity='1';x=x.parentElement;}
+    }
+  });
+},500);
+</script>
 </body>
 </html>
