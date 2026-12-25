@@ -2787,5 +2787,23 @@ if(d){let s=document.createElement('div');s.className='drawer-section';s.innerHT
   lagao();setTimeout(lagao,800);setTimeout(lagao,2000);
 })();
 </script>
+<!-- LION PHOTO V2 -->
+<script>
+(function(){
+  var src='IMG-20261225-WA0081.webp';
+  function badlo(){
+    document.querySelectorAll('svg,img').forEach(function(e){
+      var r=e.getBoundingClientRect();
+      if(r.width>80&&r.top>100&&r.top<innerHeight*0.7&&!(e.src&&e.src.indexOf(src)>-1)){
+        var i=document.createElement('img');
+        i.src=src;
+        i.style.cssText='width:2in;height:2in;object-fit:contain;border-radius:24px;display:block;margin:auto';
+        e.replaceWith(i);
+      }
+    });
+  }
+  badlo();setTimeout(badlo,800);setTimeout(badlo,2000);
+})();
+</script>
 </body>
 </html>
