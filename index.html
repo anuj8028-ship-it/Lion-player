@@ -315,7 +315,7 @@ patti.onclick=function(){
 window.addEventListener('popstate',function(){if(document.fullscreenElement)document.exitFullscreen();
   document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
   if(window.speechSynthesis)speechSynthesis.cancel();
-  backGinti++;
+  backGinti++;if(!patti.isConnected)document.body.appendChild(patti);
   if(backGinti===1){
     history.pushState({lion:1},'');
     patti.style.display='block';
