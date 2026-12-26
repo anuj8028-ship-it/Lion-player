@@ -326,6 +326,12 @@ window.addEventListener('popstate',function(){
   }else{
     history.back();
   }
+});document.addEventListener('fullscreenchange',function(){
+  if(!document.fullscreenElement){
+    document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
+    backGinti=1;
+    patti.style.display='block';
+  }
 });
 </script>
 </body></html>
