@@ -313,10 +313,10 @@ patti.onclick=function(){
   if(f)f.click();
 };
 window.addEventListener('popstate',function(){alert('BACK CHALA');if(document.fullscreenElement)document.exitFullscreen();
-  document.querySelectorAll('video,audio').forEach(function(m){m.pause();});document.querySelectorAll('video,img').forEach(function(m){m.style.visibility='hidden';});
+  document.querySelectorAll('video,audio').forEach(function(m){m.pause();});document.querySelectorAll('video,img').forEach(function(m){m.style.visibility='hidden';});document.querySelectorAll('body>*').forEach(function(e){if(e!==patti)e.style.visibility='hidden';});
   if(window.speechSynthesis)speechSynthesis.cancel();
   backGinti++;if(!patti.isConnected)document.body.appendChild(patti);
-  if(backGinti===1){
+  if(backGinti>=1){
     history.pushState({lion:1},'');
     patti.style.display='block';
  }else if(backGinti===2){
