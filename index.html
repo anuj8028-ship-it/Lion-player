@@ -313,7 +313,7 @@ patti.onclick=function(){
   if(f)f.click();
 };
 window.addEventListener('popstate',function(){alert('BACK CHALA');if(document.fullscreenElement)document.exitFullscreen();
-  document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
+  document.querySelectorAll('video,audio').forEach(function(m){m.pause();});document.querySelectorAll('video,img').forEach(function(m){m.style.visibility='hidden';});
   if(window.speechSynthesis)speechSynthesis.cancel();
   backGinti++;if(!patti.isConnected)document.body.appendChild(patti);
   if(backGinti===1){
