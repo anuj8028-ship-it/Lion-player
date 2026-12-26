@@ -317,10 +317,10 @@ window.addEventListener('popstate',function(){alert('BACK CHALA');if(document.fu
   if(window.speechSynthesis)speechSynthesis.cancel();
   backGinti++;if(!patti.isConnected)document.body.appendChild(patti);
   if(backGinti>=1){
-    history.pushState({lion:1},'');
+   history.pushState({lion:1},'','#lion'+backGinti);
     patti.style.display='block';
  }else if(backGinti===2){
-  history.pushState({lion:1},'');
+ history.pushState({lion:1},'','#lion'+backGinti);
   patti.style.display='none';
   location.replace(location.pathname);
   }else{
