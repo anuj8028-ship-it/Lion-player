@@ -330,7 +330,7 @@ window.addEventListener('popstate',function(){alert('BACK CHALA');if(document.fu
   if(!document.fullscreenElement){
     document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
     backGinti=1;
-    patti.style.display='block';
+    patti.style.display='block';setTimeout(function(){document.querySelectorAll('body>*').forEach(function(e){if(e!==patti)e.style.visibility='hidden';});patti.style.display='block';},500);
   }
 });
 </script>
