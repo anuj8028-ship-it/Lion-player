@@ -319,10 +319,10 @@ window.addEventListener('popstate',function(){
   if(backGinti===1){
     history.pushState({lion:1},'');
     patti.style.display='block';
-  }else if(backGinti===2){
-    history.pushState({lion:1},'');
-    patti.style.display='none';
-    location.reload();
+ }else if(backGinti===2){
+  history.pushState({lion:1},'');
+  patti.style.display='none';
+  location.replace(location.pathname);
   }else{
     history.back();
   }
