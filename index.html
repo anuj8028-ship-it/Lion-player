@@ -312,7 +312,7 @@ patti.onclick=function(){
   var f=document.querySelector('input[type=file]');
   if(f)f.click();
 };
-window.addEventListener('popstate',function(){if(document.fullscreenElement)document.exitFullscreen();
+window.addEventListener('popstate',function(){alert('BACK CHALA');if(document.fullscreenElement)document.exitFullscreen();
   document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
   if(window.speechSynthesis)speechSynthesis.cancel();
   backGinti++;if(!patti.isConnected)document.body.appendChild(patti);
