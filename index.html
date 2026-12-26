@@ -333,5 +333,20 @@ window.addEventListener('popstate',function(){alert('BACK CHALA');if(document.fu
     patti.style.display='block';setTimeout(function(){document.querySelectorAll('body>*').forEach(function(e){if(e!==patti)e.style.display='none';});patti.style.display='block';},500);
   }
 });
+</script><script>
+(function(){
+var patti=document.createElement('div');
+patti.innerHTML='🏠 घर जाने के लिए यहाँ दबाओ';
+patti.style.cssText='display:none;position:fixed;inset:0;background:#000;color:#fff;font-size:24px;text-align:center;padding-top:45vh;z-index:2147483647;';
+document.body.appendChild(patti);
+patti.onclick=function(){location.href=location.pathname;};
+for(var i=0;i<20;i++){history.pushState({lion:i},'','#lion'+i);}
+window.addEventListener('popstate',function(e){
+e.stopImmediatePropagation();
+document.querySelectorAll('video').forEach(function(m){m.pause();});
+if(document.fullscreenElement){document.exitFullscreen();}
+patti.style.display='block';
+},true);
+})();
 </script>
 </body></html>
