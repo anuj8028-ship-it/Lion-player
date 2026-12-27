@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#05070c" />
+  <title>लायन प्लेयर — 3D · VR Cardboard · Curved TV · AI Voice · HDR</title><style>
   <title>लायन प्लेयर — 3D · VR Cardboard · Curved TV · AI Voice · HDR</title>
   <style>
 .lc-box{display:flex;flex-direction:column;gap:10px}
@@ -2975,54 +2978,115 @@ setInterval(function(){
 <style>
 iframe{transform:none!important;top:52px!important;height:calc(100vh - 128px)!important}
 </style>
-<!-- NEECHE WALE BUTTON HAMESHA SAAF -->
 <script>
-setInterval(function(){
-  [...document.querySelectorAll('button,div,a')].forEach(function(el){
-    var t=el.textContent.trim();
-    if(['Player','Converter','Settings','Download'].includes(t)){
-      var x=el;
-      while(x&&x!==document.body){x.style.opacity='1';x=x.parentElement;}
-    }
-  });
-},500);
-</script>
-<!-- BACK DABATE HI AWAAZ BAND -->
-<script>
-function sabBand(){
-  document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
-  if(window.speechSynthesis)speechSynthesis.cancel();
-}
-window.addEventListener('popstate',sabBand);
-window.addEventListener('hashchange',sabBand);
-window.addEventListener('pagehide',sabBand);
-document.addEventListener('visibilitychange',function(){
-  if(document.hidden)sabBand();
+document.addEventListener('DOMContentLoaded',()=>{
+let d=document.getElementById('settings-drawer'); if(!d)return;
+let s=document.createElement('div'); s.className='drawer-section';
+s.innerHTML=`<h3>🌐 भाषा Converter</h3><div class="lc-box">
+<label>🎧 सुनने वाली भाषा</label>
+<select id="lc-from"><option>Hindi</option><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Assamese</option><option>Bengali</option><option>Gujarati</option><option>Nepali</option><option>Arabic</option><option>French</option><option>Spanish</option><option>Marathi</option><option>Punjabi</option><option>Urdu</option></select>
+<label>🔊 बोलने वाली भाषा</label>
+<select id="lc-to"><option>English</option><option>Hindi</option><option>Bhojpuri</option><option>Haryanvi</option></select>
+<textarea id="lc-mytext" placeholder="यहाँ लिखो - कैसे हो?"></textarea>
+<button class="btn btn-primary" id="lc-type">✍️ लिखे हुए का अनुवाद + बोलो</button>
+<button class="btn" id="lc-full">🎬 पूरी Video का अनुवाद शुरू करो</button>
+<button class="btn" id="lc-listen">🎤 सिर्फ सुनो + अनुवाद करो</button>
+<button class="btn" id="lc-stop">⏹️ सुनना बंद करो</button>
+<button class="btn" id="lc-again">🔊 फिर से बोलकर सुनाओ</button>
+<button class="btn" id="lc-copy">📋 पूरा अनुवाद Copy करो</button>
+<div class="lc-out" id="lc-txt">यहाँ अनुवाद आएगा...</div>
+<div class="lc-out"><b>📜 पूरी Video का अनुवाद</b><br><span id="lc-fullText"></span></div>
+</div>`;
+d.appendChild(s);
+
+let mp={"Hindi":"hi","English":"en","Tamil":"ta","Telugu":"te","Malayalam":"ml","Kannada":"kn","Assamese":"as","Bengali":"bn","Gujarati":"gu","Nepali":"ne","Arabic":"ar","French":"fr","Spanish":"es","Marathi":"mr","Punjabi":"pa","Urdu":"ur"};
+let lastText="",lastLang="en",listening=false,rec=null,fullList=[],lastHeard="";
+let v=document.getElementById('video-el');
+let $=id=>document.getElementById(id);
+function toBho(t){let m={"कैसे हो":"कइसे बाड़ा","कहाँ हो":"कहाँ बाड़ा","क्या कर रहे हो":"का करत बाड़ा","बहुत अच्छा":"बहुत बढ़िया","नमस्ते":"प्रणाम","क्या हाल है":"का हाल बा"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
+function toHar(t){let m={"कैसे हो":"किसा सै","कहाँ हो":"कड़े सै","क्या कर रहे हो":"के कर रहया सै","बहुत अच्छा":"घणा बढ़िया","नमस्ते":"राम राम","क्या हाल है":"के हाल सै"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
+async function transChunk(s,f,target){
+if(s.length<=400){let d=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(s)+"&langpair="+f+"|"+target).then(r=>r.json()).catch(()=>null);return d&&d.responseData?d.responseData.translatedText:s}
+let parts=s.split(/(?<=[।.!?])\s+/),out=[];
+for(let p of parts){if(!p.trim())continue;
+if(p.length>400){let w=p.split(" "),tmp="";for(let x of w){if((tmp+" "+x).length>380){out.push(await transChunk(tmp,f,target));tmp=x}else tmp=(tmp?tmp+" ":"")+x}if(tmp)out.push(await transChunk(tmp,f,target))}
+else out.push(await transChunk(p,f,target))}
+return out.join(" ")}
+async function doTrans(s,add){
+let toV=$('lc-to').value,f=mp[$('lc-from').value]||'hi';
+let target=(toV=="Bhojpuri"||toV=="Haryanvi")?"hi":mp[toV]||'en';
+let a=await transChunk(s,f,target);
+if(toV=="Bhojpuri")a=toBho(a); if(toV=="Haryanvi")a=toHar(a);
+lastText=a; lastLang=(toV=="English")?"en":"hi";
+$('lc-txt').innerHTML="<b>सुना:</b> "+s+"<br><b>अनुवाद ("+toV+"):</b> "+a;
+if(add){fullList.push(a);$('lc-fullText').innerText=fullList.join(" ")}
+return a}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang=lastLang;u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function startRec(isFull){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Chrome में खोलो");return}
+if(listening)return; listening=true;
+rec=new SR(); rec.lang=mp[$('lc-from').value]||'hi';
+rec.continuous=true; rec.interimResults=false;
+if(!isFull)$('lc-txt').innerText="🎧 सुन रहा हूँ... अब Video चलाओ...";
+rec.onresult=async e=>{for(let i=e.resultIndex;i<e.results.length;i++){
+if(e.results[i].isFinal){let s=e.results[i][0].transcript.trim();
+if(!s||s==lastHeard)continue;
+if(lastHeard&&s.includes(lastHeard))s=s.replace(lastHeard,"").trim();
+if(!s)continue; lastHeard=e.results[i][0].transcript.trim();
+let a=await doTrans(s,isFull); if(!isFull)speak(a)}}};
+rec.onend=()=>{if(listening){try{rec.start()}catch(e){}}};
+rec.onerror=()=>{$('lc-txt').innerText="Mic Permission Allow करो"};
+rec.start()}
+function stopListen(){listening=false;if(rec)rec.stop();if(v)v.onended=null;$('lc-txt').innerText="⏹️ सुनना बंद हो गया";}
+$('lc-type').onclick=async()=>{let s=$('lc-mytext').value.trim();if(!s){alert("पहले लिखो");return}speak(await doTrans(s,false))};
+$('lc-listen').onclick=()=>startRec(false);
+$('lc-stop').onclick=stopListen;
+$('lc-again').onclick=()=>{if(lastText)speak(lastText);else alert("पहले अनुवाद करो")};
+$('lc-copy').onclick=()=>{let t=$('lc-fullText').innerText;if(t)navigator.clipboard.writeText(t).then(()=>alert("✅ Copy हो गया!"));else alert("अभी पूरा अनुवाद खाली है")};
+$('lc-full').onclick=()=>{
+if(!v||!v.src){alert("पहले Player में Video लगाओ");return}
+fullList=[];lastHeard="";$('lc-fullText').innerText="";
+$('lc-txt').innerText="🎬 पूरी Video का अनुवाद शुरू...";
+v.currentTime=0;v.play();startRec(true);
+v.onended=()=>{stopListen();speak($('lc-fullText').innerText)}};
 });
-</script><!-- BACK KE TEEN STEP -->
-<script>
-var step=0;
-history.pushState({lion:1},'');
-document.addEventListener('play',function(){step=3;},true);
-window.addEventListener('popstate',function(){
-  document.querySelectorAll('video,audio').forEach(function(m){m.pause();});
-  if(window.speechSynthesis)speechSynthesis.cancel();
-  if(step===3){
-    step=2;
-    history.pushState({lion:1},'');
-    var f=document.querySelector('input[type=file]');
-    if(f)f.click();
-  }else if(step===2){
-    step=1;
-    history.pushState({lion:1},'');
-    var v=document.querySelector('video');
-    if(v)v.style.display='none';
-    window.scrollTo(0,0);
-  }else{
-    step=0;
-    history.back();
-  }
+</script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+let $=id=>document.getElementById(id);
+if(!$('lc-type'))return;
+let mp={"Hindi":"hi","English":"en","Tamil":"ta","Telugu":"te","Malayalam":"ml","Kannada":"kn","Assamese":"as","Bengali":"bn","Gujarati":"gu","Nepali":"ne","Arabic":"ar","French":"fr","Spanish":"es","Marathi":"mr","Punjabi":"pa","Urdu":"ur"};
+let last="",lastLang="en";
+function fresh(id){let b=$(id),c=b.cloneNode(true);b.replaceWith(c);
+c.addEventListener('pointerdown',()=>{c.style.transform='scale(.96)';if(navigator.vibrate)navigator.vibrate(30)});
+c.addEventListener('pointerup',()=>c.style.transform='');
+return c}
+let bType=fresh('lc-type'),bAgain=fresh('lc-again');
+function unlockVoice(){try{let u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lastLang;u.rate=.95;
+let vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(lastLang));
+if(vs.length)u.voice=vs[0];speechSynthesis.speak(u)}
+async function fastTrans(s){
+let toV=$('lc-to').value,f=mp[$('lc-from').value]||'hi';
+let target=(toV=="Bhojpuri"||toV=="Haryanvi")?"hi":mp[toV]||'en';
+let ctl=new AbortController();setTimeout(()=>ctl.abort(),7000);
+let r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+f+"&tl="+target+"&dt=t&q="+encodeURIComponent(s),{signal:ctl.signal});
+let d=await r.json();let a=d[0].map(x=>x[0]).join('');
+if(toV=="Bhojpuri")a=a.replaceAll("कैसे हो","कइसे बाड़ा").replaceAll("नमस्ते","प्रणाम");
+if(toV=="Haryanvi")a=a.replaceAll("कैसे हो","किसा सै").replaceAll("नमस्ते","राम राम");
+last=a;lastLang=(toV=="English")?"en":"hi";
+$('lc-txt').innerHTML="<b>सुना:</b> "+s+"<br><b>अनुवाद ("+toV+"):</b> "+a;
+return a}
+bType.onclick=async()=>{unlockVoice();
+let s=$('lc-mytext').value.trim();
+if(!s){$('lc-txt').innerText="✍️ पहले ऊपर कुछ लिखो";return}
+$('lc-txt').innerText="⏳ अनुवाद हो रहा है...";
+bType.innerText="⏳ रुको...";
+try{speak(await fastTrans(s))}
+catch(e){$('lc-txt').innerText="❌ अनुवाद नहीं आया, Internet देखकर फिर दबाओ"}
+bType.innerText="✍️ लिखे हुए का अनुवाद + बोलो"};
+bAgain.onclick=()=>{unlockVoice();
+if(last)speak(last);else $('lc-txt').innerText="पहले अनुवाद करो"};
+speechSynthesis.getVoices();
 });
 </script>
-</body>
-</html>
