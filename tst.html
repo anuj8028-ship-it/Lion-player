@@ -2410,5 +2410,75 @@ v.onended=function(){rec.stop();};
 #settings-drawer .drawer-section>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
 #feature-menu{display:flex!important;flex-direction:column!important}
 #feature-menu .btn{width:100%!important;justify-content:flex-start!important;text-align:left}
-</style></body>
+</style><script>
+setTimeout(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('फुलस्क्रीन'))b.textContent='⛶';
+if(b.textContent.trim()==='⛶'&&b.style.position==='fixed')b.remove();
+});
+var drawer=document.getElementById('settings-drawer');
+drawer.querySelectorAll('.drawer-section').forEach(function(s){
+if(s.querySelector('h3')&&s.querySelector('h3').textContent.includes('कनवर्टर'))s.remove();
+});
+var menu=document.getElementById('feature-menu');
+if(menu)menu.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('कनवर्टर'))b.remove();
+});
+var sec=document.createElement('div');
+sec.className='drawer-section';sec.style.display='none';
+sec.innerHTML='<h3>🗣️ भाषा कनवर्टर</h3>'+
+'<textarea id="lang-in" rows="3" placeholder="यहाँ लिखो या 🎤 बोलो" style="width:100%;border-radius:10px;padding:8px"></textarea>'+
+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">'+
+'<select id="lang-from" class="btn"><option value="hi">हिंदी</option><option value="en">English</option><option value="ur">उर्दू</option><option value="bn">बंगाली</option><option value="ta">तमिल</option><option value="te">तेलुगु</option><option value="mr">मराठी</option><option value="gu">गुजराती</option><option value="pa">पंजाबी</option></select>'+
+'<select id="lang-to" class="btn"><option value="en">English</option><option value="hi">हिंदी</option><option value="ur">उर्दू</option><option value="bn">बंगाली</option><option value="ta">तमिल</option><option value="te">तेलुगु</option><option value="mr">मराठी</option><option value="gu">गुजराती</option><option value="pa">पंजाबी</option></select></div>'+
+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
+'<button class="btn" id="lang-go">🔄 बदलो</button>'+
+'<button class="btn" id="lang-mic">🎤 बोलो</button>'+
+'<button class="btn" id="lang-speak">🔊 सुनो</button>'+
+'<button class="btn" id="lang-swap">⇄ उल्टा करो</button></div>'+
+'<p id="lang-out" style="color:#7CFC00;font-size:1rem;margin-top:8px"></p>';
+drawer.appendChild(sec);
+if(menu){
+var b=document.createElement('button');
+b.className='btn';b.textContent='▶ 🗣️ भाषा कनवर्टर';
+b.style.cssText='justify-content:flex-start;padding:12px;width:100%';
+b.onclick=function(){
+menu.style.display='none';
+drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none'});
+sec.style.display='block';
+};
+menu.appendChild(b);
+}
+var out=document.getElementById('lang-out');
+document.getElementById('lang-go').onclick=function(){
+var t=document.getElementById('lang-in').value.trim();
+if(!t){out.textContent='पहले कुछ लिखो दोस्त';return;}
+out.textContent='बदल रहा है...';
+var f=document.getElementById('lang-from').value;
+var to=document.getElementById('lang-to').value;
+fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+f+'|'+to)
+.then(function(r){return r.json();})
+.then(function(d){out.textContent=d.responseData.translatedText;})
+.catch(function(){out.textContent='इंटरनेट से नहीं जुड़ा दोस्त';});
+};
+document.getElementById('lang-speak').onclick=function(){
+if(!out.textContent)return;
+var u=new SpeechSynthesisUtterance(out.textContent);
+u.lang=document.getElementById('lang-to').value+'-IN';
+speechSynthesis.speak(u);
+};
+document.getElementById('lang-swap').onclick=function(){
+var f=document.getElementById('lang-from'),t=document.getElementById('lang-to');
+var v=f.value;f.value=t.value;t.value=v;
+};
+document.getElementById('lang-mic').onclick=function(){
+var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){out.textContent='इस ब्राउज़र में 🎤 नहीं है दोस्त';return;}
+var r=new R();
+r.lang=document.getElementById('lang-from').value+'-IN';
+r.onresult=function(e){document.getElementById('lang-in').value=e.results[0][0].transcript;};
+r.start();out.textContent='बोलो दोस्त, सुन रहा हूँ...';
+};
+},1200);
+</script></body>
 </html>
