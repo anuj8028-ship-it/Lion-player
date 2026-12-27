@@ -2,6 +2,16 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+['mySettingsBtn','mySettingsBtn2','mySettingsBtn3','mySetFinal','mySetFinal2','mySetFinal3'].forEach(function(id){
+var e=document.getElementById(id);
+if(e)e.remove();
+});
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)e.style.setProperty('display','none','important');
+});
+},10);
+</script><script>
+setInterval(function(){
 var old=document.getElementById('mySetFinal3');
 if(old)old.remove();
 var rot=null;
