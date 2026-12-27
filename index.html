@@ -445,5 +445,26 @@ window.addEventListener('load',function(){
     if(inp)inp.click(); else alert('File wala button nahi mila');
   };
 });
+})();<script>
+setInterval(function(){
+var b=document.getElementById('lionBar');
+if(b){b.style.zIndex='2147483647';}
+},500);
+</script><script>
+(function(){
+var bar=document.createElement('div');
+bar.style.cssText='position:fixed;left:0;right:0;bottom:20px;z-index:2147483647;display:flex;gap:10px;justify-content:center;';
+bar.innerHTML='<button id="lionNew" style="padding:14px 18px;font-size:17px;border-radius:12px;border:0;background:#ff9800;color:#fff;">➕ नई File चुनें</button><button id="lionSaved" style="padding:14px 18px;font-size:17px;border-radius:12px;border:0;background:#2196f3;color:#fff;">💾 Saved Video</button>';
+document.body.appendChild(bar);
+var inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
+var db;var rq=indexedDB.open('lionDB',1);
+rq.onupgradeneeded=function(){rq.result.createObjectStore('v');};
+rq.onsuccess=function(){db=rq.result;};
+function play(f){var v=document.querySelector('video');if(v){v.src=URL.createObjectURL(f);v.style.display='block';v.play();}}
+document.getElementById('lionNew').onclick=function(){inp.click();};
+inp.onchange=function(){var f=inp.files[0];if(!f)return;play(f);if(db){db.transaction('v','readwrite').objectStore('v').put(f,'last');}};
+document.getElementById('lionSaved').onclick=function(){if(!db)return;var g=db.transaction('v').objectStore('v').get('last');g.onsuccess=function(){if(g.result)play(g.result);else alert('कोई Saved Video नहीं है');};};
+history.pushState(null,'',location.href);
+window.addEventListener('popstate',function(){history.pushState(null,'',location.href);var v=document.querySelector('video');if(v&&!v.paused){v.pause();}else{bar.style.display='flex';}},true);
 })();
 </script></body></html>
