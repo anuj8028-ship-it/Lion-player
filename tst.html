@@ -2675,5 +2675,20 @@ panel.style.display=(panel.style.display==='flex')?'none':'flex';
 };
 document.body.appendChild(btn);
 },2300);
+</script><style>
+#silver-lion{opacity:0}
+</style>
+<script>
+setTimeout(function(){
+var lion=document.getElementById('silver-lion');
+if(!lion)return;
+var src='https://image.pngaaa.com/558/1098558-middle.png';
+lion.innerHTML='<div id="lion-img" style="position:relative;width:3in;max-width:88vw;height:2.05in;filter:grayscale(1) brightness(1.45) contrast(1.15) drop-shadow(0 0 18px silver)">'+
+'<img src="'+src+'" style="position:absolute;left:0;top:0;width:100%;clip-path:inset(0 0 56% 0)">'+
+'<img src="'+src+'" style="position:absolute;left:0;top:-0.28in;width:100%;clip-path:inset(56% 0 0 0)">'+
+'</div>';
+lion.style.opacity='1';
+lion.style.transition='opacity .5s';
+},2500);
 </script></body>
 </html>
