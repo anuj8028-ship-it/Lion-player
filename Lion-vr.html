@@ -2,6 +2,39 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+var rot=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('रोटेशन')&&e.textContent.length<20)rot=e;
+});
+if(!rot||!rot.parentElement)return;
+var btn=document.getElementById('mySetFinal3');
+if(btn&&btn.parentElement==rot.parentElement)return;
+if(btn)btn.remove();
+btn=document.createElement('button');
+btn.id='mySetFinal3';
+btn.textContent='⚙️ सेटिंग्स';
+btn.style.cssText='background:#222;color:#fff;padding:6px 12px;border-radius:20px;border:1px solid #555;font-size:14px;white-space:nowrap;';
+btn.onclick=function(){
+var best=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
+});
+if(best)best.click();
+setTimeout(function(){
+var panel=null;
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('पूरी Video का अनुवाद')&&d.textContent.length<3000)panel=d;
+});
+if(panel){
+document.body.appendChild(panel);
+panel.style.cssText+=';position:fixed!important;top:95px!important;right:8px!important;left:auto!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;max-height:75vh!important;overflow:auto!important;background:#111!important;';
+}
+},300);
+};
+rot.parentElement.insertBefore(btn,rot);
+},100);
+</script><script>
+setInterval(function(){
 var card=null;
 document.querySelectorAll('button,div,span,a').forEach(function(e){
 if(e.textContent.includes('कार्डबोर्ड')&&e.textContent.length<20)card=e;
