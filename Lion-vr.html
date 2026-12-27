@@ -1,6 +1,50 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head><script>
+setTimeout(function(){
+for(var i=1;i<10000;i++)clearInterval(i);
+setInterval(function(){
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)e.style.setProperty('display','none','important');
+});
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('प्लेलिस्ट >')&&d.textContent.length<500)d.style.setProperty('display','none','important');
+});
+var rot=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('रोटेशन')&&e.textContent.length<20){
+if(!rot||e.textContent.length>rot.textContent.length)rot=e;
+}
+});
+if(!rot||!rot.parentElement)return;
+var btn=document.getElementById('mySetOnly');
+if(btn&&btn.parentElement==rot.parentElement&&btn.nextSibling==rot)return;
+if(btn)btn.remove();
+btn=document.createElement('button');
+btn.id='mySetOnly';
+btn.textContent='⚙️ सेटिंग्स';
+btn.style.cssText='background:#222;color:#fff;padding:6px 12px;border-radius:20px;border:1px solid #555;font-size:14px;white-space:nowrap;';
+btn.onclick=function(){
+var best=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
+});
+if(best)best.click();
+setTimeout(function(){
+var panel=null;
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('पूरी Video का अनुवाद')&&d.textContent.length<3000)panel=d;
+});
+if(panel){
+document.body.appendChild(panel);
+panel.style.cssText+=';position:fixed!important;top:95px!important;right:8px!important;left:auto!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;max-height:75vh!important;overflow:auto!important;background:#111!important;';
+}
+},300);
+};
+rot.parentElement.insertBefore(btn,rot);
+},100);
+},1500);
+</script><script>
 setInterval(function(){
 ['mySettingsBtn','mySettingsBtn2','mySettingsBtn3','mySetFinal','mySetFinal2','mySetFinal3'].forEach(function(id){
 var e=document.getElementById(id);
