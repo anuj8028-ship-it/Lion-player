@@ -2,6 +2,36 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+var m=null;
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('मिरर'))m=b;
+});
+if(!m||document.getElementById('mySettingsBtn'))return;
+var btn=document.createElement('button');
+btn.id='mySettingsBtn';
+btn.textContent='⚙️ सेटिंग्स';
+btn.style.cssText='background:#222;color:#fff;padding:8px 14px;border-radius:20px;border:1px solid #555;font-size:16px;';
+btn.onclick=function(){
+var best=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
+});
+if(best)best.click();
+setTimeout(function(){
+var panel=null;
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('पूरी Video का अनुवाद')&&d.textContent.length<3000)panel=d;
+});
+if(panel){
+document.body.appendChild(panel);
+panel.style.cssText+=';position:fixed!important;top:60px!important;right:8px!important;left:auto!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;max-height:80vh!important;overflow:auto!important;background:#111!important;';
+}
+},300);
+};
+m.parentElement.insertBefore(btn,m.parentElement.firstChild);
+},500);
+</script><script>
+setInterval(function(){
 var best=null;
 document.querySelectorAll('button,div,span,a').forEach(function(e){
 if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
