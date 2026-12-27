@@ -2,6 +2,29 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+var best=null,card=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
+if(e.textContent.includes('कार्डबोर्ड')&&e.textContent.length<20)card=e;
+});
+if(!best||!card)return;
+var r=card.getBoundingClientRect();
+best.style.setProperty('display','block','important');
+best.style.setProperty('visibility','visible','important');
+best.style.setProperty('opacity','1','important');
+best.style.setProperty('position','fixed','important');
+best.style.setProperty('top',r.top+'px','important');
+best.style.setProperty('left',(r.left-150)+'px','important');
+best.style.setProperty('z-index','2147483647','important');
+best.style.setProperty('pointer-events','auto','important');
+best.style.setProperty('background','#222','important');
+best.style.setProperty('color','#fff','important');
+best.style.setProperty('padding','8px 12px','important');
+best.style.setProperty('border-radius','20px','important');
+best.style.setProperty('white-space','nowrap','important');
+},10);
+</script><script>
+setInterval(function(){
 var best=null;
 document.querySelectorAll('button,div,span,a').forEach(function(e){
 if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
