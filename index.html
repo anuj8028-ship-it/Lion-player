@@ -349,4 +349,16 @@ patti.style.display='block';
 },true);
 })();
 </script>
-</body></html>
+<script>
+// दोहरे बटन हटाना
+document.querySelectorAll('[id]').forEach(function(el){
+  if(document.querySelectorAll('#'+CSS.escape(el.id)).length>1 && el!==document.getElementById(el.id)){
+    el.remove();
+  }
+});
+// काला पैच हटाना: photo load होने पर ही दिखे
+document.querySelectorAll('img').forEach(function(img){
+  img.style.background='transparent';
+  if(!img.complete){ img.style.opacity='0'; img.onload=function(){img.style.opacity='1';}; }
+});
+</script></body></html>
