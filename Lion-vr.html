@@ -2,6 +2,15 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+var best=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
+});
+if(!best)return;
+best.style.cssText+=';position:fixed!important;top:8px!important;left:8px!important;right:auto!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;background:#222!important;color:#fff!important;padding:8px 12px!important;border-radius:20px!important;';
+},500);
+</script><script>
+setInterval(function(){
 document.querySelectorAll('button,div,span,a').forEach(function(e){
 if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)e.style.display='none';
 });
