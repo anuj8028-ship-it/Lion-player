@@ -5,18 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>लायन प्लेयर — 3D · VR Cardboard · Curved TV · AI Voice · HDR</title>
   <style>
-  #conv-panel{position:fixed;inset:0;background:#05070c;z-index:60;display:none;flex-direction:column}
-#conv-panel.open{display:flex}
-#conv-panel iframe{flex:1;width:100%;border:0;background:#fff}  :root {
-   </style> <script>
+.lc-box{display:flex;flex-direction:column;gap:10px}
+.lc-box select,.lc-box textarea{width:100%;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px;font-size:.8rem}
+.lc-box select option{background:#0f172a}
+.lc-out{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;font-size:.78rem;line-height:1.5;word-break:break-word}
+.lc-box .btn{width:100%;justify-content:center;padding:10px 12px}
+</style>
+<script>
 document.addEventListener('DOMContentLoaded',()=>{
-let p=document.createElement('div');p.id='conv-panel';
-p.innerHTML='<button class="btn" onclick="document.getElementById(\'conv-panel\').classList.remove(\'open\')" style="margin:10px;">✕ बंद करें - Player पर वापस</button><iframe src="index.html"></iframe>';
-document.body.appendChild(p);
-let d=document.getElementById('settings-drawer');
-if(d){let s=document.createElement('div');s.className='drawer-section';s.innerHTML='<h3>🌐 भाषा Converter</h3><div class="pill-grid"><button class="btn btn-primary" onclick="document.getElementById(\'conv-panel\').classList.add(\'open\')">🌐 पूरा Converter खोलें</button></div>';d.appendChild(s);}
+let d=document.getElementById('settings-drawer'); if(!d)return;
+let s=document.createElement('div'); s.className='drawer-section';
+s.innerHTML=`<h3>🌐 भाषा Converter</h3><div class="lc-box">
+<label>🎧 सुनने वाली भाषा</label>
+<select id="lc-from"><option>Hindi</option><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Assamese</option><option>Bengali</option><option>Gujarati</option><option>Nepali</option><option>Arabic</option><option>French</option><option>Spanish</option><option>Marathi</option><option>Punjabi</option><option>Urdu</option></select>
+<label>🔊 बोलने वाली भाषा</label>
+<select id="lc-to"><option>English</option><option>Hindi</option><option>Bhojpuri</option><option>Haryanvi</option></select>
+<textarea id="lc-mytext" placeholder="यहाँ लिखो - कैसे हो?"></textarea>
+<button class="btn btn-primary" id="lc-type">✍️ लिखे हुए का अनुवाद + बोलो</button>
+<button class="btn" id="lc-full">🎬 पूरी Video का अनुवाद शुरू करो</button>
+<button class="btn" id="lc-listen">🎤 सिर्फ सुनो + अनुवाद करो</button>
+<button class="btn" id="lc-stop">⏹️ सुनना बंद करो</button>
+<button class="btn" id="lc-again">🔊 फिर से बोलकर सुनाओ</button>
+<button class="btn" id="lc-copy">📋 पूरा अनुवाद Copy करो</button>
+<div class="lc-out" id="lc-txt">यहाँ अनुवाद आएगा...</div>
+<div class="lc-out"><b>📜 पूरी Video का अनुवाद</b><br><span id="lc-fullText"></span></div>
+</div>`;
+d.appendChild(s);
+
+let mp={"Hindi":"hi","English":"en","Tamil":"ta","Telugu":"te","Malayalam":"ml","Kannada":"kn","Assamese":"as","Bengali":"bn","Gujarati":"gu","Nepali":"ne","Arabic":"ar","French":"fr","Spanish":"es","Marathi":"mr","Punjabi":"pa","Urdu":"ur"};
+let lastText="",lastLang="en",listening=false,rec=null,fullList=[],lastHeard="";
+let v=document.getElementById('video-el');
+let $=id=>document.getElementById(id);
+function toBho(t){let m={"कैसे हो":"कइसे बाड़ा","कहाँ हो":"कहाँ बाड़ा","क्या कर रहे हो":"का करत बाड़ा","बहुत अच्छा":"बहुत बढ़िया","नमस्ते":"प्रणाम","क्या हाल है":"का हाल बा"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
+function toHar(t){let m={"कैसे हो":"किसा सै","कहाँ हो":"कड़े सै","क्या कर रहे हो":"के कर रहया सै","बहुत अच्छा":"घणा बढ़िया","नमस्ते":"राम राम","क्या हाल है":"के हाल सै"};for(let k in m)t=t.replaceAll(k,m[k]);return t}
+async function transChunk(s,f,target){
+if(s.length<=400){let d=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(s)+"&langpair="+f+"|"+target).then(r=>r.json()).catch(()=>null);return d&&d.responseData?d.responseData.translatedText:s}
+let parts=s.split(/(?<=[।.!?])\s+/),out=[];
+for(let p of parts){if(!p.trim())continue;
+if(p.length>400){let w=p.split(" "),tmp="";for(let x of w){if((tmp+" "+x).length>380){out.push(await transChunk(tmp,f,target));tmp=x}else tmp=(tmp?tmp+" ":"")+x}if(tmp)out.push(await transChunk(tmp,f,target))}
+else out.push(await transChunk(p,f,target))}
+return out.join(" ")}
+async function doTrans(s,add){
+let toV=$('lc-to').value,f=mp[$('lc-from').value]||'hi';
+let target=(toV=="Bhojpuri"||toV=="Haryanvi")?"hi":mp[toV]||'en';
+let a=await transChunk(s,f,target);
+if(toV=="Bhojpuri")a=toBho(a); if(toV=="Haryanvi")a=toHar(a);
+lastText=a; lastLang=(toV=="English")?"en":"hi";
+$('lc-txt').innerHTML="<b>सुना:</b> "+s+"<br><b>अनुवाद ("+toV+"):</b> "+a;
+if(add){fullList.push(a);$('lc-fullText').innerText=fullList.join(" ")}
+return a}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang=lastLang;u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function startRec(isFull){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Chrome में खोलो");return}
+if(listening)return; listening=true;
+rec=new SR(); rec.lang=mp[$('lc-from').value]||'hi';
+rec.continuous=true; rec.interimResults=false;
+if(!isFull)$('lc-txt').innerText="🎧 सुन रहा हूँ... अब Video चलाओ...";
+rec.onresult=async e=>{for(let i=e.resultIndex;i<e.results.length;i++){
+if(e.results[i].isFinal){let s=e.results[i][0].transcript.trim();
+if(!s||s==lastHeard)continue;
+if(lastHeard&&s.includes(lastHeard))s=s.replace(lastHeard,"").trim();
+if(!s)continue; lastHeard=e.results[i][0].transcript.trim();
+let a=await doTrans(s,isFull); if(!isFull)speak(a)}}};
+rec.onend=()=>{if(listening){try{rec.start()}catch(e){}}};
+rec.onerror=()=>{$('lc-txt').innerText="Mic Permission Allow करो"};
+rec.start()}
+function stopListen(){listening=false;if(rec)rec.stop();if(v)v.onended=null;$('lc-txt').innerText="⏹️ सुनना बंद हो गया";}
+$('lc-type').onclick=async()=>{let s=$('lc-mytext').value.trim();if(!s){alert("पहले लिखो");return}speak(await doTrans(s,false))};
+$('lc-listen').onclick=()=>startRec(false);
+$('lc-stop').onclick=stopListen;
+$('lc-again').onclick=()=>{if(lastText)speak(lastText);else alert("पहले अनुवाद करो")};
+$('lc-copy').onclick=()=>{let t=$('lc-fullText').innerText;if(t)navigator.clipboard.writeText(t).then(()=>alert("✅ Copy हो गया!"));else alert("अभी पूरा अनुवाद खाली है")};
+$('lc-full').onclick=()=>{
+if(!v||!v.src){alert("पहले Player में Video लगाओ");return}
+fullList=[];lastHeard="";$('lc-fullText').innerText="";
+$('lc-txt').innerText="🎬 पूरी Video का अनुवाद शुरू...";
+v.currentTime=0;v.play();startRec(true);
+v.onended=()=>{stopListen();speak($('lc-fullText').innerText)}};
 });
-</script> <style> :root{--bg: #05070c;
+  </script><style> :root{--bg: #05070c;
       --glass-bg: rgba(255, 255, 255, 0.11);
       --glass-bg-hover: rgba(255, 255, 255, 0.22);
       --glass-panel: rgba(16, 22, 36, 0.62);
