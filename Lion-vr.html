@@ -3,6 +3,25 @@
 <head><script>
 window.addEventListener('load',function(){
 setTimeout(function(){
+var on=false;
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Language')||b.textContent.includes('Converter')){
+b.addEventListener('click',function(){on=true;});
+}
+});
+setInterval(function(){
+if(!on)return;
+document.querySelectorAll('img').forEach(function(i){
+if(i.offsetWidth>150)i.style.display='none';
+});
+var v=document.querySelector('video');
+if(v&&v.paused)v.play();
+},500);
+},800);
+});
+</script><script>
+window.addEventListener('load',function(){
+setTimeout(function(){
 var bs=[];
 document.querySelectorAll('button').forEach(function(b){
 if(b.textContent.includes('नई File')||b.textContent.includes('Saved'))bs.push(b);
