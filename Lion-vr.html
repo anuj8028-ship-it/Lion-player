@@ -2,6 +2,38 @@
 <html lang="hi">
 <head><script>
 window.addEventListener('load',function(){
+setTimeout(function(){
+var b=document.getElementById('lionNew');
+if(b)b.onclick=function(){
+var ins=document.querySelectorAll('input[type=file]');
+for(var i=0;i<ins.length;i++){
+if(ins[i].id||ins[i].style.display!='none'){
+ins[i].multiple=true;
+ins[i].accept='video/*';
+ins[i].click();return;
+}}
+if(ins.length){ins[0].multiple=true;ins[0].click();}
+};
+},800);
+});
+</script><script>
+window.addEventListener('load',function(){
+setTimeout(function(){
+var b=document.getElementById('lionNew');
+if(b)b.onclick=function(){
+var ins=document.querySelectorAll('input[type=file]');
+for(var i=0;i<ins.length;i++){
+if(ins[i].id||ins[i].style.display!='none'){
+ins[i].multiple=true;
+ins[i].accept='video/*';
+ins[i].click();return;
+}}
+if(ins.length){ins[0].multiple=true;ins[0].click();}
+};
+},800);
+});
+</script><script>
+window.addEventListener('load',function(){
 var bar=document.createElement('div');
 bar.style.cssText='position:fixed;left:0;right:0;bottom:20px;z-index:2147483647;display:flex;gap:10px;justify-content:center;';
 bar.innerHTML='<button id="lionNew" style="padding:14px 18px;font-size:17px;border-radius:12px;border:0;background:#ff9800;color:#fff;">➕ नई File चुनें</button><button id="lionSaved" style="padding:14px 18px;font-size:17px;border-radius:12px;border:0;background:#2196f3;color:#fff;">💾 Saved Video</button>';
