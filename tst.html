@@ -2652,5 +2652,28 @@ vid.addEventListener('play',function(){box.style.display='none';});
 vid.addEventListener('pause',function(){box.style.display='flex';});
 }
 },2100);
+</script><script>
+setTimeout(function(){
+var img=document.getElementById('lion-img');
+if(img){
+img.src='https://icon2.kisspng.net/ki4/2nj/kwsaq8qpty4j.webp';
+img.style.width='3.4in';
+img.style.clipPath='inset(17% 0 7% 0)';
+img.style.filter='grayscale(1) brightness(1.35) contrast(1.15) drop-shadow(0 0 18px silver)';
+}
+var panel=null;
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('शेर रंग')&&d.textContent.includes('लायन प्लेयर रंग')&&d.style.top==='63%')panel=d;
+});
+if(!panel)return;
+panel.style.cssText='position:fixed;left:14px;top:62px;z-index:61;display:none;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:rgba(10,18,35,.78);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);box-shadow:0 0 20px rgba(0,229,255,.4);color:#fff;font-weight:700;transform:scale(.88);transform-origin:top left';
+var btn=document.createElement('button');
+btn.className='btn';btn.textContent='🎨 रंग';
+btn.style.cssText='position:fixed;left:208px;top:16px;z-index:61';
+btn.onclick=function(){
+panel.style.display=(panel.style.display==='flex')?'none':'flex';
+};
+document.body.appendChild(btn);
+},2300);
 </script></body>
 </html>
