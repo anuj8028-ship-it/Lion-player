@@ -2,6 +2,18 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+var a=[];
+document.querySelectorAll('img').forEach(function(i){
+if(i.offsetWidth>100)a.push(i);
+});
+if(a.length<2)return;
+a.sort(function(x,y){return y.offsetWidth-x.offsetWidth;});
+for(var j=1;j<a.length;j++)a[j].style.display='none';
+a[0].style.display='block';
+a[0].style.margin='0 auto';
+},500);
+</script><script>
+setInterval(function(){
 var v=document.querySelector('video');
 var playing=v&&!v.paused&&v.currentTime>0;
 document.querySelectorAll('img').forEach(function(i){
