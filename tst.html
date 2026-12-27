@@ -2480,5 +2480,99 @@ r.onresult=function(e){document.getElementById('lang-in').value=e.results[0][0].
 r.start();out.textContent='बोलो दोस्त, सुन रहा हूँ...';
 };
 },1200);
+</script><style>
+#feature-menu{flex-direction:column}
+</style>
+<script>
+setTimeout(function(){
+var lion=document.createElement('div');
+lion.innerHTML='<div style="font-size:3in;line-height:1;filter:grayscale(1) brightness(1.7) contrast(1.2);text-shadow:0 0 25px silver">🦁</div><div style="font-size:1.1rem;font-weight:900;letter-spacing:4px;background:linear-gradient(silver,#fff,silver);-webkit-background-clip:text;color:transparent">MAKE IN INDIA</div>';
+lion.style.cssText='position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:.9';
+document.body.appendChild(lion);
+var vid=document.querySelector('video');
+if(vid){vid.addEventListener('play',function(){lion.style.display='none';});
+vid.addEventListener('pause',function(){lion.style.display='flex';});}
+var drawer=document.getElementById('settings-drawer');
+drawer.querySelectorAll('.drawer-section').forEach(function(s){
+if(s.textContent.includes('भाषा कनवर्टर'))s.remove();
+});
+var menu=document.getElementById('feature-menu');
+if(menu)menu.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('भाषा कनवर्टर'))b.remove();
+});
+var langs=[['hi','हिंदी'],['en','English'],['ur','उर्दू'],['bn','बंगाली'],['ta','तमिल'],['te','तेलुगु'],['mr','मराठी'],['gu','गुजराती'],['pa','पंजाबी'],['kn','कन्नड़'],['ml','मलयालम'],['or','ओड़िया'],['as','असमिया'],['ne','नेपाली'],['sa','संस्कृत'],['sd','सिंधी'],['ks','कश्मीरी'],['mai','मैथिली'],['doi','डोगरी'],['kok','कोंकणी'],['mni','मणिपुरी'],['sat','संथाली'],['ar','अरबी'],['fr','फ्रेंच'],['de','जर्मन'],['es','स्पेनिश'],['ru','रूसी'],['zh','चीनी'],['ja','जापानी'],['ko','कोरियाई']];
+function opts(sel){return langs.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===sel?' selected':'')+'>'+l[1]+'</option>';}).join('');}
+var sec=document.createElement('div');
+sec.className='drawer-section';sec.style.display='none';
+sec.innerHTML='<h3>🗣️ भाषा कनवर्टर</h3>'+
+'<textarea id="lc-in" rows="3" placeholder="यहाँ लिखो, अपने आप बदलेगा" style="width:100%;border-radius:10px;padding:9px;font-size:1rem"></textarea>'+
+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">'+
+'<select id="lc-from" class="btn">'+opts('hi')+'</select>'+
+'<select id="lc-to" class="btn">'+opts('en')+'</select></div>'+
+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
+'<button class="btn" id="lc-go">🔄 अभी बदलो</button>'+
+'<button class="btn" id="lc-mic">🎤 बोलो</button>'+
+'<button class="btn" id="lc-speak">🔊 पढ़कर सुनाओ</button>'+
+'<button class="btn" id="lc-swap">⇄ उल्टा करो</button></div>'+
+'<div id="lc-out" style="color:#7CFC00;font-size:1.1rem;margin-top:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:9px;min-height:44px"></div>';
+drawer.appendChild(sec);
+if(menu){
+var b=document.createElement('button');
+b.className='btn';b.textContent='▶ 🗣️ भाषा कनवर्टर';
+b.style.cssText='justify-content:flex-start;padding:12px;width:100%';
+b.onclick=function(){
+menu.style.setProperty('display','none','important');
+drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none';});
+sec.style.display='block';
+};
+menu.appendChild(b);
+var head=drawer.querySelector('.drawer-header span');
+if(head)head.onclick=function(){
+drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none';});
+menu.style.setProperty('display','flex','important');
+};
+}
+var inp=document.getElementById('lc-in'),out=document.getElementById('lc-out');
+var timer=null;
+function translate(){
+var t=inp.value.trim();if(!t){out.textContent='';return;}
+out.textContent='⚡ बदल रहा है...';
+var f=document.getElementById('lc-from').value;
+var to=document.getElementById('lc-to').value;
+fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+f+'&tl='+to+'&dt=t&q='+encodeURIComponent(t))
+.then(function(r){return r.json();})
+.then(function(d){out.textContent=d[0].map(function(x){return x[0];}).join('');})
+.catch(function(){out.textContent='इंटरनेट नहीं जुड़ा दोस्त';});
+}
+inp.oninput=function(){clearTimeout(timer);timer=setTimeout(translate,500);};
+document.getElementById('lc-from').onchange=translate;
+document.getElementById('lc-to').onchange=translate;
+document.getElementById('lc-go').onclick=translate;
+document.getElementById('lc-swap').onclick=function(){
+var f=document.getElementById('lc-from'),t=document.getElementById('lc-to');
+var v=f.value;f.value=t.value;t.value=v;
+inp.value=out.textContent;translate();
+};
+document.getElementById('lc-speak').onclick=function(){
+if(!out.textContent)return;
+speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance(out.textContent);
+u.lang=document.getElementById('lc-to').value+'-IN';u.rate=0.95;
+speechSynthesis.speak(u);
+};
+document.getElementById('lc-mic').onclick=function(){
+var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){out.textContent='Chrome में खोलो दोस्त, 🎤 वहीं चलता है';return;}
+var r=new R();
+r.lang=document.getElementById('lc-from').value+'-IN';
+r.interimResults=true;
+r.onresult=function(e){
+inp.value=e.results[0][0].transcript;
+if(e.results[0].isFinal)translate();
+};
+r.onerror=function(){out.textContent='🎤 अनुमति दो दोस्त';};
+r.start();out.textContent='🎤 बोलो दोस्त...';
+};
+},1500);
 </script></body>
 </html>
