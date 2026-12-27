@@ -2,6 +2,21 @@
 <html lang="hi">
 <head><script>
 window.addEventListener('load',function(){
+setTimeout(function(){
+var bs=[];
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('नई File')||b.textContent.includes('Saved'))bs.push(b);
+});
+document.addEventListener('click',function(e){
+for(var i=0;i<bs.length;i++)if(bs[i].contains(e.target))return;
+bs.forEach(function(b){
+b.style.display=(b.style.display=='none')?'':'none';
+});
+});
+},800);
+});
+</script><script>
+window.addEventListener('load',function(){
 var im=document.images;
 for(var i=0;i<im.length;i++){
 (function(x){
