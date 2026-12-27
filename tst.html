@@ -2597,5 +2597,60 @@ if(!lion)return;
 lion.innerHTML='<img src="https://image.pngaaa.com/558/1098558-middle.png" style="width:3in;max-width:85vw;filter:grayscale(1) brightness(1.9) contrast(1.15) drop-shadow(0 0 22px silver)">'+
 '<div style="font-size:22px;font-weight:900;letter-spacing:5px;color:#e8e8e8;text-shadow:0 0 12px silver,0 2px 4px #000;margin-top:6px">MAKE IN INDIA</div>';
 },1900);
+</script><script>
+setTimeout(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('सेटिंग्स')||b.textContent.includes('AI वॉइस')){
+b.style.cssText+=';opacity:1!important;color:#fff!important;font-weight:900!important;background:linear-gradient(135deg,rgba(0,229,255,.55),rgba(255,255,255,.25))!important;border:2px solid #00e5ff!important;box-shadow:0 0 18px #00e5ff,inset 0 1px 0 #fff!important;text-shadow:0 1px 3px #000!important';
+}
+});
+var title=null;
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length===0&&e.textContent.trim()==='लायन प्लेयर')title=e;
+});
+var lion=document.getElementById('silver-lion');
+if(!lion)return;
+lion.style.top='30%';
+lion.style.pointerEvents='none';
+lion.innerHTML='<img id="lion-img" src="https://www.seekpng.com/png/detail/871-8718860_india-to-pace-up-its-textile-export-make.png" style="width:3in;max-width:88vw;filter:grayscale(1) brightness(1.8) drop-shadow(0 0 22px silver)">';
+var box=document.createElement('div');
+box.style.cssText='position:fixed;left:0;right:0;top:63%;z-index:46;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-weight:700;text-shadow:0 1px 3px #000';
+var colors=[['silver','#c0c0c0'],['gold','#ffd700'],['orange','#ff8c00'],['cyan','#00e5ff'],['green','#00ff66'],['pink','#ff4fd8'],['red','#ff3333'],['white','#ffffff']];
+function row(label,fn){
+var r=document.createElement('div');
+r.style.cssText='display:flex;align-items:center;gap:7px';
+r.innerHTML='<span>'+label+'</span>';
+colors.forEach(function(c){
+var d=document.createElement('button');
+d.style.cssText='width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:'+c[1]+';box-shadow:0 0 10px '+c[1];
+d.onclick=function(){fn(c[0],c[1]);};
+r.appendChild(d);
+});
+box.appendChild(r);
+}
+row('🦁 शेर रंग',function(name,hex){
+var img=document.getElementById('lion-img');
+var f={
+silver:'grayscale(1) brightness(1.8)',
+gold:'sepia(1) saturate(4) hue-rotate(5deg) brightness(1.2)',
+orange:'sepia(1) saturate(6) hue-rotate(-15deg)',
+cyan:'sepia(1) saturate(5) hue-rotate(140deg)',
+green:'sepia(1) saturate(5) hue-rotate(70deg)',
+pink:'sepia(1) saturate(6) hue-rotate(280deg)',
+red:'sepia(1) saturate(7) hue-rotate(-35deg)',
+white:'grayscale(1) brightness(2.6)'
+}[name];
+img.style.filter=f+' drop-shadow(0 0 22px '+hex+')';
+});
+row('लायन प्लेयर रंग',function(name,hex){
+if(title){title.style.color=hex;title.style.textShadow='0 0 16px '+hex;}
+});
+document.body.appendChild(box);
+var vid=document.querySelector('video');
+if(vid){
+vid.addEventListener('play',function(){box.style.display='none';});
+vid.addEventListener('pause',function(){box.style.display='flex';});
+}
+},2100);
 </script></body>
 </html>
