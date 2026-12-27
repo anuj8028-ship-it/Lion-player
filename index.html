@@ -366,4 +366,84 @@ document.body.style.opacity='0';
 window.addEventListener('load',function(){
   setTimeout(function(){document.body.style.opacity='1';},300);
 });
+</script><script>
+// Saved Video List + Step by Step Back
+(function(){
+var db,state='icon';
+function openDB(cb){
+  var r=indexedDB.open('lionSaved',1);
+  r.onupgradeneeded=function(){r.result.createObjectStore('videos',{keyPath:'name'});};
+  r.onsuccess=function(){db=r.result;cb&&cb();};
+}
+openDB();
+document.addEventListener('change',function(e){
+  if(e.target.type!=='file'||!e.target.files)return;
+  Array.from(e.target.files).forEach(function(f){
+    if(!f.type.startsWith('video'))return;
+    openDB(function(){
+      db.transaction('videos','readwrite').objectStore('videos').put({name:f.name,blob:f});
+    });
+  });
+},true);
+function playSaved(item){
+  var v=document.querySelector('video');
+  if(!v){alert('Player nahi mila');return;}
+  v.src=URL.createObjectURL(item.blob);
+  v.style.display='block';
+  v.play();
+  document.getElementById('savedBox').style.display='none';
+  state='video';
+  history.pushState({s:'video'},'');
+}
+function showList(push){
+  if(push!==false){state='list';history.pushState({s:'list'},'');}
+  openDB(function(){
+    var box=document.getElementById('savedBox');
+    box.innerHTML='<h3 style="color:#fff">💾 Saved Video</h3>';
+    var req=db.transaction('videos').objectStore('videos').getAll();
+    req.onsuccess=function(){
+      if(!req.result.length)box.innerHTML+='<p style="color:#fff">Abhi koi video save nahi hai</p>';
+      req.result.forEach(function(item){
+        var b=document.createElement('button');
+        b.textContent='▶ '+item.name;
+        b.style.cssText='display:block;width:100%;margin:8px 0;padding:14px;font-size:16px;border-radius:10px';
+        b.onclick=function(){playSaved(item);};
+        box.appendChild(b);
+      });
+      var c=document.createElement('button');
+      c.textContent='✖ Band karo';
+      c.style.cssText='display:block;width:100%;padding:12px;border-radius:10px';
+      c.onclick=function(){history.back();};
+      box.appendChild(c);
+      box.style.display='block';
+    };
+  });
+}
+window.addEventListener('popstate',function(){
+  var v=document.querySelector('video');
+  if(state==='video'){
+    if(v)v.pause();
+    state='list';
+    showList(false);
+  }else if(state==='list'){
+    document.getElementById('savedBox').style.display='none';
+    state='icon';
+  }
+});
+window.addEventListener('load',function(){
+  var box=document.createElement('div');
+  box.id='savedBox';
+  box.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;padding:20px;overflow:auto';
+  document.body.appendChild(box);
+  var bar=document.createElement('div');
+  bar.style.cssText='position:fixed;bottom:20px;left:0;right:0;text-align:center;z-index:99998';
+  bar.innerHTML='<button id="newFileBtn" style="padding:14px 18px;font-size:16px;border-radius:12px;margin:4px">➕ नई File चुनें</button><button id="savedBtn" style="padding:14px 18px;font-size:16px;border-radius:12px;margin:4px">💾 Saved Video</button>';
+  document.body.appendChild(bar);
+  document.getElementById('savedBtn').onclick=function(){showList(true);};
+  document.getElementById('newFileBtn').onclick=function(){
+    var inp=document.querySelector('input[type=file]');
+    if(inp)inp.click(); else alert('File wala button nahi mila');
+  };
+});
+})();
 </script></body></html>
