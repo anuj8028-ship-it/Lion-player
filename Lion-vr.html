@@ -5,7 +5,7 @@ setInterval(function(){
 var v=document.querySelector('video');
 var playing=v&&!v.paused&&v.currentTime>0;
 document.querySelectorAll('img').forEach(function(i){
-if(i.offsetWidth>140||i.dataset.big){
+if(i.offsetWidth>9999||i.dataset.big){
 i.dataset.big=1;
 if(playing){
 i.style.transform='';
