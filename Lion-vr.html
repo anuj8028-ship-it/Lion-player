@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head><script>
+setInterval(function(){
+document.querySelectorAll('img').forEach(function(i){
+if(i.offsetWidth>150)i.style.display='none';
+});
+var seen={};
+document.querySelectorAll('button,select,input,textarea').forEach(function(e){
+var k=e.tagName+(e.textContent||e.placeholder||'').trim();
+if(k.length<8)return;
+if(seen[k])e.style.display='none';
+seen[k]=1;
+});
+},500);
+</script><script>
 window.addEventListener('load',function(){
 setTimeout(function(){
 var on=false;
