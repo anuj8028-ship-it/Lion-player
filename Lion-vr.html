@@ -2,6 +2,17 @@
 <html lang="hi">
 <head><script>
 window.addEventListener('load',function(){
+var im=document.images;
+for(var i=0;i<im.length;i++){
+(function(x){
+if(x.naturalWidth>0)return;
+x.style.opacity='0';
+x.onload=function(){x.style.opacity='1';};
+x.onerror=function(){x.style.display='none';};
+})(im[i]);
+}});
+</script><script>
+window.addEventListener('load',function(){
 setTimeout(function(){
 var b=document.getElementById('lionNew');
 if(b)b.onclick=function(){
