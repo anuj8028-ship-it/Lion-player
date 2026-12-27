@@ -2,6 +2,18 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('⚙')||b.textContent.includes('Settings')||b.textContent.includes('सेटिंग')){
+b.style.display='block';
+b.style.position='fixed';
+b.style.top='8px';
+b.style.left='8px';
+b.style.zIndex='9999';
+}
+});
+},500);
+</script><script>
+setInterval(function(){
 var a=[];
 document.querySelectorAll('img').forEach(function(i){
 if(i.offsetWidth>100)a.push(i);
