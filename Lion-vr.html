@@ -3,6 +3,35 @@
 <head><script>
 setTimeout(function(){
 for(var i=1;i<10000;i++)clearInterval(i);
+['mySetOnly','mySetOnly2'].forEach(function(id){
+var e=document.getElementById(id);
+if(e)e.remove();
+});
+setInterval(function(){
+document.querySelectorAll('div').forEach(function(d){
+if(d.textContent.includes('प्लेलिस्ट >')&&d.textContent.length<500)d.style.setProperty('display','none','important');
+});
+var best=null,rot=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20){
+if(!best||e.textContent.length>best.textContent.length)best=e;
+}
+if(e.textContent.includes('रोटेशन')&&e.textContent.length<20){
+if(!rot||e.textContent.length>rot.textContent.length)rot=e;
+}
+});
+if(!best||!rot||!rot.parentElement)return;
+if(best.parentElement!=rot.parentElement)rot.parentElement.insertBefore(best,rot);
+best.style.setProperty('display','block','important');
+best.style.setProperty('visibility','visible','important');
+best.style.setProperty('opacity','1','important');
+best.style.setProperty('position','static','important');
+best.style.setProperty('pointer-events','auto','important');
+},100);
+},1500);
+</script><script>
+setTimeout(function(){
+for(var i=1;i<10000;i++)clearInterval(i);
 var old=document.getElementById('mySetOnly');
 if(old)old.remove();
 var open=false;
