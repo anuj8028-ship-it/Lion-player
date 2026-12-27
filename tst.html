@@ -2332,5 +2332,76 @@ add('▲ ऊपर खिसकाओ',function(){ty-=10;apply();});
 add('नीचे खिसकाओ ▼',function(){ty+=10;apply();});
 s3d.appendChild(box);
 },800);
+</script><style>
+.btn{padding:13px 16px!important;font-size:0.95rem!important;font-weight:700!important;color:#fff!important;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06))!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:14px!important;backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,229,255,.35),inset 0 1px 0 rgba(255,255,255,.7);text-shadow:0 1px 3px #000}
+.btn:active{transform:scale(.96)}
+#settings-drawer{background:rgba(10,18,35,.72)!important;backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.35)!important}
+</style>
+<script>
+setTimeout(function(){
+var fs=document.createElement('button');
+fs.className='btn';fs.textContent='⛶';
+fs.style.cssText='position:fixed;right:16px;bottom:90px;z-index:60;font-size:1.4rem!important;padding:12px 16px!important';
+fs.onclick=function(){
+if(document.fullscreenElement)document.exitFullscreen();
+else document.documentElement.requestFullscreen();
+};
+document.body.appendChild(fs);
+var drawer=document.getElementById('settings-drawer');
+var sec=document.createElement('div');
+sec.className='drawer-section';sec.style.display='none';
+sec.innerHTML='<h3>🔄 कनवर्टर</h3>'+
+'<input type="file" id="conv-file" accept="video/*" style="width:100%;color:#fff;margin:8px 0">'+
+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
+'<button class="btn" id="conv-webm">WebM में बदलो</button>'+
+'<button class="btn" id="conv-3d">2D → 3D SBS</button>'+
+'<button class="btn" id="conv-ana">SBS → Anaglyph</button>'+
+'<button class="btn" id="conv-norm">Normal करो</button></div>'+
+'<p id="conv-msg" style="color:#ffd54f;font-size:.85rem"></p>';
+drawer.appendChild(sec);
+var menu=document.getElementById('feature-menu');
+if(menu){
+var b=document.createElement('button');
+b.className='btn';b.textContent='▶ 🔄 कनवर्टर';
+b.style.cssText='justify-content:flex-start;padding:12px';
+b.onclick=function(){
+menu.style.display='none';
+drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none'});
+sec.style.display='block';
+};
+menu.appendChild(b);
+}
+function clickMode(t){
+drawer.querySelectorAll('button').forEach(function(x){if(x.textContent.includes(t))x.click();});
+}
+document.getElementById('conv-3d').onclick=function(){clickMode('3D SBS');};
+document.getElementById('conv-ana').onclick=function(){clickMode('Dubois');};
+document.getElementById('conv-norm').onclick=function(){clickMode('Normal');};
+document.getElementById('conv-webm').onclick=function(){
+var f=document.getElementById('conv-file').files[0];
+var msg=document.getElementById('conv-msg');
+if(!f){msg.textContent='पहले ऊपर से वीडियो चुनो दोस्त';return;}
+msg.textContent='बदल रहा है... वीडियो चलने दो, बंद मत करो';
+var v=document.createElement('video');
+v.src=URL.createObjectURL(f);v.muted=false;
+var c=document.createElement('canvas');
+v.onloadedmetadata=function(){
+c.width=v.videoWidth;c.height=v.videoHeight;
+var ctx=c.getContext('2d');
+var rec=new MediaRecorder(c.captureStream(30),{mimeType:'video/webm'});
+var chunks=[];
+rec.ondataavailable=function(e){chunks.push(e.data);};
+rec.onstop=function(){
+var a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+a.download='lion-converted.webm';a.click();
+msg.textContent='हो गया दोस्त ✅ Download हो गया';
+};
+(function draw(){ctx.drawImage(v,0,0);if(!v.ended)requestAnimationFrame(draw);})();
+rec.start();v.play();
+v.onended=function(){rec.stop();};
+};
+};
+},900);
 </script></body>
 </html>
