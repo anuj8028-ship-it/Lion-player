@@ -2574,5 +2574,21 @@ r.onerror=function(){out.textContent='🎤 अनुमति दो दोस�
 r.start();out.textContent='🎤 बोलो दोस्त...';
 };
 },1500);
+</script><script>
+setTimeout(function(){
+var old=document.getElementById('silver-lion');
+if(old)old.remove();
+var lion=document.createElement('div');
+lion.id='silver-lion';
+lion.innerHTML='<div style="font-size:260px;line-height:1.05;filter:grayscale(1) brightness(2.2) contrast(1.1);text-shadow:0 0 35px #fff,0 0 70px silver">🦁</div>'+
+'<div style="font-size:22px;font-weight:900;letter-spacing:5px;color:#e8e8e8;text-shadow:0 0 12px silver,0 2px 4px #000">MAKE IN INDIA</div>';
+lion.style.cssText='position:fixed;left:0;right:0;top:18%;z-index:45;display:flex;flex-direction:column;align-items:center;pointer-events:none';
+document.body.appendChild(lion);
+var vid=document.querySelector('video');
+if(vid){
+vid.addEventListener('play',function(){lion.style.display='none';});
+vid.addEventListener('pause',function(){lion.style.display='flex';});
+}
+},1700);
 </script></body>
 </html>
