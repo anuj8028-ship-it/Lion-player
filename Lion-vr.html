@@ -2,6 +2,16 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+var best=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('सेटिंग्स')&&e.textContent.length<20)best=e;
+});
+if(!best)return;
+if(best.parentNode!=document.body)document.body.appendChild(best);
+best.style.cssText+=';position:fixed!important;top:8px!important;left:8px!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;';
+},500);
+</script><script>
+setInterval(function(){
 document.querySelectorAll('button').forEach(function(b){
 if(b.textContent.includes('⚙')||b.textContent.includes('Settings')||b.textContent.includes('सेटिंग')){
 b.style.display='block';
