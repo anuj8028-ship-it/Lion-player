@@ -2269,5 +2269,35 @@
 <style>
 .lion-icon{display:none!important}
 #settings-drawer{right:12px!important;max-width:calc(100vw - 24px)!important}
-</style></body>
+</style><script>
+setTimeout(function(){
+var drawer=document.getElementById('settings-drawer');
+if(!drawer)return;
+var secs=drawer.querySelectorAll('.drawer-section');
+var menu=document.createElement('div');
+menu.id='feature-menu';
+menu.style.cssText='display:flex;flex-direction:column;gap:8px';
+secs.forEach(function(s){
+var h=s.querySelector('h3');
+var b=document.createElement('button');
+b.className='btn';
+b.textContent='▶ '+(h?h.textContent:'सेटिंग्स');
+b.style.cssText='justify-content:flex-start;padding:12px;font-size:0.9rem';
+b.onclick=function(){
+menu.style.display='none';
+secs.forEach(function(x){x.style.display='none'});
+s.style.display='block';
+};
+menu.appendChild(b);
+s.style.display='none';
+});
+var header=drawer.querySelector('.drawer-header');
+header.after(menu);
+header.querySelector('span').style.cursor='pointer';
+header.querySelector('span').onclick=function(){
+secs.forEach(function(x){x.style.display='none'});
+menu.style.display='flex';
+};
+},500);
+</script></body>
 </html>
