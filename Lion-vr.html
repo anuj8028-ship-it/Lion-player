@@ -2,6 +2,20 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)e.style.display='none';
+});
+var m=null;
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Mirror')||b.textContent.includes('मिरर'))m=b;
+});
+if(!m)return;
+var bar=m.parentElement;
+if(bar.parentNode!=document.body)document.body.appendChild(bar);
+bar.style.cssText+=';position:fixed!important;top:8px!important;right:8px!important;left:auto!important;z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;';
+},500);
+</script><script>
+setInterval(function(){
 var best=null;
 document.querySelectorAll('button,div,span,a').forEach(function(e){
 if(e.textContent.includes('सेटिंग्स')&&e.textContent.length<20)best=e;
