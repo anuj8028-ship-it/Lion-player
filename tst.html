@@ -2690,5 +2690,18 @@ lion.innerHTML='<div id="lion-img" style="position:relative;width:3in;max-width:
 lion.style.opacity='1';
 lion.style.transition='opacity .5s';
 },2500);
+</script><script>
+setTimeout(function(){
+var lion=document.getElementById('silver-lion');
+if(!lion)return;
+var src='https://w7.pngwing.com/pngs/853/487/png-transparent-make-in-india-logo.png';
+lion.style.top='44%';
+lion.style.transform='translateY(-50%)';
+lion.innerHTML='<div id="lion-img" style="position:relative;width:4.5in;max-width:96vw;height:3in;filter:grayscale(1) brightness(1.5) contrast(1.15) drop-shadow(0 0 20px silver)">'+
+'<img src="'+src+'" style="position:absolute;left:0;top:0;width:100%;clip-path:inset(0 0 56% 0)">'+
+'<img src="'+src+'" style="position:absolute;left:0;top:-0.42in;width:100%;clip-path:inset(56% 0 0 0)">'+
+'</div>';
+lion.style.opacity='1';
+},2700);
 </script></body>
 </html>
