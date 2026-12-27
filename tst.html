@@ -2299,5 +2299,38 @@ secs.forEach(function(x){x.style.display='none'});
 menu.style.display='flex';
 };
 },500);
+</script><script>
+setTimeout(function(){
+var canvas=document.getElementById('gl-canvas');
+var tx=0,ty=0,dep=1;
+function apply(){canvas.style.transform='translate('+tx+'px,'+ty+'px) scale('+dep+')';}
+var bar=document.createElement('div');
+bar.style.cssText='position:fixed;top:16px;left:16px;z-index:60;display:flex;gap:8px';
+[['🔄 रोटेशन','btn-top-rotate'],['🔒 लॉक','btn-top-lock']].forEach(function(x){
+var b=document.createElement('button');b.className='btn';b.textContent=x[0];
+b.onclick=function(){var t=document.getElementById(x[1]);if(t)t.click();};
+bar.appendChild(b);
+});
+document.body.appendChild(bar);
+var secs=document.querySelectorAll('#settings-drawer .drawer-section');
+var s3d=null;
+secs.forEach(function(s){if(s.textContent.includes('एनाग्लिफ़'))s3d=s;});
+if(!s3d)return;
+var box=document.createElement('div');
+box.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px';
+function add(txt,fn){
+var b=document.createElement('button');b.className='btn';b.textContent=txt;
+b.style.justifyContent='center';b.onclick=fn;box.appendChild(b);
+}
+add('Depth − कम',function(){dep=Math.max(0.9,dep-0.02);apply();});
+add('Depth + ज्यादा',function(){dep=Math.min(1.2,dep+0.02);apply();});
+add('L/R आँख बदलें',function(){var t=document.getElementById('btn-swap-eyes');if(t)t.click();});
+add('बीच में लाओ',function(){tx=0;ty=0;dep=1;apply();});
+add('◀ बाएँ खिसकाओ',function(){tx-=10;apply();});
+add('दाएँ खिसकाओ ▶',function(){tx+=10;apply();});
+add('▲ ऊपर खिसकाओ',function(){ty-=10;apply();});
+add('नीचे खिसकाओ ▼',function(){ty+=10;apply();});
+s3d.appendChild(box);
+},800);
 </script></body>
 </html>
