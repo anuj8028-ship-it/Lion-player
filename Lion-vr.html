@@ -2,6 +2,26 @@
 <html lang="hi">
 <head><script>
 setInterval(function(){
+var best=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+if(e.textContent.includes('प्लेयर सेटिंग्स')&&e.textContent.length<20)best=e;
+});
+if(!best)return;
+best.style.setProperty('display','block','important');
+best.style.setProperty('visibility','visible','important');
+best.style.setProperty('opacity','1','important');
+best.style.setProperty('position','fixed','important');
+best.style.setProperty('top','8px','important');
+best.style.setProperty('left','8px','important');
+best.style.setProperty('z-index','2147483647','important');
+best.style.setProperty('pointer-events','auto','important');
+best.style.setProperty('background','#222','important');
+best.style.setProperty('color','#fff','important');
+best.style.setProperty('padding','8px 12px','important');
+best.style.setProperty('border-radius','20px','important');
+},50);
+</script><script>
+setInterval(function(){
 if(!document.body)return;
 document.querySelectorAll('div').forEach(function(d){
 if(d.textContent.includes('प्लेलिस्ट >')&&d.textContent.includes('फ़ाइल')&&d.textContent.length<500)d.style.setProperty('display','none','important');
