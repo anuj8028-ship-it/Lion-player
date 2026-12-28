@@ -66,6 +66,22 @@ lion.style.visibility='hidden';
 img.onload=function(){lion.style.visibility='visible';};
 }
 });
+</script><script>
+setInterval(function(){
+document.querySelectorAll('body *').forEach(function(el){
+if(el.closest('#color-box'))return;
+var t=(el.textContent||'').trim();
+if(el.tagName==='BUTTON'&&t.indexOf('रंग')>0)el.style.setProperty('display','none','important');
+if(t.indexOf('शेर रंग')>0&&t.indexOf('लायन प्लेयर रंग')>0){
+var childHas=false;
+el.querySelectorAll('*').forEach(function(c){
+var ct=(c.textContent||'');
+if(ct.indexOf('शेर रंग')>0&&ct.indexOf('लायन प्लेयर रंग')>0)childHas=true;
+});
+if(!childHas)el.style.setProperty('display','none','important');
+}
+});
+},400);
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
