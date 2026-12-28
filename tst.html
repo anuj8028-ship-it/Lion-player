@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head>
+<head><style>
+#silver-lion{background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;animation:none!important}
+</style>
+<script>
+new MutationObserver(function(m,o){
+var lion=document.getElementById('silver-lion');
+if(!lion)return;
+o.disconnect();
+lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6in;max-width:97vw;display:block">'+
+'<div id="lion-player-text" style="text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;text-shadow:0 0 16px currentColor">LION-PLAYER</div>';
+lion.style.opacity='1';
+}).observe(document.documentElement,{childList:true,subtree:true});
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>लायन प्लेयर — 3D · VR · Curved TV · AI Voice · HDR</title>
