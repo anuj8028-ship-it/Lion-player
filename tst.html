@@ -4,8 +4,7 @@
 #silver-lion{background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;animation:none!important}
 </style>
 <script>
-new MutationObserver(function(m,o){
-var lion=document.getElementById('silver-lion');
+new MutationObserver(function(m,o){var lion=document.querySelector('.lion-home-trigger');
 if(!lion)return;
 o.disconnect();
 lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6in;max-width:97vw;display:block">'+
