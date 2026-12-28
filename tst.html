@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head><style>
-#silver-lion{background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;animation:none!important}
+#silver-lion{background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;animation:none!important}.lion-home-trigger{opacity:0}
 </style>
 <script>
 new MutationObserver(function(m,o){var lion=document.querySelector('.lion-home-trigger');
@@ -11,6 +11,22 @@ lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6
 '<div id="lion-player-text" style="text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;text-shadow:0 0 16px currentColor">LION-PLAYER</div>';
 lion.style.opacity='1';
 }).observe(document.documentElement,{childList:true,subtree:true});
+</script><script>
+history.pushState(null,'',location.href);
+window.addEventListener('popstate',function(){
+var c=document.getElementById('player-container');
+var v=document.getElementById('video-el');
+var o=document.getElementById('drop-overlay');
+if(c&&!c.classList.contains('is-home')){
+if(v)v.pause();
+if(document.fullscreenElement)document.exitFullscreen();
+c.classList.add('is-home');
+if(o)o.classList.remove('hidden');
+history.pushState(null,'',location.href);
+}else{
+history.back();
+}
+});
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
