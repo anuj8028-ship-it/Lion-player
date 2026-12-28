@@ -1,17 +1,36 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html  lang="hi">
 <head><style>
-#silver-lion{background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;animation:none!important}.lion-home-trigger{opacity:0}
+.lion-icon,.lion-title{display:none!important}
+#lion-img{width:min(92vw,6in);display:block}
+#lion-player-text{text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;text-shadow:0 0 16px currentColor}
+#color-box{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:rgba(16,22,36,.55);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 14px;color:#fff;font-size:13px;display:flex;flex-direction:column;gap:8px}
+#color-box .row{display:flex;align-items:center;gap:8px}
+#color-box .dot{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer}
 </style>
 <script>
-new MutationObserver(function(m,o){var lion=document.querySelector('.lion-home-trigger');
-if(!lion)return;
-o.disconnect();
-lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6in;max-width:97vw;display:block">'+
-'<div id="lion-player-text" style="text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;text-shadow:0 0 16px currentColor">LION-PLAYER</div>';
-lion.style.opacity='1';
-}).observe(document.documentElement,{childList:true,subtree:true});
-</script><script>
+document.addEventListener('DOMContentLoaded',function(){
+var lion=document.querySelector('.lion-home-trigger');
+if(lion){
+var img=document.createElement('img');
+img.id='lion-img';img.src='IMG-20261227-WA0270.webp';
+var txt=document.createElement('div');
+txt.id='lion-player-text';txt.textContent='LION-PLAYER';
+lion.prepend(txt);lion.prepend(img);
+}
+var colors=[['silver','none'],['gold','sepia(1) saturate(4) hue-rotate(5deg)'],['#00e5ff','sepia(1) saturate(5) hue-rotate(150deg)'],['#ff2a85','sepia(1) saturate(5) hue-rotate(290deg)'],['#7CFC00','sepia(1) saturate(5) hue-rotate(70deg)']];
+var box=document.createElement('div');box.id='color-box';
+[['शेर रंग',0],['लायन प्लेयर रंग',1]].forEach(function(r){
+var row=document.createElement('div');row.className='row';
+row.innerHTML='<span>'+r[0]+'</span>';
+colors.forEach(function(c){
+var d=document.createElement('div');d.className='dot';d.style.background=c[0];
+d.onclick=function(e){e.stopPropagation();e.preventDefault();
+if(r[1]===0)document.getElementById('lion-img').style.filter=c[1];
+else document.getElementById('lion-player-text').style.color=c[0];};
+row.appendChild(d);});
+box.appendChild(row);});
+document.body.appendChild(box);
 history.pushState(null,'',location.href);
 window.addEventListener('popstate',function(){
 var c=document.getElementById('player-container');
@@ -23,9 +42,8 @@ if(document.fullscreenElement)document.exitFullscreen();
 c.classList.add('is-home');
 if(o)o.classList.remove('hidden');
 history.pushState(null,'',location.href);
-}else{
-history.back();
-}
+}else{history.back();}
+});
 });
 </script>
   <meta charset="UTF-8" />
