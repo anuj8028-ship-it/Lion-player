@@ -2827,5 +2827,64 @@ e=e.parentElement;
 };
 im.src='IMG-20261227-WA0270.webp';
 })();
+</script><style>
+#silver-lion::before,#silver-lion::after{content:none!important;display:none!important;background:transparent!important}
+</style>
+<script>
+(function(){
+function killPatch(){
+var lion=document.getElementById('silver-lion');
+if(!lion)return;
+var lr=lion.getBoundingClientRect();
+document.querySelectorAll('body *').forEach(function(e){
+if(e.id==='lion-img'||e.id==='lion-player-text')return;
+var r=e.getBoundingClientRect();
+var bg=getComputedStyle(e).backgroundColor;
+if(r.width>innerWidth*0.9&&r.height>60&&r.height<innerHeight*0.6&&r.top<lr.bottom&&r.bottom>lr.top&&bg!=='rgba(0, 0, 0, 0)'){
+e.style.setProperty('background','transparent','important');
+e.style.setProperty('box-shadow','none','important');
+}
+});
+}
+setInterval(killPatch,500);
+history.pushState({lion:0},'');
+var videoOpen=false;
+setInterval(function(){
+var v=document.querySelector('video');
+var open=!!(v&&(v.currentSrc||v.src)&&v.getBoundingClientRect().width>100&&getComputedStyle(v).display!=='none');
+if(open&&!videoOpen){videoOpen=true;history.pushState({lion:2},'');}
+if(!open)videoOpen=false;
+},500);
+window.addEventListener('popstate',function(){
+var v=document.querySelector('video');
+if(videoOpen&&v){
+videoOpen=false;
+v.pause();
+var e=v;
+while(e&&e!==document.body){
+if(getComputedStyle(e).position==='fixed'){e.style.display='none';break;}
+e=e.parentElement;
+}
+v.style.display='none';
+history.pushState({lion:1},'');
+return;
+}
+var homeBtn=null;
+document.querySelectorAll('button,div,span,a').forEach(function(e){
+var t=(e.textContent||'').trim();
+if(t==='🏠'||t==='होम'||t==='Home')homeBtn=e;
+});
+var lion=document.getElementById('silver-lion');
+var homeVisible=lion&&lion.getBoundingClientRect().width>100&&getComputedStyle(lion).display!=='none';
+if(homeBtn&&!homeVisible){
+homeBtn.click();
+history.pushState({lion:0},'');
+}else if(!homeVisible){
+history.pushState({lion:0},'');
+}else{
+history.back();
+}
+});
+})();
 </script></body>
 </html>
