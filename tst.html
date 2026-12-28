@@ -2793,5 +2793,39 @@ var lion=document.getElementById('silver-lion');
 if(lion)lion.style.background='transparent';
 },300);
 })();
+</script><script>
+(function(){
+var im=new Image();
+im.onload=function(){
+var c=document.createElement('canvas');
+c.width=im.naturalWidth;c.height=im.naturalHeight;
+var x=c.getContext('2d');x.drawImage(im,0,0);
+var d=x.getImageData(0,0,c.width,c.height);
+for(var i=0;i<d.data.length;i+=4){
+var r=d.data[i],g=d.data[i+1],b=d.data[i+2];
+var a=Math.max(r,g,b);
+if(a<20){d.data[i+3]=0;}
+else{d.data[i+3]=a;d.data[i]=r*255/a;d.data[i+1]=g*255/a;d.data[i+2]=b*255/a;}
+}
+x.putImageData(d,0,0);
+var url=c.toDataURL('image/png');
+var t=setInterval(function(){
+var img=document.getElementById('lion-img');
+if(!img)return;
+clearInterval(t);
+img.src=url;
+img.style.setProperty('background','transparent','important');
+img.style.setProperty('box-shadow','none','important');
+var e=img.parentElement;
+while(e&&e!==document.body){
+e.style.setProperty('background','transparent','important');
+e.style.setProperty('box-shadow','none','important');
+e.style.setProperty('border','none','important');
+e=e.parentElement;
+}
+},300);
+};
+im.src='IMG-20261227-WA0270.webp';
+})();
 </script></body>
 </html>
