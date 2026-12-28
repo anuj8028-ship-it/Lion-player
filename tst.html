@@ -58,7 +58,7 @@ var stage='home',leaving=false;
 function push(){history.pushState(null,'',location.href);}
 push();
 new MutationObserver(function(){
-stage=cont.classList.contains('is-home')?'home':'video';
+stage=cont.classList.contains('is-home')?'home':(stage==='playlist'?'playlist':'video');
 if(stage==='video'){overlay.style.display='none';box.classList.remove('open');}
 }).observe(cont,{attributes:true,attributeFilter:['class']});
 window.addEventListener('popstate',function(){
