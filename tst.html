@@ -46,6 +46,26 @@ history.pushState(null,'',location.href);
 }else{history.back();}
 });
 });
+</script><script>
+document.addEventListener('DOMContentLoaded',function(){
+var st=document.createElement('style');
+st.textContent='#drop-overlay{position:fixed!important;inset:0!important;height:100dvh!important;background:#05070c!important;z-index:40!important}#player-container.is-home .hud-top,#player-container.is-home .hud-bottom,#player-container.is-home #playlist-panel{display:none!important}';
+document.head.appendChild(st);
+document.querySelectorAll('body *').forEach(function(el){
+if(el.closest('#color-box'))return;
+var t=(el.textContent||'').trim();
+if(t==='🎨 रंग'||t==='रंग')el.style.display='none';
+if(t.indexOf('शेर रंग')===0&&t.indexOf('लायन प्लेयर रंग')>0&&el.children.length<6)el.style.display='none';
+});
+var box=document.getElementById('color-box');
+if(box)box.style.setProperty('display','flex','important');
+var img=document.getElementById('lion-img');
+var lion=document.querySelector('.lion-home-trigger');
+if(img&&lion&&!img.complete){
+lion.style.visibility='hidden';
+img.onload=function(){lion.style.visibility='visible';};
+}
+});
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
