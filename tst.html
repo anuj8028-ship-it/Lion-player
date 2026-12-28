@@ -2720,5 +2720,34 @@ lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6
 '<div style="text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;margin-top:-8px;text-shadow:0 0 16px silver">LION-PLAYER</div>';
 lion.style.opacity='1';
 },2900);
+</script><script>
+setTimeout(function(){
+var lion=document.getElementById('silver-lion');
+if(!lion)return;
+lion.style.background='radial-gradient(circle at 50% 45%,#0a1428,#02040a 75%)';
+lion.style.isolation='isolate';
+lion.style.overflow='visible';
+lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6in;max-width:97vw;display:block;mix-blend-mode:screen">'+
+'<div id="lion-player-text" style="position:relative;z-index:5;text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;margin-top:4px;text-shadow:0 0 16px currentColor">LION-PLAYER</div>';
+lion.style.opacity='1';
+document.querySelectorAll('img,svg').forEach(function(e){
+if(e.id!=='lion-img'&&!lion.contains(e))e.style.display='none';
+});
+document.querySelectorAll('body *').forEach(function(e){
+var t=(e.textContent||'').trim();
+if((t==='🦁'||t==='🦁🦁')&&!lion.contains(e))e.style.display='none';
+});
+document.querySelectorAll('body *').forEach(function(e){
+if((e.textContent||'').indexOf('लायन प्लेयर रंग')>-1&&e.children.length>3){
+Array.prototype.forEach.call(e.children,function(d){
+d.addEventListener('click',function(){
+var c=getComputedStyle(d).backgroundColor;
+var txt=document.getElementById('lion-player-text');
+if(txt&&c&&c!=='rgba(0, 0, 0, 0)')txt.style.color=c;
+});
+});
+}
+});
+},3200);
 </script></body>
 </html>
