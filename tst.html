@@ -82,6 +82,40 @@ if(!childHas)el.style.setProperty('display','none','important');
 }
 });
 },400);
+</script><script>
+document.addEventListener('click',function(e){
+var el=e.target;
+if(el.closest('#color-box'))return;
+var box=el;
+while(box&&!(box.textContent||'').includes('लायन प्लेयर रंग'))box=box.parentElement;
+if(!box||box===document.body)return;
+var r=el.getBoundingClientRect();
+if(r.width>45||r.height>45)return;
+e.stopPropagation();e.preventDefault();
+var bg=getComputedStyle(el).backgroundColor;
+var m=bg.match(/\d+/g);if(!m)return;
+var R=+m[0],G=+m[1],B=+m[2];
+var mx=Math.max(R,G,B),mn=Math.min(R,G,B);
+var hue=0;
+if(mx!==mn){
+if(mx===R)hue=60*((G-B)/(mx-mn));
+else if(mx===G)hue=60*((B-R)/(mx-mn))+120;
+else hue=60*((R-G)/(mx-mn))+240;
+}
+if(hue<0)hue+=360;
+var br=box.getBoundingClientRect();
+var isText=e.clientY>br.top+br.height/2;
+if(isText){
+document.getElementById('lion-player-text').style.color=bg;
+}else{
+var img=document.getElementById('lion-img');
+img.style.filter=(mx-mn<25)?'none':'sepia(1) saturate(5) hue-rotate('+(hue-35)+'deg)';
+}
+},true);
+setInterval(function(){
+var b=document.getElementById('color-box');
+if(b)b.style.setProperty('display','none','important');
+},400);
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
