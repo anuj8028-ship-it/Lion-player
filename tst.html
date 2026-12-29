@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded',function(){
 var lion=document.querySelector('.lion-home-trigger');
 var overlay=document.getElementById('drop-overlay');
 var cont=document.getElementById('player-container');
-var video=document.getElementById('video-el');
+if(!lion){lion=document.createElement('div');lion.className='lion-home-trigger';overlay.appendChild(lion);}var video=document.getElementById('video-el');
 var st=document.createElement('style');
 st.textContent=
 '.lion-icon,.lion-title{display:none!important}'+
