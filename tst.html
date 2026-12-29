@@ -3061,5 +3061,7 @@ leaving=true;history.back();
 })();
 </script><script>
 document.getElementById('video-el').addEventListener('play',function(){document.getElementById('playlist-panel').classList.add('collapsed');});
+</script><script>
+setInterval(function(){var v=document.getElementById('video-el');var p=document.getElementById('playlist-panel');if(v&&p&&!v.paused&&v.currentTime>0)p.classList.add('collapsed');},300);
 </script></body>
 </html>
