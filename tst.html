@@ -55,7 +55,7 @@ btn.onclick=function(e){e.stopPropagation();e.preventDefault();box.classList.tog
 top.prepend(btn);
 }
 var stage='home',leaving=false;
-setTimeout(function(){if(!video.src)cont.classList.add('is-home')},600);function push(){history.pushState(null,'',location.href);}
+setTimeout(function(){cont.classList.add('is-home');overlay.style.display='flex'},900);setTimeout(function(){if(!video.src)cont.classList.add('is-home')},600);function push(){history.pushState(null,'',location.href);}
 push();
 new MutationObserver(function(){
 stage=cont.classList.contains('is-home')?'home':(stage==='playlist'?'playlist':'video');
