@@ -70,10 +70,10 @@ if(voice&&voice.classList.contains('open')){voice.classList.remove('open');push(
 if(document.fullscreenElement){document.exitFullscreen();push();return;}
 if(stage==='video'){
 if(video)video.pause();
-stage='home';
-cont.classList.add('hud-hidden','is-home');
+stage='playlist';
+cont.classList.add('hud-hidden');
 var pl=document.getElementById('playlist-panel');
-if(pl)pl.classList.add('collapsed');overlay.classList.remove('hidden');overlay.style.display='flex';
+if(pl)pl.classList.remove('collapsed');overlay.classList.add('hidden');overlay.style.display='none
 push();return;
 }
 if(stage==='playlist'){
