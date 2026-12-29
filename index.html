@@ -3184,5 +3184,28 @@ show();
 addCurve4();
 setInterval(addCurve4,1000);
 </script><script>alert('CURVE TEST');</script>-->
---><script>alert('CURVE TEST2');</script></body>
+--><style>
+body.curve-on video{transform:perspective(900px) rotateY(-4deg) rotateX(2deg) scale(1.03);border-radius:24px}
+</style>
+<script>
+function addCurve5(){
+if(document.getElementById('curve-btn5'))return;
+var heads=[].slice.call(document.querySelectorAll('*')).filter(function(e){
+return e.textContent.indexOf('सभी प्लेयर सेटिंग्स')>-1 && e.textContent.length<40;
+}).sort(function(a,b){return a.textContent.length-b.textContent.length;});
+if(!heads.length)return;
+var panel=heads[0].parentElement;
+while(panel && panel.querySelectorAll('div,button').length<6)panel=panel.parentElement;
+if(!panel)return;
+var btn=document.createElement('button');
+btn.id='curve-btn5';
+btn.style.cssText='width:100%;margin-top:10px;padding:14px;text-align:left;border-radius:12px;border:1px solid silver;background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer';
+function show(){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(document.body.classList.contains('curve-on')?'ON':'OFF');}
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.toggle('curve-on');show();};
+panel.appendChild(btn);
+show();
+}
+addCurve5();
+setInterval(addCurve5,1000);
+</script></body>
 </html>
