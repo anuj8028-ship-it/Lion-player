@@ -3070,5 +3070,41 @@ b.onclick=function(){var v=document.getElementById('video-el');var p=document.ge
 </script><script>
 var b2=document.createElement('button');b2.innerText='⬅';b2.style.cssText='position:fixed;top:60px;left:10px;z-index:2147483647;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:red;color:#fff;font-size:24px;';document.body.appendChild(b2);
 b2.onclick=function(){var v=document.getElementById('video-el');var p=document.getElementById('playlist-panel');if(v)v.pause();if(p){p.classList.remove('collapsed');p.style.display='block';p.scrollIntoView();}};
-</script><script>alert('TEST BUTTON');</script></body>
+</script><style>
+body.curve-on #player-container{transform:scale(.93);border-radius:28px;overflow:hidden;position:relative;z-index:2;box-shadow:0 0 35px rgba(192,192,192,.45)}
+.curve-layer{position:fixed;inset:3.5vh 3.5vw;border:2px solid rgba(192,192,192,.75);border-radius:28px;background:linear-gradient(135deg,rgba(192,192,192,.16),rgba(0,0,0,.05));pointer-events:none;z-index:1;display:none}
+body.curve-on .curve-layer{display:block}
+</style>
+<script>
+[-15,-10,-5,5,10,15].forEach(function(a,i){
+var d=document.createElement('div');
+d.className='curve-layer';
+d.style.transform='perspective(900px) rotateY('+a+'deg) scale('+(1.015+i*0.012)+')';
+document.body.appendChild(d);
+});
+function addCurveButton(){
+if(document.getElementById('curve-btn'))return;
+var rows=[].slice.call(document.querySelectorAll('button,summary,div')).filter(function(e){
+return e.textContent.indexOf('भाषा कनवर्टर')>-1 && e.textContent.length<60;
+}).sort(function(a,b){return a.textContent.length-b.textContent.length;});
+if(!rows.length)return;
+var row=rows[0].closest('button,summary')||rows[0];
+var btn=row.cloneNode(false);
+btn.removeAttribute('id');
+btn.id='curve-btn';
+btn.style.width='100%';
+btn.style.cursor='pointer';
+function show(on){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(on?'ON':'OFF');}
+function setCurve(on){
+document.body.classList.toggle('curve-on',on);
+localStorage.setItem('curveScreen',on?'1':'0');
+show(on);
+}
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();setCurve(!document.body.classList.contains('curve-on'));};
+row.parentNode.insertBefore(btn,row.nextSibling);
+setCurve(localStorage.getItem('curveScreen')==='1');
+}
+addCurveButton();
+setTimeout(addCurveButton,1000);
+</script></body>
 </html>
