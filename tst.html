@@ -3027,5 +3027,37 @@ history.pushState({trap:1},'');
 }
 });
 })();
-</script>--></body>
+</script>--<script>
+(function(){
+var leaving=false;
+function push(){history.pushState(null,'',location.href);}
+push();
+window.addEventListener('popstate',function(e){
+e.stopImmediatePropagation();
+if(leaving){history.back();return;}
+var cont=document.getElementById('player-container');
+var overlay=document.getElementById('drop-overlay');
+var video=document.getElementById('video-el');
+var pl=document.getElementById('playlist-panel');
+var drawer=document.getElementById('settings-drawer');
+var voice=document.getElementById('voice-box');
+if(drawer&&drawer.classList.contains('open')){drawer.classList.remove('open');push();return;}
+if(voice&&voice.classList.contains('open')){voice.classList.remove('open');push();return;}
+if(document.fullscreenElement){document.exitFullscreen();push();return;}
+if(cont&&!cont.classList.contains('is-home')&&pl&&pl.classList.contains('collapsed')){
+if(video)video.pause();
+cont.classList.remove('hud-hidden');
+pl.classList.remove('collapsed');
+if(overlay){overlay.classList.add('hidden');overlay.style.display='none';}
+push();return;
+}
+if(cont&&!cont.classList.contains('is-home')){
+cont.classList.add('is-home');
+if(overlay){overlay.classList.remove('hidden');overlay.style.display='flex';}
+push();return;
+}
+leaving=true;history.back();
+},true);
+})();
+</script></body>
 </html>
