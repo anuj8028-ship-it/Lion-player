@@ -3106,5 +3106,42 @@ setCurve(localStorage.getItem('curveScreen')==='1');
 }
 addCurveButton();
 setTimeout(addCurveButton,1000);
+</script><style>
+body.curve-on #player-container{transform:scale(.93);border-radius:28px;overflow:hidden;position:relative;z-index:2}
+.curve-layer{position:fixed;inset:3.5vh 3.5vw;border:2px solid rgba(192,192,192,.75);border-radius:28px;pointer-events:none;z-index:1;display:none}
+body.curve-on .curve-layer{display:block}
+</style>
+<script>
+if(!document.querySelector('.curve-layer')){
+[-15,-10,-5,5,10,15].forEach(function(a,i){
+var d=document.createElement('div');
+d.className='curve-layer';
+d.style.transform='perspective(900px) rotateY('+a+'deg) scale('+(1.015+i*0.012)+')';
+document.body.appendChild(d);
+});
+}
+function addCurve2(){
+if(document.getElementById('curve-btn2'))return;
+var rows=[].slice.call(document.querySelectorAll('button,summary')).filter(function(e){
+return e.textContent.indexOf('कनवर्टर')>-1;
+}).sort(function(a,b){return a.textContent.length-b.textContent.length;});
+if(!rows.length)return;
+var row=rows[0];
+var target=row.closest('details')||row;
+var btn=document.createElement('button');
+btn.id='curve-btn2';
+btn.className=row.className;
+btn.style.width='100%';
+btn.style.marginTop='8px';
+btn.style.padding='12px';
+btn.style.textAlign='left';
+btn.style.cursor='pointer';
+function show(){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(document.body.classList.contains('curve-on')?'ON':'OFF');}
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.toggle('curve-on');show();};
+target.parentNode.insertBefore(btn,target.nextSibling);
+show();
+}
+addCurve2();
+setInterval(addCurve2,1000);
 </script></body>
 </html>
