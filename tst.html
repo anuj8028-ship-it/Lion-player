@@ -71,7 +71,7 @@ if(document.fullscreenElement){document.exitFullscreen();push();return;}
 if(stage==='video'){
 if(video)video.pause();
 stage='playlist';
-cont.classList.add('hud-hidden');
+cont.classList.remove('hud-hidden');
 var pl=document.getElementById('playlist-panel');
 if(pl)pl.classList.remove('collapsed');overlay.classList.add('hidden');overlay.style.display='none
 push();return;
