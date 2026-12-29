@@ -3063,5 +3063,9 @@ leaving=true;history.back();
 document.getElementById('video-el').addEventListener('play',function(){document.getElementById('playlist-panel').classList.add('collapsed');});
 </script><script>
 setInterval(function(){var v=document.getElementById('video-el');var p=document.getElementById('playlist-panel');if(v&&p&&!v.paused&&v.currentTime>0)p.classList.add('collapsed');},300);
+</script><script>
+var b=document.createElement('button');b.innerText='⬅';b.style.cssText='position:fixed;top:10px;left:10px;z-index:99999;width:42px;height:42px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:22px;display:none;';document.body.appendChild(b);
+setInterval(function(){var v=document.getElementById('video-el');b.style.display=(v&&!v.paused)?'block':'none';},300);
+b.onclick=function(){var v=document.getElementById('video-el');var p=document.getElementById('playlist-panel');if(v)v.pause();if(p){p.classList.remove('collapsed');p.style.display='block';p.scrollIntoView();}if(document.fullscreenElement)document.exitFullscreen();};
 </script></body>
 </html>
