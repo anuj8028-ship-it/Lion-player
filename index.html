@@ -3185,7 +3185,13 @@ addCurve4();
 setInterval(addCurve4,1000);
 </script><script>alert('CURVE TEST');</script>-->
 --><style>
-canvas,video{transform:scaleY(1.45)!important;transform-origin:center!important}
+</style><script>
+let lionZoom=1.35,lionDist=0;
+function lionApply(){document.querySelectorAll('canvas,video').forEach(e=>{e.style.setProperty('transform','scale(1.06,'+lionZoom+')','important');e.style.transformOrigin='center'})}
+setInterval(lionApply,700);
+addEventListener('touchmove',e=>{if(e.touches.length==2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lionDist)lionZoom=Math.max(.6,Math.min(2.4,lionZoom*d/lionDist));lionDist=d;lionApply()}},{passive:true});
+addEventListener('touchend',()=>lionDist=0);
+</script><style>
 </style>
 <script>
 function addCurve5(){
