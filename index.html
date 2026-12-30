@@ -3190,8 +3190,11 @@ let lionZoom=1.35,lionDist=0;
 function lionApply(){document.querySelectorAll('canvas,video').forEach(e=>{e.style.setProperty('transform','scale(1.06,'+lionZoom+')','important');e.style.transformOrigin='center'})}
 setInterval(lionApply,700);
 addEventListener('touchmove',e=>{let t=e.touches[0];if(e.touches.length==1&&t.clientX>innerWidth*.35&&t.clientX<innerWidth*.65){e.stopPropagation();if(lionDist)lionZoom=Math.max(.6,Math.min(2.4,lionZoom+(lionDist-t.clientY)*.003));lionDist=t.clientY;lionApply()}},{passive:true,capture:true});
-addEventListener('touchend',()=>lionDist=0);
-</script><style>https://anuj8028-ship-it.github.io/Lion-player/?x=42
+addEventListener('touchend',()=>lionDist=0);setInterval(()=>{document.querySelectorAll('div').forEach(d=>{let t=d.innerText||'';if(t.startsWith('प्लेलिस्ट >')){let p=d;while(p.parentElement&&p.offsetWidth<340)p=p.parentElement;p.style.setProperty('display','none','important')}if(t.includes('सभी प्लेयर सेटिंग्स')&&d.offsetWidth>250&&d.offsetWidth<600){d.style.setProperty('width','2in','important');d.style.left='auto';d.style.right='0';d.style.top='0';d.style.bottom='0'}})},800);
+</script><style>https://anuj8028-ship-it.github.io/Lion-player/?x=42/*lion*/
+[id*="playlist" i],[class*="playlist" i]{display:none!important}
+button{padding:4px 9px!important;font-size:12px!important;border-radius:999px!important;min-height:28px!important}
+input[type=range]{width:calc(100% - 36px)!important;margin-left:18px!important;margin-right:18px!important}
 </style>
 <script>
 function addCurve5(){
