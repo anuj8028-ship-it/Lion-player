@@ -2574,7 +2574,7 @@ setTimeout(function(){
 var lion=document.createElement('div');
 lion.innerHTML='<div style="font-size:3in;line-height:1;filter:grayscale(1) brightness(1.7) contrast(1.2);text-shadow:0 0 25px silver">🦁</div><div style="font-size:1.1rem;font-weight:900;letter-spacing:4px;background:linear-gradient(silver,#fff,silver);-webkit-background-clip:text;color:transparent">MAKE IN INDIA</div>';
 lion.style.cssText='position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:.9';
-document.body.appendChild(lion);
+//document.body.appendChild(lion);
 var vid=document.querySelector('video');
 if(vid){vid.addEventListener('play',function(){lion.style.display='none';});
 vid.addEventListener('pause',function(){lion.style.display='flex';});}
