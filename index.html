@@ -3189,7 +3189,7 @@ setInterval(addCurve4,1000);
 let lionZoom=1.35,lionDist=0;
 function lionApply(){document.querySelectorAll('canvas,video').forEach(e=>{e.style.setProperty('transform','scale(1.06,'+lionZoom+')','important');e.style.transformOrigin='center'})}
 setInterval(lionApply,700);
-addEventListener('touchmove',e=>{if(e.touches.length==2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lionDist)lionZoom=Math.max(.6,Math.min(2.4,lionZoom*d/lionDist));lionDist=d;lionApply()}},{passive:true});
+addEventListener('touchmove',e=>{let t=e.touches[0];if(e.touches.length==1&&t.clientX>innerWidth*.35&&t.clientX<innerWidth*.65){e.stopPropagation();if(lionDist)lionZoom=Math.max(.6,Math.min(2.4,lionZoom+(lionDist-t.clientY)*.003));lionDist=t.clientY;lionApply()}},{passive:true,capture:true});
 addEventListener('touchend',()=>lionDist=0);
 </script><style>
 </style>
