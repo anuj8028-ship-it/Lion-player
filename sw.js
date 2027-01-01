@@ -1,8 +1,8 @@
-const CACHE = 'lion-v7-offline-v1';
+const CACHE = 'lion-v7-offline-v2';
 const FILES = [
   './',
   './index.html',
-  './Lion-vr.html',
+  
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
