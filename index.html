@@ -1,3221 +1,386 @@
-<style>body:not(.playing)>*:not(#gearhome){display:none!important}body.playing #gearhome{display:none!important}</style><script>(function w(){var v=document.querySelector('video');document.body.classList.toggle('playing',!!(v&&v.currentTime>0&&!v.paused));setTimeout(w,700);})();</script><script>(function w(){var t=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n,a=[];while(n=t.nextNode())if(n.nodeValue.includes('🦁'))a.push(n);a.forEach(function(x){x.nodeValue=x.nodeValue.replaceAll('🦁','');});setTimeout(w,500);})();</script><script>(function w(){document.querySelectorAll('div,span,button').forEach(function(e){if(e.children.length==0&&e.textContent.includes('🦁'))e.remove();});var g=document.getElementById('gearhome');if(g)g.style.zIndex='99998';setTimeout(w,1000);})();</script><script>(function w(){if(!document.body){setTimeout(w,300);return;}if(document.getElementById('gearhome'))return;var d=document.createElement('div');d.id='gearhome';d.style.cssText='position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000';d.innerHTML='<img id="gear-lion-img" src="IMG-20261227-WA0270.webp" style="width:min(92vw,6in);cursor:pointer"><div id="geartext" style="color:silver;font-size:30px;font-weight:900;letter-spacing:6px">LION-PLAYER</div><div id="geardots" style="display:flex;gap:12px"></div>';document.body.appendChild(d);d.querySelector('#gear-lion-img').onclick=function(){var t=document.querySelector('.lion-home-trigger');if(t)t.click();};var cols=[['silver','none'],['gold','sepia(1) saturate(4) hue-rotate(5deg)'],['#00e5ff','sepia(1) saturate(5) hue-rotate(150deg)'],['#ff2a85','sepia(1) saturate(5) hue-rotate(290deg)'],['#7CFC00','sepia(1) saturate(5) hue-rotate(70deg)']];cols.forEach(function(c){var s=document.createElement('div');s.style.cssText='width:34px;height:34px;border-radius:50%;border:2px solid #fff;cursor:pointer;background:'+c[0];s.onclick=function(){d.querySelector('#gear-lion-img').style.filter=c[1];d.querySelector('#geartext').style.color=c[0];};d.querySelector('#geardots').appendChild(s);});(function chk(){var v=document.querySelector('video');d.style.display=(v&&v.currentTime>0&&!v.paused)?'none':'flex';setTimeout(chk,500);})();})();</script><script>(function w(){var t=document.querySelector('.lion-home-trigger');if(!t){setTimeout(w,300);return;}document.querySelectorAll('#lion-img,img[src*="lion" i]').forEach(function(e){e.style.setProperty('display','none','important');});if(!document.getElementById('gearicon')){var g=document.createElement('div');g.id='gearicon';g.textContent='⚙️';g.style.cssText='font-size:64px;line-height:1;text-align:center;filter:drop-shadow(0 0 6px gold)';t.appendChild(g);var a=0;(function r(){a+=2;g.style.transform='rotate('+a+'deg)';setTimeout(r,50);})();}})();</script><style>*{animation:none!important;transition:none!important}</style><script>var done=false;setInterval(function(){var v=document.querySelector('video');if(v&&v.currentTime>0&&!done){done=true;document.querySelectorAll('.overlay').forEach(function(e){e.remove();});for(var i=1;i<10000;i++)clearInterval(i);}},500);</script><script>setInterval(function(){var v=document.querySelector('video');if(v)v.style.setProperty('z-index','1','important');document.querySelectorAll('button').forEach(function(b){b.style.setProperty('z-index','9999','important');b.style.setProperty('pointer-events','auto','important');b.style.position='relative';});},1000);</script><script>setInterval(function(){var v=document.querySelector('video');if(v&&v.currentTime>0){document.querySelectorAll('.overlay,.lion-home-trigger,#lion-img').forEach(function(e){e.style.setProperty('display','none','important');e.style.setProperty('opacity','0','important');});v.style.setProperty('z-index','999','important');}},300);</script><script>setInterval(function(){var v=document.querySelector('video');if(v&&v.currentTime>0){document.querySelectorAll('div,label,h1,h2,p,span').forEach(function(e){if(e.textContent.includes('लायन')&&e.textContent.trim().length<30)e.style.setProperty('display','none','important');});}},500);</script><script>setInterval(function(){var v=document.querySelector('video');if(v&&v.currentTime>0){document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='लायन प्लेयर'){e.style.display='none';if(e.parentElement)e.parentElement.style.display='none';}});}},500);</script><script>window.alert=function(){};setInterval(function(){var v=document.querySelector('video');if(v&&v.currentTime>0){document.querySelectorAll('#mylion,[id*=home],[class*=home]').forEach(function(e){e.style.display='none';});}},500);</script><script>setInterval(function(){var p=document.getElementById('playlist-panel');document.querySelectorAll('.lion-icon').forEach(function(s){s.style.display='block';s.style.width='120px';s.style.height='120px';var t=s.parentNode;t.style.display='flex';t.style.position='fixed';t.style.left='50%';t.style.top='40%';t.style.transform='translate(-50%,-50%)';t.style.zIndex='9999';if(!t.dataset.fix){t.dataset.fix=1;if(p)p.style.display='none';t.onclick=function(){if(p)p.style.display=p.style.display=='none'?'flex':'none';};}});},500);</script><script>setTimeout(function(){var s=document.querySelector('.lion-icon'),t=s.parentNode;alert('svg '+s.getBoundingClientRect().width+'x'+s.getBoundingClientRect().height+' op='+getComputedStyle(s).opacity+' vis='+getComputedStyle(s).visibility+' | parent '+t.getBoundingClientRect().width+'x'+t.getBoundingClientRect().height+' op='+getComputedStyle(t).opacity+' vis='+getComputedStyle(t).visibility+' disp='+getComputedStyle(t).display)},2000);</script>
-<script>setInterval(function(){document.querySelectorAll('button').forEach(function(b){if(b.textContent.includes('रोटेशन')||b.textContent.includes('लॉक'))b.style.display='none';});document.querySelectorAll('[id*=playlist],[class*=playlist]').forEach(function(p){p.style.display='none';});var v=document.querySelector('video');if(v){v.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:1;background:#000;';}},500);</script><script>setInterval(function(){var d=document.getElementById('mylion');if(d)d.onclick=function(){document.getElementById('file-input').click();};},500);</script><script>setInterval(function(){if(document.getElementById('mylion'))return;var d=document.createElement('div');d.id='mylion';d.textContent='🦁';d.style.cssText='position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);font-size:110px;z-index:99999;cursor:pointer';d.onclick=function(){var p=document.getElementById('playlist-panel');if(p)p.style.display=p.style.display=='none'?'flex':'none';};document.body.appendChild(d);},500);</script><script>setTimeout(function(){var a=document.querySelectorAll('.lion-icon'),o='count='+a.length;a.forEach(function(s,i){o+=' | '+i+':'+Math.round(s.getBoundingClientRect().width)+'x'+Math.round(s.getBoundingClientRect().height)+' d='+getComputedStyle(s).display});alert(o)},2500);</script><html  lang="hi">
-<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lion Player</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><style>#color-box{display:none!important}
-<style>#drop-overlay{background:#05070c!important;z-index:40!important}
-.lion-icon,.lion-title{display:block!important}.lion-home-trigger{position:fixed!important;left:50%!important;top:40%!important;transform:translate(-50%,-50%)!important;z-index:99999!important;display:block!important}html,body{overflow:hidden!important;touch-action:none!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important}
-#player-container:not(.is-home) #drop-overlay{display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;align-items:center!important;justify-content:center!important}#lion-img{width:min(92vw,6in);display:block}.lion-icon{width:180px!important;height:180px!important;display:block!important;margin:0 auto!important}.lion-title{font-size:28px!important;color:#fff!important;display:block!important}.lion-home-trigger{width:220px!important;text-align:center!important}
-.lion-home-trigger{width:220px!important;margin:0 auto!important}#lion-img,.lion-icon{width:180px!important;height:auto!important;display:block!important;margin:0 auto!important}#lion-player-text{text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;text-shadow:0 0 16px currentColor}#drop-overlay.hidden{display:flex!important;opacity:1!important;visibility:visible!important}.lion-home-trigger{opacity:1!important;visibility:visible!important}
-#color-box{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:rgba(16,22,36,.55);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 14px;color:#fff;font-size:13px;display:flex;flex-direction:column;gap:8px}
-#color-box .row{display:flex;align-items:center;gap:8px}
-</style><script>
-document.addEventListener('DOMContentLoaded',function(){
-setTimeout(function(){alert('TEST chala');},2000);var lion=document.querySelector('.lion-home-trigger');
-var overlay=document.getElementById('drop-overlay');
-var cont=document.getElementById('player-container');
-if(!lion){lion=document.createElement('div');lion.className='lion-home-trigger';overlay.appendChild(lion);}var video=document.getElementById('video-el');
-var st=document.createElement('style');
-st.textContent=
-'.lion-icon,.lion-title{display:block!important}'+
-'.lion-home-trigger{visibility:visible!important;animation:none!important;transition:none!important}'+
-'#lion-img{width:min(92vw,6in);display:block;opacity:1!important}'+
-'#lion-player-text{text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;text-shadow:0 0 16px currentColor}'+
-'#drop-overlay{z-index:15!important}'+
-'#player-container:not(.is-home) #drop-overlay{display:flex!important;pointer-events:none!important}'+
-'#player-container.is-home #drop-overlay{display:flex!important}'+
-'#color-box{position:fixed;top:58px;right:16px;bottom:auto;left:auto;transform:none;z-index:70;background:rgba(16,22,36,.85);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 12px;color:#fff;font-size:13px;display:none!important;flex-direction:column;gap:8px}'+
-'#color-box.open{display:flex!important}'+
-'#color-box .row{display:flex;align-items:center;gap:8px}'+
-'#color-box .dot{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer}';
-document.head.appendChild(st);
-if(lion&&!document.getElementById('lion-img')){
-var img=document.createElement('img');
-img.id='lion-img';img.src='IMG-20261227-WA0270.webp';
-var txt=document.createElement('div');
-txt.id='lion-player-text';txt.textContent='LION-PLAYER';
-lion.prepend(txt);lion.prepend(img);
-}
-var colors=[['silver','none'],['gold','sepia(1) saturate(4) hue-rotate(5deg)'],['#00e5ff','sepia(1) saturate(5) hue-rotate(150deg)'],['#ff2a85','sepia(1) saturate(5) hue-rotate(290deg)'],['#7CFC00','sepia(1) saturate(5) hue-rotate(70deg)']];
-var box=document.createElement('div');box.id='color-box';
-[['शेर रंग',0],['लायन प्लेयर रंग',1]].forEach(function(r){
-var row=document.createElement('div');row.className='row';
-row.innerHTML='<span>'+r[0]+'</span>';
-colors.forEach(function(c){
-var d=document.createElement('div');d.className='dot';d.style.background=c[0];
-d.onclick=function(e){e.stopPropagation();e.preventDefault();
-if(r[1]===0)document.getElementById('lion-img').style.filter=c[1];
-else document.getElementById('lion-player-text').style.color=c[0];};
-row.appendChild(d);});
-box.appendChild(row);});
-document.body.appendChild(box);
-var top=document.getElementById('home-top-controls');
-if(top){
-var btn=document.createElement('button');
-btn.className='btn';btn.textContent='🎨 रंग';
-btn.onclick=function(e){e.stopPropagation();e.preventDefault();box.classList.toggle('open');};
-top.prepend(btn);
-}
-var stage='home',leaving=false;
-setTimeout(function(){cont.classList.add('is-home');overlay.style.display='flex'},900);setTimeout(function(){if(!video.src)cont.classList.add('is-home')},600);function push(){history.pushState(null,'',location.href);}
-push();
-new MutationObserver(function(){
-stage=cont.classList.contains('is-home')?'home':(stage==='playlist'?'playlist':'video');
-if(stage==='video'){overlay.style.display='flex';box.classList.remove('open');}
-}).observe(cont,{attributes:true,attributeFilter:['class']});setInterval(function(){var v=document.querySelector('video');var p=document.getElementById('playlist-panel');if((!v||v.paused||v.readyState<3)&&p&&!p.classList.contains('open')){if(overlay.parentNode!==document.body)document.body.appendChild(overlay);if(!lion.isConnected)overlay.appendChild(lion);cont.classList.add('is-home');overlay.classList.remove('hidden');overlay.style.setProperty('display','flex','important');}},400);setTimeout(function(){var v=document.querySelector('video');var p=document.getElementById('playlist-panel');alert('overlay:'+(overlay.parentNode&&overlay.parentNode.id||overlay.parentNode&&overlay.parentNode.tagName)+' display:'+getComputedStyle(overlay).display+' lion:'+(lion.parentNode&&lion.parentNode.id||'none')+'' panel:'+(p?p.className+'/'+getComputedStyle(p).transform+'/'+Math.round(p.getBoundingClientRect().left):'no')+' video:'+(v?v.paused+'/'+v.readyState:'no'));},8000);
-setInterval(function(){var p=document.getElementById('playlist-panel');alert('panel='+(p?getComputedStyle(p).display+' '+p.className:'null'));},3000);window.addEventListener('popstate',function(){
-if(leaving)return;
-var drawer=document.getElementById('settings-drawer');
-var voice=document.getElementById('voice-box');
-if(drawer&&drawer.classList.contains('open')){drawer.classList.remove('open');push();return;}
-if(voice&&voice.classList.contains('open')){voice.classList.remove('open');push();return;}
-if(document.fullscreenElement){document.exitFullscreen();push();return;}
-if(stage==='video'){
-if(video)video.pause();
-stage='playlist';
-cont.classList.remove('hud-hidden');
-var pl=document.getElementById('playlist-panel');
-if(pl)pl.classList.remove('collapsed');overlay.classList.add('hidden');overlay.style.display='none';
-push();return;
-}
-if(stage==='playlist'){
-stage='home';
-cont.classList.add('is-home');
-overlay.classList.remove('hidden');
-overlay.style.display='flex';
-push();return;
-}
-leaving=true;history.back();
-});
-});
-</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>लायन प्लेयर — 3D · VR · Curved TV · AI Voice · HDR</title>
-  <style>
-    :root {
-      --bg: #05070c;
-      --glass-bg: rgba(255, 255, 255, 0.11);
-      --glass-bg-hover: rgba(255, 255, 255, 0.22);
-      --glass-panel: rgba(16, 22, 36, 0.44);
-      --glass-border: rgba(255, 255, 255, 0.28);
-      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      --accent: #00e5ff;
-      --gold: #ffd166;
-      --text: #ffffff;
-      --muted: rgba(241, 245, 249, 0.80);
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      user-select: none;
-    }
-
-    /* Player Stage */
-    #player-container {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    /* Portrait / Landscape View Modes (Normal Window) */
-    #player-container.force-portrait #gl-canvas {
-      max-width: min(100%, 56.25dvh);
-      max-height: 100%;
-      border: 1px solid rgba(255,255,255,0.14);
-    }
-    #player-container.force-landscape #gl-canvas {
-      max-width: 100%;
-      max-height: min(100%, 56.25vw);
-    }
-
-    /* Fill Entire Screen in Fullscreen Mode */
-    #player-container:fullscreen,
-    #player-container:-webkit-full-screen {
-      width: 100vw !important;
-      height: 100dvh !important;
-    }
-    #player-container:fullscreen #gl-canvas,
-    #player-container:-webkit-full-screen #gl-canvas {
-      max-width: 100% !important;
-      max-height: 100% !important;
-      width: 100% !important;
-      height: 100% !important;
-      border: none !important;
-    }
-
-    #gl-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: pointer;
-      touch-action: none;
-    }
-
-    /* =====================================================================
-       HOME SCREEN: ONLY 3-inch Lion Icon + "लायन प्लेयर" in Center
-       ===================================================================== */
-    #drop-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: radial-gradient(circle at center, #0e1628 0%, #05070c 72%);
-      z-index: 15;
-      transition: opacity 0.3s ease;
-    }
-    #drop-overlay.hidden { opacity: 0; pointer-events: none; }
-
-    .lion-home-trigger {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.25s ease, filter 0.25s ease;
-    }
-    .lion-home-trigger:hover {
-      transform: scale(1.03);
-      filter: drop-shadow(0 0 28px rgba(255, 183, 3, 0.45));
-    }
-
-    .lion-icon {
-      width: 3in;
-      height: 3in;
-      display: block;
-      filter: drop-shadow(0 12px 30px rgba(255, 166, 0, 0.35));
-    }
-
-    .lion-title {
-      margin-top: 14px;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: linear-gradient(90deg, #ffe082, #ffb703, #fb8500);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Hide playback HUDs on Home Screen */
-    #player-container.is-home .hud-top,
-    #player-container.is-home .hud-bottom,
-    #player-container.is-home #playlist-panel {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Minimal Glass AI Voice + Settings Triggers on Home Screen */
-    #home-top-controls {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 35;
-      display: flex;
-      gap: 8px;
-      opacity: 0.55;
-      transition: opacity 0.2s ease;
-    }
-    #home-top-controls:hover { opacity: 1; }
-    #player-container:not(.is-home) #home-top-controls { display: none; }
-
-    /* =====================================================================
-       ALL ICONS IN GLASS MODE (Frosted Glassmorphism)
-       ===================================================================== */
-    .btn {
-      background: var(--glass-bg);
-      color: var(--text);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
-      padding: 8px 13px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn:hover {
-      background: var(--glass-bg-hover);
-      border-color: rgba(255, 255, 255, 0.48);
-      transform: translateY(-1px);
-    }
-    .btn:active { transform: scale(0.96); }
-    .btn.active {
-      background: rgba(0, 229, 255, 0.24);
-      border-color: rgba(0, 229, 255, 0.75);
-      color: #e0fbff;
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-    .btn-glass-gold.active,
-    .btn-primary {
-      background: rgba(255, 209, 102, 0.24);
-      border: 1px solid rgba(255, 209, 102, 0.65);
-      color: #fff8e1;
-      box-shadow: 0 0 18px rgba(255, 193, 7, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-    .btn-voice-listening {
-      background: rgba(255, 42, 133, 0.30) !important;
-      border-color: rgba(255, 110, 175, 0.85) !important;
-      box-shadow: 0 0 22px rgba(255, 42, 133, 0.45) !important;
-      animation: pulseVoice 1.2s infinite ease-in-out;
-    }
-    @keyframes pulseVoice {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    select {
-      background: var(--glass-bg);
-      color: var(--text);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border-radius: 10px;
-      padding: 6px 8px;
-      font-size: 0.76rem;
-      outline: none;
-      cursor: pointer;
-    }
-    select option { background: #0f172a; color: #fff; }
-
-    /* =====================================================================
-       TOP HUD: AI Voice (Next to Settings), Settings, Rotation, Lock, Mirror
-       ===================================================================== */
-    .hud-top {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.32), transparent);
-      transition: opacity 0.28s ease, transform 0.28s ease;
-      z-index: 22;
-      flex-wrap: wrap;
-    }
-
-    /* Glass AI Voice Command Floating Input Box (Fallback / Live Transcript) */
-    #voice-box {
-      position: fixed;
-      top: 58px;
-      right: 16px;
-      width: min(320px, calc(100vw - 32px));
-      background: var(--glass-panel);
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      z-index: 42;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
-    #voice-box.open { display: flex; }
-    .voice-status {
-      font-size: 0.76rem;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .voice-input-row {
-      display: flex;
-      gap: 6px;
-    }
-    .voice-input-row input {
-      flex: 1;
-      min-width: 0;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      outline: none;
-    }
-    .voice-hints {
-      font-size: 0.68rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    /* =====================================================================
-       PLAYLIST > FOLDER > FILE PANEL (Fixed Top-Left 2 Inches, Glass Mode)
-       ===================================================================== */
-    #playlist-panel {
-      position: fixed;
-      top: 58px;
-      left: 12px;
-      width: 2in;
-      max-height: 2.6in;
-      background: var(--glass-panel);
-      backdrop-filter: blur(20px) saturate(170%);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      border-radius: var(--radius);
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-    #playlist-panel.collapsed { max-height: 36px; }
-
-    .pl-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 9px;
-      background: rgba(255,255,255,0.08);
-      border-bottom: 1px solid rgba(255,255,255,0.16);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold);
-      cursor: pointer;
-    }
-    .pl-actions {
-      display: flex;
-      gap: 5px;
-      padding: 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .pl-actions .btn {
-      flex: 1;
-      padding: 4px 5px;
-      font-size: 0.68rem;
-      border-radius: 8px;
-      justify-content: center;
-    }
-    .pl-tree {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--gold) transparent;
-    }
-    .pl-tree::-webkit-scrollbar { width: 4px; }
-    .pl-tree::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; }
-
-    .pl-folder { margin-bottom: 5px; }
-    .pl-folder-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      padding: 3px 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pl-file {
-      font-size: 0.71rem;
-      color: var(--text);
-      padding: 4px 6px 4px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: background 0.15s;
-    }
-    .pl-file:hover { background: rgba(255,255,255,0.14); }
-    .pl-file.active {
-      background: rgba(255, 209, 102, 0.24);
-      border: 1px solid rgba(255, 209, 102, 0.42);
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .pl-empty { font-size: 0.7rem; color: var(--muted); text-align: center; padding: 10px 4px; }
-
-    /* =====================================================================
-       BOTTOM HUD: Seekbar + Rewind, Play, Pause, Forward, Next + Fullscreen
-       ===================================================================== */
-    .hud-bottom {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 14px 16px 14px;
-      background: linear-gradient(to top, rgba(0,0,0,0.42), transparent);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-      z-index: 22;
-    }
-
-    .seek-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      font-family: ui-monospace, monospace;
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(255,255,255,0.28);
-      height: 5px;
-      border-radius: 999px;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 14px; height: 14px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px rgba(255,209,102,0.85);
-      cursor: pointer;
-    }
-    #seek-bar { flex: 1; }
-
-    .bottom-bar {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-    }
-
-    .playback-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .bottom-right-fs {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-    }
-
-    /* HUD Hidden & Screen Lock States */
-    .hud-hidden .hud-top,
-    .is-locked .hud-top { opacity: 0; transform: translateY(-14px); pointer-events: none; }
-
-    .hud-hidden .hud-bottom,
-    .is-locked .hud-bottom { opacity: 0; transform: translateY(14px); pointer-events: none; }
-
-    .hud-hidden #playlist-panel,
-    .is-locked #playlist-panel { opacity: 0; transform: translateX(-10px); pointer-events: none; }
-
-    .hud-hidden #gl-canvas { cursor: none; }
-
-    /* Glass Unlock Button */
-    #unlock-btn {
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 50;
-      display: none;
-      border-color: rgba(255, 209, 102, 0.65);
-      color: var(--gold);
-    }
-    .is-locked #unlock-btn { display: inline-flex; }
-
-    /* Glass Gesture Feedback Overlay */
-    #gesture-indicator {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 700;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      z-index: 28;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 150px;
-    }
-    #gesture-indicator.show { opacity: 1; }
-    .gesture-bar-wrap {
-      width: 120px;
-      height: 5px;
-      background: rgba(255,255,255,0.22);
-      border-radius: 999px;
-      overflow: hidden;
-      display: none;
-    }
-    .gesture-bar-fill {
-      height: 100%;
-      width: 50%;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      border-radius: 999px;
-    }
-
-    /* =====================================================================
-       SETTINGS DRAWER: Fixed 2 Inches from Right, Glass Mode, Scrolls Top-to-Bottom
-       ===================================================================== */
-    #settings-drawer {
-      position: fixed;
-      right: 2in;
-      top: 58px;
-      bottom: 102px;
-      width: 325px;
-      max-width: calc(100vw - 2in - 12px);
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent) transparent;
-
-      background: var(--glass-panel);
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      border-radius: var(--radius);
-      padding: 16px;
-      z-index: 35;
-      display: none;
-      flex-direction: column;
-      gap: 15px;
-    }
-    #settings-drawer.open { display: flex; }
-
-    #settings-drawer::-webkit-scrollbar { width: 6px; }
-    #settings-drawer::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.18);
-      position: sticky;
-      top: -16px;
-      background: rgba(16, 22, 36, 0.72);
-      backdrop-filter: blur(16px);
-      margin: -16px -16px 0 -16px;
-      padding: 12px 16px;
-      z-index: 5;
-    }
-    .drawer-header span { font-weight: 700; font-size: 0.9rem; color: var(--gold); }
-
-    .drawer-section h3 {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .pill-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .pill-grid .btn { justify-content: center; padding: 7px 8px; font-size: 0.74rem; }
-    .btn-full { grid-column: span 2; }
-
-    .url-box { display: flex; gap: 6px; margin-top: 8px; }
-    .url-box input {
-      flex: 1; min-width: 0;
-      background: rgba(255,255,255,0.10);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      outline: none;
-    }
-    .slider-item { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
-    .slider-label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
-    .slider-item input[type="range"] { width: 100%; }
-
-    #toast {
-      position: absolute;
-      top: 62px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--glass-bg);
-      border: 1px solid rgba(255, 209, 102, 0.55);
-      box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      z-index: 45;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    #toast.show { opacity: 1; }
-
-    @media (max-width: 720px) {
-      .bottom-bar { justify-content: flex-start; padding-right: 98px; }
-      .playback-center .btn { padding: 6px 8px; font-size: 0.72rem; }
-      .hud-top .btn { padding: 6px 9px; font-size: 0.73rem; }
-    }
-  </style>
-</head>
-<body>
-
-<div id="player-container" class="is-home">
-  <canvas id="gl-canvas"></canvas>
-  <video id="video-el" playsinline crossorigin="anonymous" style="display:none;"></video>
-
-  <!-- Hidden File & Folder Inputs -->
-  <input id="file-input" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" multiple hidden />
-  <input id="folder-input" type="file" webkitdirectory directory multiple hidden />
-
-  <div id="toast">तैयार है</div>
-
-  <!-- Gesture Indicator -->
-  <div id="gesture-indicator">
-    <span id="gesture-text"></span>
-    <div class="gesture-bar-wrap" id="gesture-bar-wrap">
-      <div class="gesture-bar-fill" id="gesture-bar-fill"></div>
-    </div>
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Video Player</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;overflow:hidden;touch-action:none}
+#wrap{position:fixed;inset:0;display:flex;overflow:hidden;background:#000}
+video{width:100%;height:100%;object-fit:contain;background:#000}
+#v2{display:none}
+#line{pointer-events:none!important;position:fixed;inset:0;z-index:15;pointer-events:none;display:none}
+#ind{position:fixed;top:110px;left:50%;transform:translateX(-50%);background:#000b;padding:6px 16px;border-radius:20px;z-index:25;display:none;font-size:16px}
+.bar{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 14px;z-index:20}
+#top{top:0;background:linear-gradient(#000a,transparent)}#row2{top:52px}
+#name{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{font-size:20px;background:none;border:0;color:#fff;cursor:pointer}
+.pill{background:#0009;border:1px solid #fff3;border-radius:50%;width:42px;height:42px;color:#fff;cursor:pointer}
+#bot{bottom:0;flex-direction:column;background:linear-gradient(transparent,#000c);gap:6px}
+#seek{width:100%;accent-color:#29b6f6}#ctrl{display:flex;justify-content:space-between;width:100%;align-items:center}
+#panel{position:fixed;top:0;right:0;width:72px;height:100%;background:#111e;z-index:30;display:none;flex-direction:column;padding:54px 6px;gap:8px;overflow:auto}
+#panel button,#sub button{background:#222;color:#fff;border:1px solid #444;border-radius:8px;padding:11px 2px;font-size:13px;cursor:pointer}
+#panel button.on,#sub button.on{background:#0277bd;border-color:#29b6f6}
+#sub{position:fixed;top:0;right:0;width:174px;height:100%;background:#111f;z-index:31;display:none;flex-direction:column;padding:54px 12px;gap:12px;font-size:13px;overflow:auto}
+#sub.left{right:auto;left:0}#sub input[type=range]{width:100%;accent-color:#29b6f6}
+#sub select{width:100%;padding:8px;border-radius:6px;background:#222;color:#fff;border:1px solid #444}
+.gear{position:fixed;bottom:110px;z-index:21;display:none}#gL{left:12px}#gR{right:12px}
+#subs{position:fixed;left:4%;right:4%;bottom:100px;z-index:22;display:none;background:#000d;border:1px solid #555;border-radius:10px;padding:8px}
+#log{height:90px;overflow:auto;font-size:15px;line-height:1.5}
+#log .o{color:#bbb;font-size:13px}#log .t{color:#ffe082}
+#subs button{background:#0277bd;color:#fff;border:0;border-radius:6px;padding:7px 14px;margin-top:6px;margin-right:4px;cursor:pointer}
+#unlock{position:fixed;left:14px;bottom:14px;z-index:40;display:none;font-size:24px;background:#000a;border:1px solid #fff5;border-radius:50%;width:48px;height:48px;color:#fff;cursor:pointer}
+body.locked .bar,body.locked #panel,body.locked #sub,body.locked .gear{display:none!important}
+body.locked #unlock{display:block}
+</style></head><body>
+<svg width="0" height="0"><defs><clipPath id="curveClip" clipPathUnits="objectBoundingBox">
+<path id="curvePath" d="M0,0 Q0.5,0.18 1,0 L1,1 Q0.5,0.82 0,1 Z"/></clipPath></defs></svg>
+<div id="wrap"><video id="v" playsinline crossorigin="anonymous"></video><video id="v2" playsinline muted></video></div>
+<div id="line"></div><div id="ind"></div>
+<input type="file" multiple id="f" accept="video/*" hidden>
+<div class="bar" id="top">
+  <button class="ic" onclick="history.back()">←</button>
+  <button class="ic" id="open" title="Video चुनो">📁</button>
+  <div id="name">Video चुनो, screen touch करो</div>
+  <span id="bat">🔋</span><span id="clk"></span>
+  <b>HW+</b><button class="ic" id="dots">⋮</button>
+</div>
+<div class="bar" id="row2">
+  <button class="pill" id="eq">🎚</button>
+  <button class="pill" id="spd">1X</button>
+  <button class="pill" id="shot">📷</button>
+  <button class="pill" id="loop">🔁</button>
+  <button class="pill" id="rot">🔄</button>
+  <button class="pill" id="more">›</button>
+</div>
+<div class="bar" id="bot">
+  <div style="display:flex;width:100%;gap:10px;align-items:center">
+    <span id="cur">00:00</span>
+    <input type="range" id="seek" value="0" min="0" max="100" step="0.1">
+    <span id="dur">00:00</span>
   </div>
-
-  <button class="btn" id="unlock-btn">🔓 लॉक खोलें</button>
-
-  <!-- Home Screen: ONLY 3-inch Lion Icon + "लायन प्लेयर" in Center -->
-  <div id="drop-overlay">
-    <label for="file-input" class="lion-home-trigger" title="MP4 / वीडियो चुनने के लिए क्लिक करें">
-      <svg class="lion-icon" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-label="Lion Icon">
-        <defs>
-          <linearGradient id="maneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffd166" />
-            <stop offset="50%" stop-color="#f77f00" />
-            <stop offset="100%" stop-color="#9e2a2b" />
-          </linearGradient>
-          <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffe599" />
-            <stop offset="100%" stop-color="#e09f3e" />
-          </linearGradient>
-        </defs>
-        <polygon points="128,10 156,34 192,26 204,60 238,76 226,112 246,144 220,174 224,210 188,218 164,244 128,232 92,244 68,218 32,210 36,174 10,144 30,112 18,76 52,60 64,26 100,34" fill="url(#maneGrad)" stroke="#ffea00" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="128,34 176,54 206,96 202,152 174,196 128,214 82,196 54,152 50,96 80,54" fill="#3d1c0a" opacity="0.55"/>
-        <polygon points="68,66 94,56 84,86" fill="#f4a261" stroke="#3d1c0a" stroke-width="3"/>
-        <polygon points="188,66 162,56 172,86" fill="#f4a261" stroke="#3d1c0a" stroke-width="3"/>
-        <polygon points="128,58 174,82 182,134 156,184 128,198 100,184 74,134 82,82" fill="url(#faceGrad)" stroke="#5c2c0e" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="128,64 142,102 128,128 114,102" fill="#d97706" opacity="0.45"/>
-        <polygon points="88,106 116,114 112,124 86,116" fill="#2b1305"/>
-        <polygon points="168,106 140,114 144,124 170,116" fill="#2b1305"/>
-        <ellipse cx="102" cy="119" rx="7" ry="5" fill="#00e5ff"/>
-        <ellipse cx="154" cy="119" rx="7" ry="5" fill="#00e5ff"/>
-        <circle cx="102" cy="119" r="2.5" fill="#000"/>
-        <circle cx="154" cy="119" r="2.5" fill="#000"/>
-        <polygon points="116,144 140,144 128,160" fill="#2b1305"/>
-        <path d="M128,160 L128,174 M128,174 Q112,182 102,172 M128,174 Q144,182 154,172" stroke="#2b1305" stroke-width="4" fill="none" stroke-linecap="round"/>
-      </svg>
-      <div class="lion-title">लायन प्लेयर</div>
-    </label>
-  </div>
-
-  <!-- Minimal AI Voice + Settings Triggers on Home Screen -->
-  <div id="home-top-controls">
-    <button class="btn" id="btn-ai-voice-home" title="AI वॉइस कमांड">🎙️ AI वॉइस</button>
-    <button class="btn" id="btn-drawer-home" title="सेटिंग्स">⚙️ सेटिंग्स</button>
-  </div>
-
-  <!-- TOP HUD: AI Voice (Right Next to Settings), Settings, Rotation, Lock, Mirror -->
-  <div class="hud-top">
-    <button class="btn" id="btn-ai-voice" title="AI वॉइस कमांड बोलें">🎙️ AI वॉइस</button>
-    <button class="btn" id="btn-drawer">⚙️ सेटिंग्स</button>
-    <button class="btn" id="btn-top-rotate">🔄 रोटेशन</button>
-    <button class="btn" id="btn-top-lock">🔒 लॉक</button>
-    <button class="btn" id="btn-top-mirror">🪞 मिरर</button>
-  </div>
-
-  <!-- AI Voice Command Glass Panel -->
-  <div id="voice-box">
-    <div class="voice-status">
-      <span id="voice-status-txt">🤖 AI वॉइस कमांड तैयार</span>
-      <button class="btn" id="btn-close-voice" style="padding:3px 8px; font-size:0.72rem;">✕</button>
-    </div>
-    <div class="voice-input-row">
-      <input id="voice-text-input" type="text" placeholder="कमांड बोलें या लिखें (जैसे: कर्व टीवी, प्ले)..." />
-      <button class="btn" id="btn-voice-run" style="padding:6px 10px;">चलाएं</button>
-    </div>
-    <div class="voice-hints">
-      बोलें: <b>प्ले, पॉज़, आगे, पीछे, अगला, कर्व टीवी, फुलस्क्रीन, वॉल्यूम बढ़ाओ/कम, लाइट बढ़ाओ, मिरर, रोटेट, एनाग्लिफ, 360 VR, डेमो</b>
-    </div>
-  </div>
-
-  <!-- TOP-LEFT 2-INCH FIXED: Playlist > Folder > File (Glass Mode) -->
-  <div id="playlist-panel">
-    <div class="pl-header" id="pl-toggle" title="खोलें/बंद करें">
-      <span>प्लेलिस्ट &gt; फ़ोल्डर &gt; फ़ाइल</span>
-      <span id="pl-arrow">▾</span>
-    </div>
-    <div class="pl-actions">
-      <label class="btn" for="folder-input" title="फ़ोल्डर जोड़ें">📁 फ़ोल्डर</label>
-      <label class="btn" for="file-input" title="फ़ाइलें जोड़ें">🎬 फ़ाइल</label>
-    </div>
-    <div class="pl-tree" id="pl-tree">
-      <div class="pl-empty">फ़ोल्डर या MP4 फ़ाइल चुनें</div>
-    </div>
-  </div>
-
-  <!-- RIGHT 2-INCH FIXED SETTINGS PANEL (Glass Mode, Scrolls Top-to-Bottom) -->
-  <div id="settings-drawer">
-    <div class="drawer-header">
-      <span>⚙️ सभी प्लेयर सेटिंग्स</span>
-      <button class="btn" id="btn-close-drawer" style="padding:4px 9px;">✕</button>
-    </div>
-
-    <div class="drawer-section">
-      <h3>फ़ाइल, फ़ोल्डर और डेमो</h3>
-      <div class="pill-grid">
-        <label class="btn btn-primary" for="file-input">📂 MP4 फ़ाइल</label>
-        <label class="btn" for="folder-input">📁 फ़ोल्डर चुनें</label>
-        <button class="btn" id="drawer-demo">⚡ 3D डेमो चलाएं</button>
-        <button class="btn" id="drawer-snapshot">📸 फ़ोटो सेव</button>
-      </div>
-      <div class="url-box">
-        <input id="url-input" type="url" placeholder="MP4 वीडियो लिंक (URL)..." />
-        <button class="btn" id="btn-load-url">चलाएं</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>आइकन रूकने का समय (Fixed Time)</h3>
-      <div class="pill-grid" id="hud-time-pills">
-        <button class="btn" data-htime="3000">3 सेकंड</button>
-        <button class="btn active" data-htime="4000">4 सेकंड (फ़िक्स)</button>
-        <button class="btn" data-htime="6000">6 सेकंड</button>
-        <button class="btn" data-htime="10000">10 सेकंड</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>प्रोजेक्शन / कर्व टी.वी. / VR मोड</h3>
-      <div class="pill-grid" id="proj-pills">
-        <button class="btn active" data-proj="0">Flat 2D / 3D</button>
-        <button class="btn btn-glass-gold" data-proj="4">📺 कर्व टी.वी. (Landscape)</button>
-        <button class="btn" data-proj="1">VR 360° Sphere</button>
-        <button class="btn" data-proj="2">VR 180° Dome</button>
-        <button class="btn btn-full" data-proj="3">VR Headset (SBS Split)</button>
-      </div>
-      <div class="slider-item" style="margin-top:10px;">
-        <div class="slider-label"><span>Curved TV घुमाव (Curve Depth)</span><span id="val-curve">1.00</span></div>
-        <input type="range" id="sl-curve" min="0.2" max="1.6" step="0.05" value="1.0">
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>3D और एनाग्लिफ़ (Anaglyph)</h3>
-      <div class="pill-grid" id="anaglyph-pills">
-        <button class="btn active" data-ana="0">Normal (बंद)</button>
-        <button class="btn" data-ana="1">Dubois Red/Cyan</button>
-        <button class="btn" data-ana="2">Classic Red/Cyan</button>
-        <button class="btn" data-ana="3">3D SBS Split</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>सोर्स वीडियो फ़ॉर्मेट</h3>
-      <div class="pill-grid" id="src-pills">
-        <button class="btn active" data-src="0">2D (Auto / Sim 3D)</button>
-        <button class="btn" data-src="1">3D Side-by-Side</button>
-        <button class="btn" data-src="2">3D Top-Bottom</button>
-        <button class="btn" id="btn-swap-eyes">L/R आँख बदलें</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>HDR और Vivid रंग (Color Engine)</h3>
-      <div class="pill-grid" id="preset-pills" style="margin-bottom:10px;">
-        <button class="btn" data-preset="standard">Standard</button>
-        <button class="btn active" data-preset="hdr">HDR Tone-Map</button>
-        <button class="btn" data-preset="vivid">Vivid Cinema</button>
-        <button class="btn" data-preset="ultra">Ultra Punch</button>
-      </div>
-      <div class="slider-item">
-        <div class="slider-label"><span>HDR Peak &amp; Shadows</span><span id="val-hdr">0.65</span></div>
-        <input type="range" id="sl-hdr" min="0" max="1.5" step="0.05" value="0.65">
-      </div>
-      <div class="slider-item">
-        <div class="slider-label"><span>Vivid / Vibrance</span><span id="val-vivid">0.45</span></div>
-        <input type="range" id="sl-vivid" min="-0.5" max="1.5" step="0.05" value="0.45">
-      </div>
-      <div class="slider-item">
-        <div class="slider-label"><span>Contrast (कंट्रास्ट)</span><span id="val-contrast">1.08</span></div>
-        <input type="range" id="sl-contrast" min="0.5" max="1.8" step="0.02" value="1.08">
-      </div>
-      <div class="slider-item">
-        <div class="slider-label"><span>Picture Light / Dark</span><span id="val-bright">0.02</span></div>
-        <input type="range" id="sl-bright" min="-0.5" max="0.5" step="0.02" value="0.02">
-      </div>
-      <div class="slider-item">
-        <div class="slider-label"><span>4K Sharpness</span><span id="val-sharp">0.35</span></div>
-        <input type="range" id="sl-sharp" min="0" max="1.5" step="0.05" value="0.35">
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>ओरिएंटेशन (Portrait / Landscape) और VR</h3>
-      <div class="pill-grid">
-        <button class="btn" id="btn-fit">Fit: Contain</button>
-        <button class="btn" id="btn-orient">View: Auto</button>
-        <button class="btn" id="btn-gyro">Gyro: Off</button>
-        <button class="btn" id="btn-loop">🔁 Loop: Off</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>आवाज़ और स्पीड</h3>
-      <div class="slider-item">
-        <div class="slider-label"><span>Volume (आवाज़)</span><span id="val-vol">100%</span></div>
-        <input id="vol-bar" type="range" min="0" max="1" step="0.05" value="1" />
-      </div>
-      <div class="pill-grid">
-        <button class="btn" id="btn-mute">🔊 Mute: Off</button>
-        <select id="drawer-speed">
-          <option value="0.5">स्पीड: 0.5x</option>
-          <option value="1" selected>स्पीड: 1.0x</option>
-          <option value="1.25">स्पीड: 1.25x</option>
-          <option value="1.5">स्पीड: 1.5x</option>
-          <option value="2">स्पीड: 2.0x</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <!-- BOTTOM HUD: Seekbar + Rewind, Play, Pause, Forward, Next (ALL GLASS MODE) + Fullscreen -->
-  <div class="hud-bottom">
-    <div class="seek-row">
-      <span id="time-cur">00:00</span>
-      <input id="seek-bar" type="range" min="0" max="100" step="0.05" value="0" />
-      <span id="time-dur">00:00</span>
-    </div>
-
-    <div class="bottom-bar">
-      <div class="playback-center">
-        <button class="btn" id="btn-rewind" title="10 सेकंड पीछे">⏪ रिवाइंड</button>
-        <button class="btn btn-glass-gold" id="btn-play" title="प्ले करें">▶ प्ले</button>
-        <button class="btn btn-glass-gold" id="btn-pause" title="पॉज़ करें">⏸ पॉज़</button>
-        <button class="btn" id="btn-forward" title="10 सेकंड आगे">⏩ फ़ॉरवर्ड</button>
-        <button class="btn" id="btn-next" title="अगला वीडियो">⏭️ नेक्स्ट</button>
-      </div>
-
-      <button class="btn bottom-right-fs" id="btn-fs" title="फुलस्क्रीन (F)">⛶ फुलस्क्रीन</button>
-    </div>
+  <div id="ctrl">
+    <button class="ic" id="lock">🔓</button>
+    <button class="ic" id="prev">⏮</button>
+    <button class="ic" id="play" style="font-size:34px">▶</button>
+    <button class="ic" id="next">⏭</button>
+    <button class="ic" id="full">⛶</button>
+    <button class="ic" id="pip">🗔</button>
   </div>
 </div>
+<button id="unlock">🔒</button>
+<button class="pill gear" id="gL">⚙</button><button class="pill gear" id="gR">⚙</button>
+<div id="subs"><b>अनुवाद</b><div id="log"></div>
+<button onclick="saveLog()">💾 Save</button> <button onclick="$('log').innerHTML=''">साफ़ करो</button>
+<button onclick="$('subs').style.display='none'">बंद करो</button></div>
+<div id="panel"></div><div id="sub"></div>
 
-<script>
-(() => {
-  const container   = document.getElementById('player-container');
-  const canvas      = document.getElementById('gl-canvas');
-  const video       = document.getElementById('video-el');
-  const dropOverlay = document.getElementById('drop-overlay');
-  const toastEl     = document.getElementById('toast');
-  const gestureEl   = document.getElementById('gesture-indicator');
-  const gestureTxt  = document.getElementById('gesture-text');
-  const gestureWrap = document.getElementById('gesture-bar-wrap');
-  const gestureFill = document.getElementById('gesture-bar-fill');
-  const drawer      = document.getElementById('settings-drawer');
-  const voiceBox    = document.getElementById('voice-box');
+<script>window.onerror=e=>alert(e)</script><script>
+const $=i=>document.getElementById(i),v=$('v'),v2=$('v2');
+let active='Normal',combo='Red/Cyan',vrMode='Plain 3D L/R',curve=18,depth=14,pop=10,motion=false,seeking=false,objUrl='';
+let audioMode='2D',quality='HD',lineColor='',lineW=4,lineO=100;
+let S={br:100,ct:110,sa:120,hu:0,R:160,G:160,B:160,Y:160};
+const fmt=s=>!isFinite(s)?'00:00':String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0');
+const updClk=()=>$('clk').textContent=new Date().toTimeString().slice(0,5);
+updClk();setInterval(updClk,1000);
+navigator.getBattery&&navigator.getBattery().then(b=>{
+  const u=()=>$('bat').textContent='🔋'+Math.round(b.level*100)+'%';u();b.onlevelchange=u;
+});
 
-  const btnPlay     = document.getElementById('btn-play');
-  const btnPause    = document.getElementById('btn-pause');
-  const btnVoiceTop = document.getElementById('btn-ai-voice');
-  const btnVoiceHom = document.getElementById('btn-ai-voice-home');
-  const seekBar     = document.getElementById('seek-bar');
-  const timeCur     = document.getElementById('time-cur');
-  const timeDur     = document.getElementById('time-dur');
-  const drawerSpeed = document.getElementById('drawer-speed');
-  const plPanel     = document.getElementById('playlist-panel');
-  const plTree      = document.getElementById('pl-tree');
+$('open').onclick=()=>$('f').click();
+$('f').onchange=e=>{
+  let x=(window._list=[...e.target.files],window._i=0,_list[0]);if(!x)return;v.loop=false;v.onended=()=>{if(_list.length<2)return;_i=(_i+1)%_list.length;let y=_list[_i];if(objUrl)URL.revokeObjectURL(objUrl);objUrl=URL.createObjectURL(y);v.src=objUrl;v2.removeAttribute('src');v2.load();v.play()};
+  if(objUrl)URL.revokeObjectURL(objUrl);
+  objUrl=URL.createObjectURL(x);
+  v.src=objUrl;v2.removeAttribute('src');v2.load();$('name').textContent=x.name;v.play().catch(()=>{});
+};
 
-  const state = {
-    sourceType: 'none',
-    projection: 0,      // 0: Flat, 1: VR 360, 2: VR 180, 3: VR SBS, 4: Curved TV (Landscape Edge-to-Edge)
-    anaglyph: 0,
-    srcLayout: 0,
-    swapEyes: false,
-    mirror: false,
-    locked: false,
-    hudTimeout: 4000,
-    curveDepth: 1.0,
-    voiceListening: false,
+const toggle=()=>v.src?(v.paused?v.play():v.pause()):0;
+v.onplay=()=>{$('play').textContent='⏸';v2.currentTime=v.currentTime;if(active=='VR'||active=='3D')v2.play().catch(()=>{})};
+v.onpause=()=>{$('play').textContent='▶';v2.pause()};
+$('play').onclick=e=>{e.stopPropagation();toggle()};
 
-    hdr: 0.65,
-    vivid: 0.45,
-    contrast: 1.08,
-    brightness: 0.02,
-    sharpness: 0.35,
+v.ontimeupdate=()=>{
+  if(seeking||!v.duration)return;
+  $('cur').textContent=fmt(v.currentTime);
+  $('seek').value=v.currentTime/v.duration*100;
+  if((active=='VR'||active=='3D')&&Math.abs(v2.currentTime-v.currentTime)>.4)v2.currentTime=v.currentTime;
+};
+v.onloadedmetadata=()=>$('dur').textContent=fmt(v.duration);
+$('seek').oninput=e=>{seeking=true;if(v.duration)$('cur').textContent=fmt(e.target.value/100*v.duration)};
+$('seek').onchange=e=>{if(v.duration)v.currentTime=v2.currentTime=e.target.value/100*v.duration;seeking=false};
 
-    coverFit: false,
-    rotation: 0,
-    orientMode: 'auto',
+let sp=[1,1.25,1.5,2,.5],si=0;
+$('spd').onclick=()=>{si=(si+1)%sp.length;v.playbackRate=v2.playbackRate=sp[si];$('spd').textContent=sp[si]+'X'};
+$('prev').onclick=()=>{if(v.src)v.currentTime=v2.currentTime=Math.max(0,v.currentTime-10)};
+$('next').onclick=()=>{if(v.src)v.currentTime=v2.currentTime=Math.min(v.duration||0,v.currentTime+10)};
+$('loop').onclick=()=>{v.loop=v2.loop=!v.loop;$('loop').style.borderColor=v.loop?'#29b6f6':'#fff3'};
+async function full(){
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();screen.orientation?.unlock?.()}
+    else{await document.body.requestFullscreen();await screen.orientation?.lock?.('landscape').catch(()=>{})}
+  }catch{}
+}
+$('full').onclick=full;$('rot').onclick=full;
+$('pip').onclick=async()=>{
+  if(!v.src||!document.pictureInPictureEnabled)return;
+  try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture()}catch{}
+};
+$('lock').onclick=()=>document.body.classList.add('locked');
+$('unlock').onclick=()=>document.body.classList.remove('locked');
+$('shot').onclick=()=>{
+  if(!v.videoWidth)return;
+  let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='shot.png';a.click();
+};
 
-    yaw: 0,
-    pitch: 0,
-    fov: 75,
-    gyroEnabled: false,
-    isDragging: false,
-    dragMoved: false,
-    gestureMode: null,
-    startX: 0,
-    startY: 0,
-    lastX: 0,
-    lastY: 0,
-    startBright: 0.02,
-    startVol: 1.0,
-    dirty: true
+let modes=['Normal','Flip','3D','VR','HD','Vivid','स्ट्रिप्स','Curved','लाइन','स्ट्रिप्स','आवाज़','भाषा'];
+modes.forEach(m=>{
+  let b=document.createElement('button');b.textContent=m;
+  if(m=='Normal')b.classList.add('on');
+  b.onclick=()=>openSub(m,'right');
+  $('panel').appendChild(b);
+});
+$('dots').onclick=$('more').onclick=()=>{$('panel').style.display=$('panel').style.display=='flex'?'none':'flex';$('sub').style.display='none'};
+$('eq').onclick=()=>openSub(['भाषा','आवाज़','लाइन'].includes(active)?'HD':active,'right');
+
+const LANGS=[['hi','हिन्दी'],['en','English'],['bn','বাংলা'],['ta','தமிழ்'],['te','తెలుగు'],['mr','मराठी'],
+['gu','ગુજરાતી'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['pa','ਪੰਜਾਬੀ'],['or','ଓଡ଼ିଆ'],['as','অসমীয়া'],
+['ur','اردو'],['sa','संस्कृत'],['ne','नेपाली'],['kok','कोंकणी'],['mai','मैथिली'],['bodo','बड़ो'],
+['doi','डोगरी'],['ks','कश्मीरी'],['sd','सिंधी'],['mni-Mtei','मणिपुरी'],['sat','संताली'],
+['ko','Korean'],['ja','Japanese'],['zh','Chinese'],['es','Spanish'],['ru','Russian'],['ar','Arabic']];
+const opts=sel=>LANGS.map(l=>`<option value="${l[0]}" ${l[0]==sel?'selected':''}>${l[1]}</option>`).join('');
+function slider(label,key,min,max){return `<label>${label}<input type="range" min="${min}" max="${max}" value="${S[key]}" oninput="S.${key}=+this.value;apply()"></label>`}
+function common(){return slider('Brightness','br',40,160)+slider('Contrast','ct',40,160)+slider('Saturation','sa',0,250)+slider('Color','hu',-90,90)}
+
+let srcVal='en',dstVal='hi',speakOn=true,rec=null,listening=false;
+function openSub(m,side){
+  active=m;
+  document.querySelectorAll('#panel button').forEach(b=>b.classList.toggle('on',b.textContent==m));
+  $('panel').style.display='none';
+  if(m=='Normal'){
+    quality='HD';S={br:100,ct:100,sa:100,hu:0,R:160,G:160,B:160,Y:160};
+    $('sub').style.display='none';apply();return;
+  }
+  let s=$('sub');s.style.display='flex';s.className=side=='left'?'left':'';
+  let h=`<h3>${m}</h3>`;
+  if(m=='3D'){
+    h+=['Red/Cyan','Green/Red','Magenta/Green','पीला/लाल'].map(c=>`<button class="${c==combo?'on':''}" onclick="combo='${c}';openSub('3D','${side}')">${c}</button>`).join('');
+    h+=slider('Red','R',0,300)+slider('Green','G',0,300)+slider('Blue','B',0,300)+slider('पीला','Y',0,300);
+    h+=`<label>Depth<input type="range" min="0" max="40" value="${depth}" oninput="depth=+this.value;apply()"></label>
+    <label>Screen से बाहर<input type="range" min="0" max="50" value="${pop}" oninput="pop=+this.value;apply()"></label>
+    <small>बाईं तरफ ऊपर-नीचे = Depth, दाईं तरफ = बाहर</small>`;
+  }else if(m=='VR'){
+    h+=['Plain 3D L/R','180','360','70mm Screen'].map(c=>`<button class="${c==vrMode?'on':''}" onclick="vrMode='${c}';openSub('VR','${side}')">${c}</button>`).join('');
+    h+=`<button class="${motion?'on':''}" onclick="toggleMotion()">Motion Sensor ${motion?'ON':'OFF'}</button>`+common();
+  }else if(m=='Curved'){
+    h+=`<label>Big Curve झुकाव<input type="range" min="0" max="35" value="${curve}" oninput="curve=+this.value;apply()"></label>
+    <small>Gesture: screen पर ऊपर-नीचे खींचो</small>`+common();
+  }else if(m=='स्ट्रिप्स'){stripW=window.stripW||12;stripO=window.stripO||60;apply();h=`<label>चौड़ाई<input type=range min=2 max=40 value=${stripW} oninput="stripW=this.value;apply()"></label><label>हल्की-गहरी<input type=range min=10 max=100 value=${stripO} oninput="stripO=this.value;apply()"></label><button onclick="stripW=0;apply();closeSub()">स्ट्रिप्स हटाओ</button><small>Gesture: ऊपर-नीचे = चौड़ाई, दाएँ-बाएँ = हल्की-गहरी</small>`+common()}if(m=='लाइन'){
+    if(!lineColor)lineColor='#ffffff';stripW=window.stripW||12;stripO=window.stripO||60;if(0)lineColor='#ffffff';h+=`<label>मोटाई<input  type=range min=2 max=40 value=${stripW} oninput="stripW=this.value;apply()"></label><label>हल्की-गहरी<input type=range min=10 max=100 value=${stripO} oninput="stripO=this.value;apply()"></label><button onclick="stripW=0;apply();closeSub()">स्ट्रिप्स हटाओ</button><small>Gesture: ऊपर-नीचे = चौड़ाई, दाएँ-बाएँ = हल्की-गहरी</small>`+common()}if(m=='लाइन'){if(!lineColor)lineColor='#ffffff';
+    let cols=[['काली','#000000'],['सफ़ेद','#ffffff'],['लाल','#ff0000'],['नीली','#0044ff'],['हरी','#00cc00'],['पीली','#ffdd00']];
+    h+=cols.map(c=>`<button class="${c[1]==lineColor?'on':''}" onclick="lineColor='${c[1]}';openSub('लाइन','${side}')"><span style="color:${c[1]}">━━</span> ${c[0]}</button>`).join('');
+    h+=`<label>मोटी-पतली<input type="range" min="1" max="30" value="${lineW}" oninput="lineW=+this.value;apply()"></label>
+    <label>हल्की-गहरी<input type="range" min="10" max="100" value="${lineO}" oninput="lineO=+this.value;apply()"></label>
+    <button onclick="lineColor='';apply();closeSub()">लाइन हटाओ</button>
+    <small>Gesture: ऊपर-नीचे = मोटाई, दाएँ-बाएँ = हल्की-गहरी</small>`;
+  }else if(m=='आवाज़'){
+    h+=['2D','3D','Stereo','Clear Voice'].map(c=>`<button class="${c==audioMode?'on':''}" onclick="setAudio('${c}')">${c}</button>`).join('');
+    h+=`<small>Clear Voice में शब्द साफ़, पीछे की आवाज़ बहुत कम</small>`;
+  }else if(m=='HD'){
+    h+=['HD','Ultra HD','4K','8K'].map(c=>`<button class="${c==quality?'on':''}" onclick="quality='${c}';openSub('HD','${side}')">${c}</button>`).join('')+common();
+  }else if(m=='भाषा'){
+    $('subs').style.display='block';
+    h+=`<label>Video की भाषा<select id="srcL" onchange="srcVal=this.value">${opts(srcVal)}</select></label>
+    <label>किसमें बदले<select id="dstL" onchange="dstVal=this.value">${opts(dstVal)}</select></label>
+    <button id="langBtn" class="${listening?'on':''}" onclick="toggleLang()">${listening?'⏸ बंद करो':'▶ सुनना शुरू करो'}</button>
+    <label><input type="checkbox" id="speak" ${speakOn?'checked':''} onchange="speakOn=this.checked"> लिखने के बाद सुनाओ</label>
+    <small>नीचे box में अनुवाद लिखेगा, Save से save होगा</small>`;
+  }else{
+    if(m=='Vivid'){S.sa=170;S.ct=115}
+    h+=common();
+  }
+  h+=`<button onclick="closeSub()">← वापस</button>`;s.innerHTML=h;apply();
+}
+function closeSub(){$('sub').style.display='none';$('panel').style.display='flex'}
+
+function apply(){
+  let q={'HD':0,'Ultra HD':8,'4K':16,'8K':24}[quality]||0;
+  let f=`brightness(${S.br}%) contrast(${+S.ct+q}%) saturate(${+S.sa+q}%) hue-rotate(${S.hu}deg)`;
+  v.style.cssText=v2.style.cssText='';v.style.filter=f;$('wrap').style.clipPath='none';
+  $('gL').style.display=$('gR').style.display=active=='VR'?'block':'none';
+  let L=$('line');let ST=$('strips');if(!ST){ST=document.createElement('div');ST.style.pointerEvents='none';ST.style.pointerEvents='none';ST.id='strips';$('wrap').appendChild(ST)}ST.style.cssText='position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,'+((window.stripO||60)/100)+') 0 '+(window.stripW||0)+'px,transparent '+(window.stripW||0)+'px '+((window.stripW||0)*2)+'px);display:'+(window.stripW?'block':'none');L.style.display=lineColor?'block':'none';
+  if(lineColor){L.style.border=Math.round(lineW)+'px solid '+lineColor;L.style.opacity=lineO/100}
+
+  let dual=active=='3D'||active=='VR';
+  if(dual&&!v2.src)v2.src=objUrl;if(dual&&!v.paused&&v2.paused){v2.currentTime=v.currentTime;v2.play().catch(()=>{})}
+  if(!dual)v2.pause();
+  if(active!='VR')$('wrap').style.transform='none';
+
+  if(active=='3D'){
+    let t={'Red/Cyan':[-35,145,S.R,S.B],'Green/Red':[75,-35,S.G,S.R],'Magenta/Green':[265,75,S.R,S.G],'पीला/लाल':[15,-35,S.Y,S.R]}[combo];
+    v2.style.display='block';v2.style.position='absolute';v2.style.inset='0';v2.style.mixBlendMode='screen';v2.style.opacity=.9;
+    v.style.filter=f+` sepia(1) hue-rotate(${t[0]}deg) saturate(${t[2]*2}%)`;
+    v2.style.filter=f+` sepia(1) hue-rotate(${t[1]}deg) saturate(${t[3]*2}%)`;
+    v.style.transform=`translateX(${-depth}px) scale(${1.05+pop/150})`;
+    v2.style.transform=`translateX(${depth}px) scale(${1.05+pop/150})`;
+  }else if(active=='VR'){
+    v2.style.display='block';v.style.width=v2.style.width='50%';v2.style.filter=f;
+    let t=vrMode=='180'?'scale(1.5)':vrMode=='360'?'scale(2)':vrMode=='70mm Screen'?'scale(.82)':'none';
+    v.style.transform=v2.style.transform=t;
+  }else if(active=='Curved'){
+    let c=curve/100;
+    $('curvePath').setAttribute('d',`M0,0 Q0.5,${c} 1,0 L1,1 Q0.5,${1-c} 0,1 Z`);
+    $('wrap').style.clipPath='url(#curveClip)';v.style.objectFit='cover';v.style.transform='scale(1.06)';
+  }else if(active=='Flip'){
+    v.style.transform='scaleX(-1)';
+  }
+}
+
+$('gL').onclick=()=>openSub('VR','left');$('gR').onclick=()=>openSub('VR','right');
+function toggleMotion(){
+  motion=!motion;
+  if(motion&&window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)
+    DeviceOrientationEvent.requestPermission().catch(()=>{});
+  openSub('VR','right');
+}
+addEventListener('deviceorientation',e=>{
+  if(motion&&active=='VR')$('wrap').style.transform=`translate(${(e.gamma||0)/3}px,${((e.beta||45)-45)/3}px)`;
+});
+
+let indT;
+function showInd(t){let i=$('ind');i.textContent=t;i.style.display='block';clearTimeout(indT);indT=setTimeout(()=>i.style.display='none',700)}
+
+let sy=0,sx=0,zone='M',swiped=false;
+$('wrap').onclick=()=>{
+  if(swiped){swiped=false;return}
+  if(document.body.classList.contains('locked'))return;
+  if($('panel').style.display=='flex'||$('sub').style.display=='flex'){
+    $('panel').style.display='none';$('sub').style.display='none';return;
+  }
+  0;
+};
+$('wrap').ontouchstart=e=>{
+  swiped=false;sy=e.touches[0].clientY;sx=e.touches[0].clientX;
+  zone=sx<innerWidth/3?'L':sx>innerWidth*2/3?'R':'M';
+};
+$('wrap').ontouchmove=e=>{
+  if(document.body.classList.contains('locked'))return;
+  let dy=sy-e.touches[0].clientY,dx=e.touches[0].clientX-sx;
+  if(Math.abs(dy)<3&&Math.abs(dx)<3)return;
+  swiped=true;
+  if(active=='Curved'){curve=Math.max(0,Math.min(35,+curve+dy/8));apply()}
+  else if(active=='स्ट्रिप्स'){if(Math.abs(dy)>Math.abs(dx))stripW=Math.max(2,Math.min(40,(+stripW||12)+dy/10));else stripO=Math.max(10,Math.min(100,(+stripO||60)+dx/5));apply()}else if(active=='लाइन'){
+    lineW=Math.max(1,Math.min(30,+lineW+dy/10));
+    lineO=Math.max(10,Math.min(100,+lineO+dx/3));
+    showInd('लाइन '+Math.round(lineW)+' / '+Math.round(lineO)+'%');apply();
+  }else if(active=='3D'){
+    if(zone=='L'||sx<innerWidth/2)depth=Math.max(0,Math.min(40,+depth+dy/6));
+    else pop=Math.max(0,Math.min(50,+pop+dy/6));
+    apply();
+  }else if(zone=='L'){
+    S.br=Math.max(20,Math.min(200,+S.br+dy/3));
+    showInd('☀ '+Math.round(S.br)+'%');apply();
+  }else if(zone=='R'){
+    v.volume=Math.max(0,Math.min(1,v.volume+dy/300));
+    showInd('🔊 '+Math.round(v.volume*100)+'%');
+  }
+  sy=e.touches[0].clientY;sx=e.touches[0].clientX;
+};
+
+let AC=null,srcNode=null,outNode=null;
+function setAudio(m){
+  audioMode=m;openSub('आवाज़','right');
+  if(!AC){
+    AC=new(window.AudioContext||window.webkitAudioContext)();
+    srcNode=AC.createMediaElementSource(v);
+    outNode=AC.createGain();outNode.connect(AC.destination);
+  }
+  AC.resume();srcNode.disconnect();
+  if(m=='2D'){
+    srcNode.connect(outNode);
+  }else if(m=='Stereo'){
+    let sp=AC.createChannelSplitter(2),mg=AC.createChannelMerger(2);
+    srcNode.connect(sp);sp.connect(mg,0,0);sp.connect(mg,1,1);mg.connect(outNode);
+  }else if(m=='3D'){
+    let sp=AC.createChannelSplitter(2),mg=AC.createChannelMerger(2),d=AC.createDelay();
+    d.delayTime.value=.018;
+    srcNode.connect(sp);sp.connect(mg,0,0);sp.connect(d,1);d.connect(mg,0,1);mg.connect(outNode);
+  }else{
+    let hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;
+    let lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;
+    let pk=AC.createBiquadFilter();pk.type='peaking';pk.frequency.value=1600;pk.gain.value=8;
+    let g=AC.createGain();g.gain.value=1.5;
+    let cp=AC.createDynamicsCompressor();cp.threshold.value=-28;cp.ratio.value=6;
+    srcNode.connect(hp);hp.connect(lp);lp.connect(pk);pk.connect(g);g.connect(cp);cp.connect(outNode);
+  }
+}
+
+
+function addLog(o,t){
+  let d1=document.createElement('div');d1.className='o';d1.textContent=o;
+  let d2=document.createElement('div');d2.className='t';d2.textContent=t;
+  $('log').append(d1,d2);$('log').scrollTop=99999;
+}
+function toggleLang(){
+  if(listening){
+    listening=false;rec?.stop();rec=null;
+    if($('langBtn')){$('langBtn').textContent='▶ सुनना शुरू करो';$('langBtn').classList.remove('on')}
+    return;
+  }
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){void('Chrome में खोलो, इसमें सुनने की सुविधा नहीं है');return}
+  $('subs').style.display='block';
+  rec=new SR();rec.lang=srcVal;rec.continuous=true;listening=true;
+  if($('langBtn')){$('langBtn').textContent='⏸ बंद करो';$('langBtn').classList.add('on')}
+  rec.onresult=async e=>{
+    let txt=e.results[e.results.length-1][0].transcript.trim();
+    if(!txt)return;
+    try{
+      let r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${dstVal}&dt=t&q=${encodeURIComponent(txt)}`);
+      let j=await r.json(),out=j[0].map(x=>x[0]).join('');
+      addLog(txt,out);
+      if(speakOn&&'speechSynthesis'in window){
+        speechSynthesis.cancel();
+        let u=new SpeechSynthesisUtterance(out);u.lang=dstVal=='hi'?'hi-IN':dstVal;
+        speechSynthesis.speak(u);
+      }
+    }catch{addLog(txt,'(Translation error)')}
   };
-
-  let playlist = [];
-  let currentPlaylistIdx = -1;
-  let preFsCoverFit = false;
-
-  let toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  rec.onerror=e=>{if(e.error=='not-allowed'){listening=false;void('Microphone permission allow करो')}};
+  rec.onend=()=>{if(listening)try{rec.start()}catch{}};
+  rec.start();
+}
+function saveLog(){
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([$('log').innerText||''],{type:'text/plain'}));
+  a.download='anuvad.txt';a.click();
+}
+let barsT,barsOn=true;
+function showBars(){
+  barsOn=true;
+  document.querySelectorAll('.bar').forEach(b=>b.style.display='flex');
+  clearTimeout(barsT);
+  barsT=setTimeout(()=>{
+    if(!v.paused){barsOn=false;
+    document.querySelectorAll('.bar').forEach(b=>b.style.display='none')}
+  },3000);
+}
+$('wrap').onclick=(e)=>{if(e.target.tagName!='VIDEO'&&e.target.id!='wrap')return;
+  if(swiped){swiped=false;return}
+  if(document.body.classList.contains('locked'))return;
+  if($('panel').style.display=='flex'||$('sub').style.display=='flex'){
+    $('panel').style.display='none';$('sub').style.display='none';showBars();return;
   }
-
-  let gestureTimer = null;
-  function showGesture(msg, percent = null) {
-    gestureTxt.textContent = msg;
-    if (percent !== null) {
-      gestureWrap.style.display = 'block';
-      gestureFill.style.width = `${Math.max(0, Math.min(100, percent))}%`;
-    } else {
-      gestureWrap.style.display = 'none';
-    }
-    gestureEl.classList.add('show');
-    clearTimeout(gestureTimer);
-    gestureTimer = setTimeout(() => gestureEl.classList.remove('show'), 950);
-  }
-
-  // =========================================================================
-  // Fixed Icon Stay Timer + Single-Tap Show / Next-Tap Hide Controller
-  // =========================================================================
-  let hudTimer = null;
-
-  function startHudTimer() {
-    clearTimeout(hudTimer);
-    if (state.sourceType === 'none' || state.locked || drawer.classList.contains('open') || voiceBox.classList.contains('open')) return;
-    hudTimer = setTimeout(() => {
-      container.classList.add('hud-hidden');
-    }, state.hudTimeout);
-  }
-
-  function showHudAndStartTimer() {
-    if (state.locked) return;
-    container.classList.remove('hud-hidden');
-    startHudTimer();
-  }
-
-  function hideHudImmediately() {
-    clearTimeout(hudTimer);
-    if (!drawer.classList.contains('open') && !voiceBox.classList.contains('open')) {
-      container.classList.add('hud-hidden');
-    }
-  }
-
-  document.querySelectorAll('.hud-top, .hud-bottom, #playlist-panel').forEach(el => {
-    el.addEventListener('pointerdown', () => {
-      if (!state.locked) showHudAndStartTimer();
-    });
-  });
-
-  function updatePlayPauseUI(isPlaying) {
-    btnPlay.classList.toggle('active', isPlaying);
-    btnPause.classList.toggle('active', !isPlaying);
-  }
-
-  // =========================================================================
-  // WebGL2 / WebGL1 High-Res Shader Engine (Edge-to-Edge Curved TV Mode)
-  // =========================================================================
-  const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false })
-          || canvas.getContext('webgl',  { preserveDrawingBuffer: true, alpha: false });
-  if (!gl) { alert('WebGL समर्थित नहीं है।'); return; }
-
-  const vsSource = `
-    attribute vec2 a_pos;
-    varying vec2 v_uv;
-    void main() {
-      v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);
-      gl_Position = vec4(a_pos, 0.0, 1.0);
-    }
-  `;
-
-  const fsSource = `
-    precision highp float;
-    varying vec2 v_uv;
-
-    uniform sampler2D u_tex;
-    uniform vec2 u_texSize;
-    uniform vec2 u_res;
-
-    uniform int u_proj;      // 0: Flat, 1: VR 360, 2: VR 180, 3: VR SBS, 4: Curved TV
-    uniform int u_ana;
-    uniform int u_srcLayout;
-    uniform int u_swapEyes;
-    uniform int u_coverFit;
-    uniform int u_rotation;
-    uniform int u_mirror;
-
-    uniform float u_yaw;
-    uniform float u_pitch;
-    uniform float u_fov;
-    uniform float u_curve;
-
-    uniform float u_hdr;
-    uniform float u_vivid;
-    uniform float u_contrast;
-    uniform float u_bright;
-    uniform float u_sharp;
-
-    const float PI = 3.14159265359;
-
-    vec2 applyRotation(vec2 uv, int rot) {
-      vec2 c = uv - 0.5;
-      if (rot == 1) return vec2(c.y, -c.x) + 0.5;
-      if (rot == 2) return vec2(-c.x, -c.y) + 0.5;
-      if (rot == 3) return vec2(-c.y, c.x) + 0.5;
-      return uv;
-    }
-
-    vec3 sampleEyeRaw(vec2 uv, int eye) {
-      int e = (u_swapEyes == 1) ? (1 - eye) : eye;
-      vec2 suv = uv;
-      if (u_srcLayout == 1) {
-        suv.x = uv.x * 0.5 + (e == 1 ? 0.5 : 0.0);
-      } else if (u_srcLayout == 2) {
-        suv.y = uv.y * 0.5 + (e == 1 ? 0.5 : 0.0);
-      } else if (u_ana != 0 || u_proj == 3) {
-        float shift = (e == 0 ? -0.0055 : 0.0055);
-        suv.x = clamp(uv.x + shift, 0.0, 1.0);
-      }
-      return texture2D(u_tex, suv).rgb;
-    }
-
-    vec3 sampleEyeSharp(vec2 uv, int eye) {
-      vec3 center = sampleEyeRaw(uv, eye);
-      if (u_sharp <= 0.001) return center;
-      vec2 px = 1.0 / max(u_texSize, vec2(1.0));
-      vec3 blur = (
-        sampleEyeRaw(clamp(uv + vec2( px.x, 0.0), 0.0, 1.0), eye) +
-        sampleEyeRaw(clamp(uv + vec2(-px.x, 0.0), 0.0, 1.0), eye) +
-        sampleEyeRaw(clamp(uv + vec2(0.0,  px.y), 0.0, 1.0), eye) +
-        sampleEyeRaw(clamp(uv + vec2(0.0, -px.y), 0.0, 1.0), eye)
-      ) * 0.25;
-      return clamp(center + (center - blur) * u_sharp, 0.0, 1.0);
-    }
-
-    float getVideoAspect() {
-      float vidW = u_texSize.x;
-      float vidH = u_texSize.y;
-      if (u_srcLayout == 1) vidW *= 0.5;
-      if (u_srcLayout == 2) vidH *= 0.5;
-      if (u_rotation == 1 || u_rotation == 3) {
-        float tmp = vidW; vidW = vidH; vidH = tmp;
-      }
-      return vidW / max(vidH, 1.0);
-    }
-
-    bool getFlatUV(vec2 screenUV, out vec2 outUV) {
-      float vidAspect = getVideoAspect();
-      float canAspect = u_res.x / max(u_res.y, 1.0);
-
-      vec2 scale = vec2(1.0);
-      if (u_coverFit == 0) {
-        if (canAspect > vidAspect) scale.x = canAspect / vidAspect;
-        else scale.y = vidAspect / canAspect;
-      } else {
-        if (canAspect > vidAspect) scale.y = vidAspect / canAspect;
-        else scale.x = canAspect / vidAspect;
-      }
-
-      vec2 uv = (screenUV - 0.5) * scale + 0.5;
-      if (u_mirror == 1) uv.x = 1.0 - uv.x;
-      uv = applyRotation(uv, u_rotation);
-      if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-        outUV = vec2(0.0);
-        return false;
-      }
-      outUV = uv;
-      return true;
-    }
-
-    // Edge-to-Edge 3D Concave Curved OLED TV (Fills both Left & Right edges 100%)
-    // Region: 0 = Ambient Glow, 1 = Curved TV Video, 2 = Top/Bottom Curved Bezel
-    int getCurvedTV(vec2 screenUV, float canAspect, out vec2 outUV, out vec2 rawUV) {
-      vec2 ndc = vec2(screenUV.x * 2.0 - 1.0, 1.0 - screenUV.y * 2.0);
-      float fovDeg = (u_coverFit == 1) ? 54.0 : 60.0;
-      float tanHalf = tan(radians(fovDeg) * 0.5);
-
-      float R = mix(4.6, 1.75, clamp(u_curve / 1.6, 0.0, 1.0));
-      float D = 1.35;
-      float Cz = R - D;
-
-      // Exact cylinder intersection at viewport left/right edges (ndc.x = +-1)
-      vec3 edgeDir = normalize(vec3(canAspect * tanHalf, 0.0, -1.0));
-      float bE = -2.0 * Cz * edgeDir.z;
-      float cE = Cz * Cz - R * R;
-      float tE = (-bE + sqrt(max(bE * bE - 4.0 * cE, 0.0))) * 0.5;
-      vec3 pEdge = tE * edgeDir;
-      float arcEdge = R * atan(pEdge.x, Cz - pEdge.z);
-
-      // Fill both left & right edges completely (u = 0 at left edge, u = 1 at right edge)
-      float screenW = 2.0 * arcEdge;
-      float edgeVisH = 2.0 * (-pEdge.z) * tanHalf;
-      float screenH = edgeVisH * (u_coverFit == 1 ? 0.99 : 0.93);
-
-      vec3 dir = normalize(vec3(ndc.x * canAspect * tanHalf, ndc.y * tanHalf, -1.0));
-      float a = dir.x * dir.x + dir.z * dir.z;
-      float b = -2.0 * Cz * dir.z;
-      float c = Cz * Cz - R * R;
-      float disc = max(b * b - 4.0 * a * c, 0.0);
-      float t = (-b + sqrt(disc)) / (2.0 * a);
-
-      vec3 P = t * dir;
-      float phi = atan(P.x, Cz - P.z);
-      float arcX = R * phi;
-
-      float u = 0.5 + arcX / screenW;
-      float v = 0.5 - P.y / screenH;
-      rawUV = vec2(u, v);
-
-      if (u >= 0.0 && u <= 1.0 && v >= 0.0 && v <= 1.0) {
-        vec2 uv = vec2(u, v);
-        if (u_mirror == 1) uv.x = 1.0 - uv.x;
-        uv = applyRotation(uv, u_rotation);
-        outUV = uv;
-        return 1;
-      }
-
-      float by = 0.016;
-      if (u >= 0.0 && u <= 1.0 && v >= -by && v <= 1.0 + by) {
-        outUV = clamp(rawUV, 0.0, 1.0);
-        return 2;
-      }
-
-      outUV = clamp(rawUV, 0.0, 1.0);
-      return 0;
-    }
-
-    bool getVRUV(vec2 screenUV, float aspect, bool is180, out vec2 outUV) {
-      vec2 ndc = vec2(screenUV.x * 2.0 - 1.0, 1.0 - screenUV.y * 2.0);
-      float tanHalf = tan(radians(u_fov) * 0.5);
-      vec3 dir = normalize(vec3(ndc.x * aspect * tanHalf, ndc.y * tanHalf, -1.0));
-
-      float cp = cos(u_pitch), sp = sin(u_pitch);
-      dir = vec3(dir.x, dir.y * cp - dir.z * sp, dir.y * sp + dir.z * cp);
-
-      float cy = cos(u_yaw), sy = sin(u_yaw);
-      dir = vec3(dir.x * cy + dir.z * sy, dir.y, -dir.x * sy + dir.z * cy);
-
-      float lon = atan(dir.x, -dir.z);
-      float lat = asin(clamp(dir.y, -1.0, 1.0));
-
-      if (is180) {
-        if (abs(lon) > PI * 0.5) return false;
-        outUV = vec2(lon / PI + 0.5, 0.5 - lat / PI);
-      } else {
-        outUV = vec2(lon / (2.0 * PI) + 0.5, 0.5 - lat / PI);
-      }
-      if (u_mirror == 1) outUV.x = 1.0 - outUV.x;
-      return true;
-    }
-
-    vec3 applyHDRVivid(vec3 col) {
-      col = (col - 0.5) * u_contrast + 0.5 + u_bright;
-      col = max(col, 0.0);
-
-      if (u_hdr > 0.001) {
-        float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-        float shadowLift = pow(1.0 - clamp(lum, 0.0, 1.0), 2.2) * u_hdr * 0.22;
-        vec3 lifted = col + shadowLift * (col + 0.08);
-        vec3 hdrMapped = (lifted * (1.0 + u_hdr * 0.55)) / (1.0 + lifted * (u_hdr * 0.35));
-        col = mix(col, hdrMapped, clamp(u_hdr, 0.0, 1.0));
-      }
-
-      if (abs(u_vivid) > 0.001) {
-        float maxC = max(col.r, max(col.g, col.b));
-        float minC = min(col.r, min(col.g, col.b));
-        float sat = maxC - minC;
-        float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-        float amt = u_vivid * (1.0 - sat * 0.75);
-        col = mix(vec3(lum), col, 1.0 + amt);
-      }
-
-      return clamp(col, 0.0, 1.0);
-    }
-
-    vec3 makeAnaglyph(vec3 L, vec3 R, int mode) {
-      if (mode == 1) {
-        float r =  0.456*L.r + 0.500*L.g + 0.176*L.b - 0.043*R.r - 0.088*R.g - 0.002*R.b;
-        float g = -0.040*L.r - 0.038*L.g - 0.016*L.b + 0.378*R.r + 0.734*R.g - 0.018*R.b;
-        float b = -0.015*L.r - 0.021*L.g - 0.005*L.b - 0.072*R.r - 0.113*R.g + 1.226*R.b;
-        return clamp(vec3(r, g, b), 0.0, 1.0);
-      }
-      return vec3(L.r, R.g, R.b);
-    }
-
-    void main() {
-      vec3 finalCol = vec3(0.0);
-      float canAspect = u_res.x / max(u_res.y, 1.0);
-
-      // Edge-to-Edge Curved TV Mode (Landscape Cinema)
-      if (u_proj == 4) {
-        vec2 cUV, rawUV;
-        int region = getCurvedTV(v_uv, canAspect, cUV, rawUV);
-        if (region == 1) {
-          if (u_ana == 1 || u_ana == 2) {
-            vec3 L = applyHDRVivid(sampleEyeSharp(cUV, 0));
-            vec3 R = applyHDRVivid(sampleEyeSharp(cUV, 1));
-            finalCol = makeAnaglyph(L, R, u_ana);
-          } else {
-            finalCol = applyHDRVivid(sampleEyeSharp(cUV, 0));
-          }
-          float edgeGlow = pow(abs(rawUV.x - 0.5) * 2.0, 4.0) * 0.03;
-          finalCol = clamp(finalCol + vec3(edgeGlow), 0.0, 1.0);
-        } else if (region == 2) {
-          float sheen = 0.13 + 0.08 * (1.0 - abs(rawUV.x - 0.5) * 2.0);
-          finalCol = vec3(sheen, sheen * 1.05, sheen * 1.15);
-        } else {
-          float dist = length(max(abs(rawUV - 0.5) - 0.5, 0.0));
-          float glow = exp(-dist * 7.5) * 0.36;
-          vec3 edgeCol = sampleEyeRaw(applyRotation(cUV, u_rotation), 0);
-          finalCol = edgeCol * glow + vec3(0.015, 0.018, 0.028);
-        }
-        gl_FragColor = vec4(finalCol, 1.0);
-        return;
-      }
-
-      if (u_proj == 3) {
-        int eye = v_uv.x < 0.5 ? 0 : 1;
-        vec2 eyeUV = vec2(eye == 0 ? v_uv.x * 2.0 : (v_uv.x - 0.5) * 2.0, v_uv.y);
-        vec2 d = eyeUV - 0.5;
-        eyeUV = 0.5 + d * (1.0 + 0.18 * dot(d, d));
-
-        if (eyeUV.x >= 0.0 && eyeUV.x <= 1.0 && eyeUV.y >= 0.0 && eyeUV.y <= 1.0) {
-          vec2 vrUV;
-          float halfAspect = (u_res.x * 0.5) / max(u_res.y, 1.0);
-          if (getVRUV(eyeUV, halfAspect, false, vrUV)) {
-            finalCol = applyHDRVivid(sampleEyeSharp(vrUV, eye));
-          }
-        }
-        gl_FragColor = vec4(finalCol, 1.0);
-        return;
-      }
-
-      if (u_ana == 3 && u_proj == 0) {
-        int eye = v_uv.x < 0.5 ? 0 : 1;
-        vec2 halfUV = vec2(eye == 0 ? v_uv.x * 2.0 : (v_uv.x - 0.5) * 2.0, v_uv.y);
-        vec2 fUV;
-        if (getFlatUV(halfUV, fUV)) {
-          finalCol = applyHDRVivid(sampleEyeSharp(fUV, eye));
-        }
-        gl_FragColor = vec4(finalCol, 1.0);
-        return;
-      }
-
-      vec2 sampleUV;
-      bool valid = false;
-
-      if (u_proj == 0) valid = getFlatUV(v_uv, sampleUV);
-      else if (u_proj == 1) valid = getVRUV(v_uv, canAspect, false, sampleUV);
-      else if (u_proj == 2) valid = getVRUV(v_uv, canAspect, true, sampleUV);
-
-      if (!valid) {
-        gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
-        return;
-      }
-
-      if (u_ana == 1 || u_ana == 2) {
-        vec3 L = applyHDRVivid(sampleEyeSharp(sampleUV, 0));
-        vec3 R = applyHDRVivid(sampleEyeSharp(sampleUV, 1));
-        finalCol = makeAnaglyph(L, R, u_ana);
-      } else {
-        finalCol = applyHDRVivid(sampleEyeSharp(sampleUV, 0));
-      }
-
-      gl_FragColor = vec4(finalCol, 1.0);
-    }
-  `;
-
-  function compileShader(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-    return s;
-  }
-
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
-  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-  const aPos = gl.getAttribLocation(prog, 'a_pos');
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-  const tex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-
-  const U = {};
-  [
-    'u_tex','u_texSize','u_res','u_proj','u_ana','u_srcLayout','u_swapEyes',
-    'u_coverFit','u_rotation','u_mirror','u_yaw','u_pitch','u_fov','u_curve',
-    'u_hdr','u_vivid','u_contrast','u_bright','u_sharp'
-  ].forEach(name => U[name] = gl.getUniformLocation(prog, name));
-
-  // =========================================================================
-  // Built-in 3D SBS / HDR Demo Stream
-  // =========================================================================
-  const demoCanvas = document.createElement('canvas');
-  demoCanvas.width = 1920;
-  demoCanvas.height = 1080;
-  const dctx = demoCanvas.getContext('2d');
-  let demoPlaying = true;
-  let demoTime = 0;
-
-  function renderDemoFrame(t) {
-    const w = demoCanvas.width, h = demoCanvas.height;
-    for (let eye = 0; eye < 2; eye++) {
-      const ox = eye * (w / 2);
-      const eyeShift = (eye === 0 ? -1 : 1);
-
-      dctx.save();
-      dctx.beginPath();
-      dctx.rect(ox, 0, w / 2, h);
-      dctx.clip();
-
-      const bg = dctx.createLinearGradient(ox, 0, ox, h);
-      bg.addColorStop(0, '#040814');
-      bg.addColorStop(0.5, '#0b1b38');
-      bg.addColorStop(1, '#1a0b2e');
-      dctx.fillStyle = bg;
-      dctx.fillRect(ox, 0, w / 2, h);
-
-      dctx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
-      dctx.lineWidth = 2;
-      for (let i = -8; i <= 8; i++) {
-        dctx.beginPath();
-        dctx.moveTo(ox + w / 4 + i * 24, h * 0.52);
-        dctx.lineTo(ox + w / 4 + i * 160, h);
-        dctx.stroke();
-      }
-      for (let r = 0; r < 10; r++) {
-        const p = ((r / 10 + t * 0.25) % 1);
-        const y = h * 0.52 + Math.pow(p, 2) * (h * 0.48);
-        dctx.beginPath();
-        dctx.moveTo(ox, y);
-        dctx.lineTo(ox + w / 2, y);
-        dctx.stroke();
-      }
-
-      const objs = [
-        { cx: 0.25, cy: 0.42, rad: 95, depth: 18, c1: '#ff2a85', c2: '#4a0033', sp: 1.1 },
-        { cx: 0.65, cy: 0.38, rad: 70, depth: 26, c1: '#00e5ff', c2: '#003554', sp: 1.6 },
-        { cx: 0.45, cy: 0.62, rad: 115, depth: 34, c1: '#ffb703', c2: '#5a2a00', sp: 0.8 }
-      ];
-
-      objs.forEach((o, idx) => {
-        const px = ox + (o.cx + Math.sin(t * o.sp + idx) * 0.12) * (w / 2) + eyeShift * o.depth;
-        const py = (o.cy + Math.cos(t * o.sp * 0.8 + idx) * 0.08) * h;
-        const grad = dctx.createRadialGradient(px - o.rad * 0.3, py - o.rad * 0.3, o.rad * 0.08, px, py, o.rad);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.25, o.c1);
-        grad.addColorStop(1, o.c2);
-        dctx.fillStyle = grad;
-        dctx.beginPath();
-        dctx.arc(px, py, o.rad, 0, Math.PI * 2);
-        dctx.fill();
-      });
-
-      dctx.fillStyle = '#ffffff';
-      dctx.font = 'bold 40px system-ui';
-      dctx.textAlign = 'center';
-      dctx.fillText('LION PLAYER 3D · HDR', ox + w / 4 + eyeShift * 22, 130);
-      dctx.restore();
-    }
-  }
-
-  function enterPlaybackView() {
-    container.classList.remove('is-home');
-    dropOverlay.classList.add('hidden');
-    showHudAndStartTimer();
-  }
-
-  function startDemoStream() {
-    demoPlaying = true;
-    state.sourceType = 'demo';
-    video.pause();
-    video.removeAttribute('src');
-    enterPlaybackView();
-    setSrcLayout(1);
-    updatePlayPauseUI(true);
-    state.dirty = true;
-    showToast('3D HDR डेमो शुरू!');
-  }
-
-  // =========================================================================
-  // Resize & Render Loop
-  // =========================================================================
-  function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(2, Math.floor(rect.width * dpr));
-    const h = Math.max(2, Math.floor(rect.height * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-      gl.viewport(0, 0, w, h);
-      state.dirty = true;
-    }
-  }
-  window.addEventListener('resize', resizeCanvas);
-  new ResizeObserver(resizeCanvas).observe(container);
-
-  let lastVideoTime = -1;
-  let lastFrameTs = performance.now();
-
-  function renderLoop(now) {
-    const dt = (now - lastFrameTs) / 1000;
-    lastFrameTs = now;
-    resizeCanvas();
-
-    let texW = 1, texH = 1;
-    let shouldDraw = state.dirty;
-
-    if (state.sourceType === 'demo') {
-      if (demoPlaying) {
-        demoTime += dt * parseFloat(drawerSpeed.value);
-        renderDemoFrame(demoTime);
-        shouldDraw = true;
-      }
-      texW = demoCanvas.width;
-      texH = demoCanvas.height;
-      if (shouldDraw) {
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, demoCanvas);
-      }
-    } else if (state.sourceType === 'video' && video.readyState >= 2) {
-      texW = video.videoWidth || 1920;
-      texH = video.videoHeight || 1080;
-      if (video.currentTime !== lastVideoTime || !video.paused) {
-        lastVideoTime = video.currentTime;
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        try {
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
-        } catch (err) {
-          showToast('CORS ब्लॉक: कृपया लोकल MP4 फ़ाइल चुनें');
-          video.pause();
-        }
-        shouldDraw = true;
-      }
-    }
-
-    if (shouldDraw && state.sourceType !== 'none') {
-      gl.uniform1i(U.u_tex, 0);
-      gl.uniform2f(U.u_texSize, texW, texH);
-      gl.uniform2f(U.u_res, canvas.width, canvas.height);
-
-      gl.uniform1i(U.u_proj, state.projection);
-      gl.uniform1i(U.u_ana, state.anaglyph);
-      gl.uniform1i(U.u_srcLayout, state.srcLayout);
-      gl.uniform1i(U.u_swapEyes, state.swapEyes ? 1 : 0);
-      gl.uniform1i(U.u_coverFit, state.coverFit ? 1 : 0);
-      gl.uniform1i(U.u_rotation, state.rotation);
-      gl.uniform1i(U.u_mirror, state.mirror ? 1 : 0);
-
-      gl.uniform1f(U.u_yaw, state.yaw);
-      gl.uniform1f(U.u_pitch, state.pitch);
-      gl.uniform1f(U.u_fov, state.fov);
-      gl.uniform1f(U.u_curve, state.curveDepth);
-
-      gl.uniform1f(U.u_hdr, state.hdr);
-      gl.uniform1f(U.u_vivid, state.vivid);
-      gl.uniform1f(U.u_contrast, state.contrast);
-      gl.uniform1f(U.u_bright, state.brightness);
-      gl.uniform1f(U.u_sharp, state.sharpness);
-
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      state.dirty = false;
-    }
-
-    requestAnimationFrame(renderLoop);
-  }
-  requestAnimationFrame(renderLoop);
-
-  // =========================================================================
-  // Playlist > Folder > File Management
-  // =========================================================================
-  function addFilesToPlaylist(fileList) {
-    const valid = Array.from(fileList).filter(f =>
-      f.type.startsWith('video/') || /\.(mp4|webm|mov|mkv|m4v)$/i.test(f.name)
-    );
-    if (!valid.length) { showToast('कोई वीडियो फ़ाइल नहीं मिली'); return; }
-
-    const startIdx = playlist.length;
-    valid.forEach(file => {
-      const rel = file.webkitRelativePath || '';
-      const parts = rel.split('/');
-      const folder = parts.length > 1 ? parts.slice(0, -1).join(' > ') : 'प्लेलिस्ट';
-      playlist.push({ name: file.name, folder, url: URL.createObjectURL(file) });
-    });
-
-    renderPlaylistTree();
-    playPlaylistIndex(startIdx);
-  }
-
-  function renderPlaylistTree() {
-    if (!playlist.length) {
-      plTree.innerHTML = '<div class="pl-empty">फ़ोल्डर या MP4 फ़ाइल चुनें</div>';
-      return;
-    }
-    const groups = {};
-    playlist.forEach((item, idx) => {
-      if (!groups[item.folder]) groups[item.folder] = [];
-      groups[item.folder].push({ ...item, idx });
-    });
-
-    plTree.innerHTML = '';
-    Object.entries(groups).forEach(([folderName, items]) => {
-      const fDiv = document.createElement('div');
-      fDiv.className = 'pl-folder';
-
-      const fTitle = document.createElement('div');
-      fTitle.className = 'pl-folder-title';
-      fTitle.textContent = `📁 ${folderName}`;
-
-      const listDiv = document.createElement('div');
-      items.forEach(item => {
-        const el = document.createElement('div');
-        el.className = 'pl-file' + (item.idx === currentPlaylistIdx ? ' active' : '');
-        el.textContent = `🎬 ${item.name}`;
-        el.title = item.name;
-        el.addEventListener('click', () => playPlaylistIndex(item.idx));
-        listDiv.appendChild(el);
-      });
-
-      fTitle.addEventListener('click', () => {
-        listDiv.style.display = listDiv.style.display === 'none' ? 'block' : 'none';
-      });
-
-      fDiv.appendChild(fTitle);
-      fDiv.appendChild(listDiv);
-      plTree.appendChild(fDiv);
-    });
-  }
-
-  function playPlaylistIndex(idx) {
-    if (idx < 0 || idx >= playlist.length) return;
-    currentPlaylistIdx = idx;
-    const item = playlist[idx];
-    const n = item.name.toLowerCase();
-    if (n.includes('sbs') || n.includes('3d')) setSrcLayout(1);
-    else if (n.includes('tb') || n.includes('ou')) setSrcLayout(2);
-    else setSrcLayout(0);
-
-    if (n.includes('360')) setProjection(1);
-    else if (n.includes('180')) setProjection(2);
-
-    loadVideoSrc(item.url, item.name);
-    renderPlaylistTree();
-  }
-
-  function nextVideo() {
-    if (!playlist.length) { showToast('प्लेलिस्ट में और वीडियो नहीं हैं'); return; }
-    playPlaylistIndex((currentPlaylistIdx + 1) % playlist.length);
-  }
-
-  document.getElementById('pl-toggle').addEventListener('click', () => {
-    plPanel.classList.toggle('collapsed');
-    document.getElementById('pl-arrow').textContent = plPanel.classList.contains('collapsed') ? '▸' : '▾';
-  });
-
-  document.getElementById('file-input').addEventListener('change', (e) => {
-    if (e.target.files.length) addFilesToPlaylist(e.target.files);
-    e.target.value = '';
-  });
-
-  document.getElementById('folder-input').addEventListener('change', (e) => {
-    if (e.target.files.length) addFilesToPlaylist(e.target.files);
-    e.target.value = '';
-  });
-
-  // =========================================================================
-  // Media Loading & Explicit Play / Pause / Rewind / Forward / Next
-  // =========================================================================
-  function loadVideoSrc(src, label) {
-    state.sourceType = 'video';
-    lastVideoTime = -1;
-    video.src = src;
-    video.load();
-    enterPlaybackView();
-    video.play().then(() => updatePlayPauseUI(true))
-                .catch(() => updatePlayPauseUI(false));
-    showToast(`चल रहा है: ${label}`);
-  }
-
-  document.getElementById('btn-load-url').addEventListener('click', () => {
-    const u = document.getElementById('url-input').value.trim();
-    if (u) {
-      playlist.push({ name: u.split('/').pop() || 'Remote MP4', folder: 'इंटरनेट URL', url: u });
-      playPlaylistIndex(playlist.length - 1);
-    }
-  });
-
-  container.addEventListener('dragover', (e) => e.preventDefault());
-  container.addEventListener('drop', (e) => {
-    e.preventDefault();
-    if (e.dataTransfer.files.length) addFilesToPlaylist(e.dataTransfer.files);
-  });
-
-  video.addEventListener('loadedmetadata', () => {
-    seekBar.max = video.duration || 100;
-    timeDur.textContent = formatTime(video.duration);
-    state.dirty = true;
-  });
-
-  video.addEventListener('timeupdate', () => {
-    if (!seekBar.matches(':active')) seekBar.value = video.currentTime;
-    timeCur.textContent = formatTime(video.currentTime);
-  });
-
-  video.addEventListener('ended', () => {
-    if (playlist.length > 1 && !video.loop) nextVideo();
-    else updatePlayPauseUI(false);
-  });
-
-  function formatTime(sec) {
-    if (!isFinite(sec)) return '00:00';
-    return `${String(Math.floor(sec / 60)).padStart(2,'0')}:${String(Math.floor(sec % 60)).padStart(2,'0')}`;
-  }
-
-  function playVideo() {
-    if (state.sourceType === 'demo') {
-      demoPlaying = true;
-      updatePlayPauseUI(true);
-      showGesture('▶ प्ले');
-      return;
-    }
-    if (state.sourceType === 'video') {
-      video.play();
-      updatePlayPauseUI(true);
-      showGesture('▶ प्ले');
-    }
-  }
-
-  function pauseVideo() {
-    if (state.sourceType === 'demo') {
-      demoPlaying = false;
-      updatePlayPauseUI(false);
-      showGesture('⏸ पॉज़');
-      return;
-    }
-    if (state.sourceType === 'video') {
-      video.pause();
-      updatePlayPauseUI(false);
-      showGesture('⏸ पॉज़');
-    }
-  }
-
-  function togglePlay() {
-    if (state.sourceType === 'demo') {
-      if (demoPlaying) pauseVideo(); else playVideo();
-    } else if (state.sourceType === 'video') {
-      if (video.paused) playVideo(); else pauseVideo();
-    }
-  }
-
-  function seekDelta(sec) {
-    if (state.sourceType !== 'video') return;
-    video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + sec));
-    state.dirty = true;
-    showGesture(sec < 0 ? `⏪ ${Math.abs(sec)}s` : `⏩ +${sec}s`);
-  }
-
-  btnPlay.addEventListener('click', playVideo);
-  btnPause.addEventListener('click', pauseVideo);
-  document.getElementById('btn-rewind').addEventListener('click', () => seekDelta(-10));
-  document.getElementById('btn-forward').addEventListener('click', () => seekDelta(10));
-  document.getElementById('btn-next').addEventListener('click', nextVideo);
-
-  seekBar.addEventListener('input', () => {
-    if (state.sourceType === 'video') {
-      video.currentTime = parseFloat(seekBar.value);
-      state.dirty = true;
-    }
-  });
-
-  // =========================================================================
-  // AI Voice Command Engine (Hindi + English Speech Recognition & Text Parser)
-  // =========================================================================
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let recognition = null;
-
-  function setVoiceListeningUI(active) {
-    state.voiceListening = active;
-    [btnVoiceTop, btnVoiceHom].forEach(b => {
-      b.classList.toggle('btn-voice-listening', active);
-      b.textContent = active ? '🎙️ सुन रहा हूँ...' : '🎙️ AI वॉइस';
-    });
-    document.getElementById('voice-status-txt').textContent = active
-      ? '🎙️ बोलिए... (सुन रहा हूँ)'
-      : '🤖 AI वॉइस कमांड तैयार';
-  }
-
-  function executeVoiceCommand(rawText) {
-    const cmd = (rawText || '').trim().toLowerCase();
-    if (!cmd) return;
-    document.getElementById('voice-text-input').value = rawText;
-
-    if (/(पॉज़|पौज़|रोको|रुको|बंद करो|pause|stop)/i.test(cmd)) {
-      pauseVideo();
-      showToast('🤖 AI: पॉज़ ⏸');
-    } else if (/(प्ले|चलाओ|शुरू|play|resume|start)/i.test(cmd)) {
-      if (state.sourceType === 'none') startDemoStream(); else playVideo();
-      showToast('🤖 AI: प्ले ▶');
-    } else if (/(आगे|फॉरवर्ड|फ़ॉरवर्ड|forward|skip)/i.test(cmd)) {
-      seekDelta(10);
-      showToast('🤖 AI: 10s आगे ⏩');
-    } else if (/(पीछे|रिवाइंड|rewind|back)/i.test(cmd)) {
-      seekDelta(-10);
-      showToast('🤖 AI: 10s पीछे ⏪');
-    } else if (/(अगला|नेक्स्ट|next)/i.test(cmd)) {
-      nextVideo();
-      showToast('🤖 AI: अगला वीडियो ⏭️');
-    } else if (/(कर्व|टीवी|टी\.वी|curved|curve|tv)/i.test(cmd)) {
-      setProjection(4);
-      showGesture('📺 कर्व टी.वी. मोड');
-    } else if (/(360|वीआर|vr)/i.test(cmd)) {
-      setProjection(1);
-      showToast('🤖 AI: VR 360° चालू 🌐');
-    } else if (/(180|डोम|dome)/i.test(cmd)) {
-      setProjection(2);
-      showToast('🤖 AI: VR 180° चालू');
-    } else if (/(नॉर्मल|फ्लैट|flat|normal|2d)/i.test(cmd)) {
-      setProjection(0);
-      setAnaglyph(0);
-      showToast('🤖 AI: सामान्य मोड');
-    } else if (/(एनाग्लिफ|3d|थ्रीडी|anaglyph|red cyan)/i.test(cmd)) {
-      setAnaglyph(state.anaglyph === 1 ? 0 : 1);
-      showToast('🤖 AI: 3D एनाग्लिफ़ 🕶️');
-    } else if (/(फुलस्क्रीन|फुल स्क्रीन|बड़ा|fullscreen|full screen)/i.test(cmd)) {
-      toggleFullscreen();
-      showToast('🤖 AI: फुलस्क्रीन ⛶');
-    } else if (/(मिरर|उल्टा|mirror|flip)/i.test(cmd)) {
-      document.getElementById('btn-top-mirror').click();
-    } else if (/(रोटेट|रोटेशन|घुमाओ|rotate)/i.test(cmd)) {
-      document.getElementById('btn-top-rotate').click();
-    } else if (/(अनलॉक|खोलो|unlock)/i.test(cmd)) {
-      setScreenLock(false);
-    } else if (/(लॉक|lock)/i.test(cmd)) {
-      setScreenLock(true);
-    } else if (/(अनम्यूट|आवाज़ चालू|unmute)/i.test(cmd)) {
-      video.muted = false; syncVolumeUI();
-      showToast('🤖 AI: आवाज़ चालू 🔊');
-    } else if (/(म्यूट|आवाज़ बंद|चुप|mute)/i.test(cmd)) {
-      video.muted = true; syncVolumeUI();
-      showToast('🤖 AI: म्यूट 🔇');
-    } else if (/(वॉल्यूम बढ़ा|आवाज़ बढ़ा|आवाज बढ़ा|तेज|volume up|louder)/i.test(cmd)) {
-      video.muted = false;
-      video.volume = Math.min(1, video.volume + 0.2);
-      syncVolumeUI();
-      showGesture(`🔊 वॉल्यूम: ${Math.round(video.volume * 100)}%`, Math.round(video.volume * 100));
-    } else if (/(वॉल्यूम कम|आवाज़ कम|आवाज कम|धीमा|volume down|quieter)/i.test(cmd)) {
-      video.volume = Math.max(0, video.volume - 0.2);
-      video.muted = video.volume === 0;
-      syncVolumeUI();
-      showGesture(`🔊 वॉल्यूम: ${Math.round(video.volume * 100)}%`, Math.round(video.volume * 100));
-    } else if (/(लाइट बढ़ा|रोशनी बढ़ा|उजाला|brightness up|brighter)/i.test(cmd)) {
-      state.brightness = Math.min(0.5, state.brightness + 0.12);
-      document.getElementById('sl-bright').value = state.brightness;
-      document.getElementById('val-bright').textContent = state.brightness.toFixed(2);
-      state.dirty = true;
-      const pct = Math.round((state.brightness + 0.5) * 100);
-      showGesture(`☀️ लाइट: ${pct}%`, pct);
-    } else if (/(डार्क|लाइट कम|रोशनी कम|अंधेरा|brightness down|darker)/i.test(cmd)) {
-      state.brightness = Math.max(-0.5, state.brightness - 0.12);
-      document.getElementById('sl-bright').value = state.brightness;
-      document.getElementById('val-bright').textContent = state.brightness.toFixed(2);
-      state.dirty = true;
-      const pct = Math.round((state.brightness + 0.5) * 100);
-      showGesture(`🌙 डार्क: ${pct}%`, pct);
-    } else if (/(एचडीआर|विविड|hdr|vivid)/i.test(cmd)) {
-      Object.assign(state, presets.vivid);
-      setActivePill('#preset-pills', 'data-preset', 'vivid');
-      syncSliders(); state.dirty = true;
-      showToast('🤖 AI: Vivid HDR चालू ✨');
-    } else if (/(डेमो|demo)/i.test(cmd)) {
-      startDemoStream();
-    } else if (/(सेटिंग|settings)/i.test(cmd)) {
-      toggleDrawer();
-    } else if (/(स्नैपशॉट|फोटो|snapshot|photo)/i.test(cmd)) {
-      document.getElementById('drawer-snapshot').click();
-    } else {
-      showToast(`🤖 कमांड नहीं समझा: "${rawText}"`);
-    }
-  }
-
-  function toggleVoiceAssistant() {
-    if (state.locked) return;
-    voiceBox.classList.add('open');
-    clearTimeout(hudTimer);
-
-    if (!SpeechRec) {
-      document.getElementById('voice-status-txt').textContent = '⌨️ कमांड टाइप करें (माइक उपलब्ध नहीं)';
-      document.getElementById('voice-text-input').focus();
-      return;
-    }
-
-    if (state.voiceListening && recognition) {
-      recognition.stop();
-      return;
-    }
-
-    recognition = new SpeechRec();
-    recognition.lang = 'hi-IN';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onstart = () => setVoiceListeningUI(true);
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      executeVoiceCommand(transcript);
-    };
-    recognition.onerror = () => {
-      setVoiceListeningUI(false);
-      document.getElementById('voice-status-txt').textContent = '⚠️ माइक अनुमति दें या नीचे टाइप करें';
-    };
-    recognition.onend = () => {
-      setVoiceListeningUI(false);
-    };
-
-    try { recognition.start(); } catch (_) {}
-  }
-
-  btnVoiceTop.addEventListener('click', toggleVoiceAssistant);
-  btnVoiceHom.addEventListener('click', toggleVoiceAssistant);
-  document.getElementById('btn-close-voice').addEventListener('click', () => {
-    if (state.voiceListening && recognition) recognition.stop();
-    voiceBox.classList.remove('open');
-    startHudTimer();
-  });
-  document.getElementById('btn-voice-run').addEventListener('click', () => {
-    executeVoiceCommand(document.getElementById('voice-text-input').value);
-  });
-  document.getElementById('voice-text-input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') executeVoiceCommand(e.target.value);
-  });
-
-  // =========================================================================
-  // Top HUD Controls: AI Voice, Settings, Rotation, Screen Lock, Mirror
-  // =========================================================================
-  function toggleDrawer() {
-    const isOpen = drawer.classList.toggle('open');
-    if (isOpen) {
-      clearTimeout(hudTimer);
-      container.classList.remove('hud-hidden');
-    } else {
-      startHudTimer();
-    }
-  }
-  document.getElementById('btn-drawer').addEventListener('click', toggleDrawer);
-  document.getElementById('btn-drawer-home').addEventListener('click', toggleDrawer);
-  document.getElementById('btn-close-drawer').addEventListener('click', () => {
-    drawer.classList.remove('open');
-    startHudTimer();
-  });
-
-  document.getElementById('btn-top-rotate').addEventListener('click', (e) => {
-    state.rotation = (state.rotation + 1) % 4;
-    e.target.textContent = `🔄 ${state.rotation * 90}°`;
-    state.dirty = true;
-    showToast(`रोटेशन: ${state.rotation * 90}°`);
-  });
-
-  document.getElementById('btn-top-mirror').addEventListener('click', (e) => {
-    state.mirror = !state.mirror;
-    e.target.classList.toggle('active', state.mirror);
-    state.dirty = true;
-    showToast(state.mirror ? 'मिरर मोड चालू 🪞' : 'मिरर मोड बंद');
-  });
-
-  function setScreenLock(lock) {
-    state.locked = lock;
-    container.classList.toggle('is-locked', lock);
-    if (lock) {
-      clearTimeout(hudTimer);
-      drawer.classList.remove('open');
-      voiceBox.classList.remove('open');
-    } else {
-      showHudAndStartTimer();
-    }
-    showToast(lock ? 'स्क्रीन लॉक 🔒' : 'स्क्रीन अनलॉक 🔓');
-  }
-  document.getElementById('btn-top-lock').addEventListener('click', () => setScreenLock(true));
-  document.getElementById('unlock-btn').addEventListener('click', () => setScreenLock(false));
-
-  // =========================================================================
-  // Settings Drawer Wiring (Edge-to-Edge Curved TV Mode on Landscape)
-  // =========================================================================
-  function setActivePill(groupSel, attr, val) {
-    document.querySelectorAll(`${groupSel} .btn`).forEach(b => {
-      b.classList.toggle('active', b.getAttribute(attr) == val);
-    });
-  }
-
-  document.querySelectorAll('#hud-time-pills .btn').forEach(b => {
-    b.addEventListener('click', () => {
-      state.hudTimeout = parseInt(b.dataset.htime);
-      setActivePill('#hud-time-pills', 'data-htime', state.hudTimeout);
-      showToast(`आइकन रूकने का समय: ${state.hudTimeout / 1000} सेकंड`);
-    });
-  });
-
-  async function applyOrientationMode(mode) {
-    state.orientMode = mode;
-    container.classList.remove('force-landscape', 'force-portrait');
-    if (mode === 'landscape') container.classList.add('force-landscape');
-    if (mode === 'portrait') container.classList.add('force-portrait');
-
-    const label = mode === 'auto' ? 'Auto' : (mode === 'landscape' ? 'Landscape' : 'Portrait');
-    document.getElementById('btn-orient').textContent = `View: ${label}`;
-    resizeCanvas();
-
-    if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
-      try {
-        if (mode === 'auto') screen.orientation.unlock();
-        else await screen.orientation.lock(mode);
-      } catch (_) {}
-    }
-  }
-
-  function setProjection(val) {
-    state.projection = val;
-    setActivePill('#proj-pills', 'data-proj', val);
-    if (val === 4) {
-      applyOrientationMode('landscape');
-      showToast('📺 कर्व टी.वी. मोड (दोनों किनारे फुल) चालू!');
-    }
-    state.dirty = true;
-  }
-
-  function setAnaglyph(val) {
-    state.anaglyph = val;
-    setActivePill('#anaglyph-pills', 'data-ana', val);
-    state.dirty = true;
-  }
-
-  function setSrcLayout(val) {
-    state.srcLayout = val;
-    setActivePill('#src-pills', 'data-src', val);
-    state.dirty = true;
-  }
-
-  document.querySelectorAll('#proj-pills .btn').forEach(b => b.addEventListener('click', () => setProjection(parseInt(b.dataset.proj))));
-  document.querySelectorAll('#anaglyph-pills .btn').forEach(b => b.addEventListener('click', () => setAnaglyph(parseInt(b.dataset.ana))));
-  document.querySelectorAll('#src-pills .btn[data-src]').forEach(b => b.addEventListener('click', () => setSrcLayout(parseInt(b.dataset.src))));
-
-  document.getElementById('sl-curve').addEventListener('input', (e) => {
-    state.curveDepth = parseFloat(e.target.value);
-    document.getElementById('val-curve').textContent = state.curveDepth.toFixed(2);
-    if (state.projection !== 4) setProjection(4);
-    state.dirty = true;
-  });
-
-  document.getElementById('btn-swap-eyes').addEventListener('click', (e) => {
-    state.swapEyes = !state.swapEyes;
-    e.target.classList.toggle('active', state.swapEyes);
-    state.dirty = true;
-  });
-
-  const presets = {
-    standard: { hdr: 0.0,  vivid: 0.0,  contrast: 1.0,  bright: 0.0,  sharp: 0.0 },
-    hdr:      { hdr: 0.65, vivid: 0.45, contrast: 1.08, bright: 0.02, sharp: 0.35 },
-    vivid:    { hdr: 0.85, vivid: 0.95, contrast: 1.15, bright: 0.03, sharp: 0.55 },
-    ultra:    { hdr: 1.25, vivid: 1.25, contrast: 1.22, bright: 0.04, sharp: 0.85 }
-  };
-
-  function syncSliders() {
-    document.getElementById('sl-hdr').value = state.hdr;
-    document.getElementById('val-hdr').textContent = state.hdr.toFixed(2);
-    document.getElementById('sl-vivid').value = state.vivid;
-    document.getElementById('val-vivid').textContent = state.vivid.toFixed(2);
-    document.getElementById('sl-contrast').value = state.contrast;
-    document.getElementById('val-contrast').textContent = state.contrast.toFixed(2);
-    document.getElementById('sl-bright').value = state.brightness;
-    document.getElementById('val-bright').textContent = state.brightness.toFixed(2);
-    document.getElementById('sl-sharp').value = state.sharpness;
-    document.getElementById('val-sharp').textContent = state.sharpness.toFixed(2);
-  }
-
-  document.querySelectorAll('#preset-pills .btn').forEach(b => {
-    b.addEventListener('click', () => {
-      Object.assign(state, presets[b.dataset.preset]);
-      setActivePill('#preset-pills', 'data-preset', b.dataset.preset);
-      syncSliders();
-      state.dirty = true;
-    });
-  });
-
-  [
-    ['sl-hdr', 'hdr', 'val-hdr'],
-    ['sl-vivid', 'vivid', 'val-vivid'],
-    ['sl-contrast', 'contrast', 'val-contrast'],
-    ['sl-bright', 'brightness', 'val-bright'],
-    ['sl-sharp', 'sharpness', 'val-sharp']
-  ].forEach(([id, key, valId]) => {
-    document.getElementById(id).addEventListener('input', (e) => {
-      state[key] = parseFloat(e.target.value);
-      document.getElementById(valId).textContent = state[key].toFixed(2);
-      state.dirty = true;
-    });
-  });
-
-  function updateFitButton() {
-    const fitBtn = document.getElementById('btn-fit');
-    fitBtn.textContent = state.coverFit ? 'Fit: Cover (Fill)' : 'Fit: Contain';
-    fitBtn.classList.toggle('active', state.coverFit);
-  }
-
-  document.getElementById('btn-fit').addEventListener('click', () => {
-    state.coverFit = !state.coverFit;
-    updateFitButton();
-    state.dirty = true;
-  });
-
-  async function cycleOrientation() {
-    const modes = ['auto', 'landscape', 'portrait'];
-    const nextMode = modes[(modes.indexOf(state.orientMode) + 1) % modes.length];
-    await applyOrientationMode(nextMode);
-    const label = nextMode === 'auto' ? 'Auto' : (nextMode === 'landscape' ? 'Landscape' : 'Portrait');
-    showToast(`ओरिएंटेशन: ${label}`);
-  }
-  document.getElementById('btn-orient').addEventListener('click', cycleOrientation);
-
-  function syncVolumeUI() {
-    const volPct = Math.round(video.volume * 100);
-    document.getElementById('vol-bar').value = video.volume;
-    document.getElementById('val-vol').textContent = `${volPct}%`;
-    document.getElementById('btn-mute').textContent = video.muted ? '🔇 Mute: On' : '🔊 Mute: Off';
-  }
-
-  document.getElementById('btn-mute').addEventListener('click', () => {
-    video.muted = !video.muted;
-    syncVolumeUI();
-  });
-
-  document.getElementById('vol-bar').addEventListener('input', (e) => {
-    video.volume = parseFloat(e.target.value);
-    video.muted = video.volume === 0;
-    syncVolumeUI();
-  });
-
-  drawerSpeed.addEventListener('change', (e) => { video.playbackRate = parseFloat(e.target.value); });
-
-  document.getElementById('btn-loop').addEventListener('click', (e) => {
-    video.loop = !video.loop;
-    e.target.textContent = video.loop ? '🔁 Loop: On' : '🔁 Loop: Off';
-    e.target.classList.toggle('active', video.loop);
-  });
-
-  // =========================================================================
-  // Fullscreen Mode: Auto-Fill Entire Screen
-  // =========================================================================
-  async function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      await container.requestFullscreen();
-      if (state.orientMode !== 'auto' && screen.orientation && screen.orientation.lock) {
-        try { await screen.orientation.lock(state.orientMode); } catch (_) {}
-      }
-    } else {
-      await document.exitFullscreen();
-    }
-  }
-  document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
-
-  document.addEventListener('fullscreenchange', () => {
-    const isFs = !!document.fullscreenElement;
-    if (isFs) {
-      preFsCoverFit = state.coverFit;
-      state.coverFit = true;
-      document.getElementById('btn-fs').textContent = '⛶ बाहर निकलें';
-    } else {
-      state.coverFit = preFsCoverFit;
-      document.getElementById('btn-fs').textContent = '⛶ फुलस्क्रीन';
-    }
-    updateFitButton();
-    resizeCanvas();
-    state.dirty = true;
-  });
-
-  document.getElementById('drawer-snapshot').addEventListener('click', () => {
-    if (state.sourceType === 'none') return;
-    const link = document.createElement('a');
-    link.download = `lion-player-${Date.now()}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    showToast('स्नैपशॉट सेव हो गया!');
-  });
-
-  document.getElementById('drawer-demo').addEventListener('click', startDemoStream);
-
-  // =========================================================================
-  // Hidden Left (Picture Light/Dark) & Right (Volume) Swipe + Tap Gestures
-  // =========================================================================
-  let lastTapTime = 0;
-  let tapTimer = null;
-
-  canvas.addEventListener('pointerdown', (e) => {
-    if (state.locked) return;
-    state.isDragging = true;
-    state.dragMoved = false;
-    state.gestureMode = null;
-    state.startX = e.clientX;
-    state.startY = e.clientY;
-    state.lastX = e.clientX;
-    state.lastY = e.clientY;
-    state.startBright = state.brightness;
-    state.startVol = video.muted ? 0 : video.volume;
-    canvas.setPointerCapture(e.pointerId);
-  });
-
-  canvas.addEventListener('pointermove', (e) => {
-    if (state.locked || !state.isDragging) return;
-    const rect = canvas.getBoundingClientRect();
-    const totalDx = e.clientX - state.startX;
-    const totalDy = e.clientY - state.startY;
-    const dx = e.clientX - state.lastX;
-    const dy = e.clientY - state.lastY;
-    state.lastX = e.clientX;
-    state.lastY = e.clientY;
-
-    if (!state.dragMoved && Math.hypot(totalDx, totalDy) > 8) {
-      state.dragMoved = true;
-      const xRatio = (state.startX - rect.left) / Math.max(rect.width, 1);
-      const isVertical = Math.abs(totalDy) >= Math.abs(totalDx);
-      const isVR = (state.projection === 1 || state.projection === 2 || state.projection === 3);
-
-      if (!isVR) {
-        if (isVertical) state.gestureMode = xRatio < 0.5 ? 'bright' : 'vol';
-      } else {
-        if (isVertical && (xRatio < 0.18 || xRatio > 0.82)) {
-          state.gestureMode = xRatio < 0.5 ? 'bright' : 'vol';
-        } else {
-          state.gestureMode = 'vr';
-        }
-      }
-    }
-
-    if (state.gestureMode === 'bright') {
-      const delta = -totalDy / Math.max(rect.height * 0.65, 120);
-      state.brightness = Math.max(-0.5, Math.min(0.5, state.startBright + delta));
-      document.getElementById('sl-bright').value = state.brightness;
-      document.getElementById('val-bright').textContent = state.brightness.toFixed(2);
-      state.dirty = true;
-      const pct = Math.round((state.brightness + 0.5) * 100);
-      showGesture(`${state.brightness >= 0 ? '☀️ लाइट' : '🌙 डार्क'}: ${pct}%`, pct);
-    } else if (state.gestureMode === 'vol') {
-      const delta = -totalDy / Math.max(rect.height * 0.65, 120);
-      const newVol = Math.max(0, Math.min(1, state.startVol + delta));
-      video.volume = newVol;
-      video.muted = newVol === 0;
-      syncVolumeUI();
-      const pct = Math.round(newVol * 100);
-      showGesture(`${pct === 0 ? '🔇' : '🔊'} वॉल्यूम: ${pct}%`, pct);
-    } else if (state.gestureMode === 'vr' && (state.projection === 1 || state.projection === 2 || state.projection === 3)) {
-      state.yaw -= dx * 0.0045;
-      state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch - dy * 0.0045));
-      state.dirty = true;
-    }
-  });
-
-  canvas.addEventListener('pointerup', (e) => {
-    if (state.locked) return;
-    state.isDragging = false;
-    state.gestureMode = null;
-    if (state.dragMoved) return;
-
-    const now = performance.now();
-    const rect = canvas.getBoundingClientRect();
-    const xRatio = (e.clientX - rect.left) / rect.width;
-
-    if (now - lastTapTime < 260) {
-      clearTimeout(tapTimer);
-      lastTapTime = 0;
-      if (xRatio < 0.35) seekDelta(-10);
-      else if (xRatio > 0.65) seekDelta(10);
-      else togglePlay();
-    } else {
-      lastTapTime = now;
-      tapTimer = setTimeout(() => {
-        if (container.classList.contains('hud-hidden')) {
-          showHudAndStartTimer();
-        } else {
-          hideHudImmediately();
-        }
-      }, 260);
-    }
-  });
-
-  canvas.addEventListener('wheel', (e) => {
-    if (!state.locked && (state.projection === 1 || state.projection === 2 || state.projection === 3)) {
-      e.preventDefault();
-      state.fov = Math.max(30, Math.min(115, state.fov + e.deltaY * 0.05));
-      state.dirty = true;
-    }
-  }, { passive: false });
-
-  function onDeviceOrient(e) {
-    if (!state.gyroEnabled || e.alpha == null) return;
-    state.yaw = -(e.alpha * Math.PI) / 180;
-    state.pitch = Math.max(-1.45, Math.min(1.45, ((e.beta - 90) * Math.PI) / 180));
-    state.dirty = true;
-  }
-
-  document.getElementById('btn-gyro').addEventListener('click', async (e) => {
-    if (!state.gyroEnabled && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
-    }
-    state.gyroEnabled = !state.gyroEnabled;
-    e.target.textContent = state.gyroEnabled ? 'Gyro: On' : 'Gyro: Off';
-    e.target.classList.toggle('active', state.gyroEnabled);
-    if (state.gyroEnabled) window.addEventListener('deviceorientation', onDeviceOrient);
-    else window.removeEventListener('deviceorientation', onDeviceOrient);
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (state.locked || e.target.tagName === 'INPUT') return;
-    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-    else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
-    else if (e.key === 's' || e.key === 'S') toggleDrawer();
-    else if (e.key === 'v' || e.key === 'V') toggleVoiceAssistant();
-    else if (e.key === 'ArrowRight') seekDelta(10);
-    else if (e.key === 'ArrowLeft') seekDelta(-10);
-    else if (e.key === 'n' || e.key === 'N') nextVideo();
-  });
-})();
-</script>
-<style>
-.lion-icon{display:none!important}
-#settings-drawer{right:12px!important;max-width:calc(100vw - 24px)!important}
-</style><script>
-setTimeout(function(){
-var drawer=document.getElementById('settings-drawer');
-if(!drawer)return;
-var secs=drawer.querySelectorAll('.drawer-section');
-var menu=document.createElement('div');
-menu.id='feature-menu';
-menu.style.cssText='display:flex;flex-direction:column;gap:8px';
-secs.forEach(function(s){
-var h=s.querySelector('h3');
-var b=document.createElement('button');
-b.className='btn';
-b.textContent='▶ '+(h?h.textContent:'सेटिंग्स');
-b.style.cssText='justify-content:flex-start;padding:12px;font-size:0.9rem';
-b.onclick=function(){
-menu.style.display='none';
-secs.forEach(function(x){x.style.display='none'});
-s.style.display='block';
+  if(!barsOn&&!v.paused){showBars();return}
+  toggle();showBars();
 };
-menu.appendChild(b);
-s.style.display='none';
-});
-var header=drawer.querySelector('.drawer-header');
-header.after(menu);
-header.querySelector('span').style.cursor='pointer';
-header.querySelector('span').onclick=function(){
-secs.forEach(function(x){x.style.display='none'});
-menu.style.display='flex';
-};
-},500);
-</script><script>
-setTimeout(function(){
-var canvas=document.getElementById('gl-canvas');
-var tx=0,ty=0,dep=1;
-function apply(){canvas.style.transform='translate('+tx+'px,'+ty+'px) scale('+dep+')';}
-var bar=document.createElement('div');
-bar.style.cssText='position:fixed;top:16px;left:16px;z-index:60;display:flex;gap:8px';
-[['🔄 रोटेशन','btn-top-rotate'],['🔒 लॉक','btn-top-lock']].forEach(function(x){
-var b=document.createElement('button');b.className='btn';b.textContent=x[0];
-b.onclick=function(){var t=document.getElementById(x[1]);if(t)t.click();};
-bar.appendChild(b);
-});
-document.body.appendChild(bar);
-var secs=document.querySelectorAll('#settings-drawer .drawer-section');
-var s3d=null;
-secs.forEach(function(s){if(s.textContent.includes('एनाग्लिफ़'))s3d=s;});
-if(!s3d)return;
-var box=document.createElement('div');
-box.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px';
-function add(txt,fn){
-var b=document.createElement('button');b.className='btn';b.textContent=txt;
-b.style.justifyContent='center';b.onclick=fn;box.appendChild(b);
-}
-add('Depth − कम',function(){dep=Math.max(0.9,dep-0.02);apply();});
-add('Depth + ज्यादा',function(){dep=Math.min(1.2,dep+0.02);apply();});
-add('L/R आँख बदलें',function(){var t=document.getElementById('btn-swap-eyes');if(t)t.click();});
-add('बीच में लाओ',function(){tx=0;ty=0;dep=1;apply();});
-add('◀ बाएँ खिसकाओ',function(){tx-=10;apply();});
-add('दाएँ खिसकाओ ▶',function(){tx+=10;apply();});
-add('▲ ऊपर खिसकाओ',function(){ty-=10;apply();});
-add('नीचे खिसकाओ ▼',function(){ty+=10;apply();});
-s3d.appendChild(box);
-},800);
-</script><style>
-.btn{padding:13px 16px!important;font-size:0.95rem!important;font-weight:700!important;color:#fff!important;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06))!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:14px!important;backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,229,255,.35),inset 0 1px 0 rgba(255,255,255,.7);text-shadow:0 1px 3px #000}
-.btn:active{transform:scale(.96)}
-#settings-drawer{background:rgba(10,18,35,.72)!important;backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.35)!important}
-</style>
-<script>
-setTimeout(function(){
-var fs=document.createElement('button');
-fs.className='btn';fs.textContent='⛶';
-fs.style.cssText='position:fixed;right:16px;bottom:90px;z-index:60;font-size:1.4rem!important;padding:12px 16px!important';
-fs.onclick=function(){
-if(document.fullscreenElement)document.exitFullscreen();
-else document.documentElement.requestFullscreen();
-};
-document.body.appendChild(fs);
-var drawer=document.getElementById('settings-drawer');
-var sec=document.createElement('div');
-sec.className='drawer-section';sec.style.display='none';
-sec.innerHTML='<h3>🔄 कनवर्टर</h3>'+
-'<input type="file" id="conv-file" accept="video/*" style="width:100%;color:#fff;margin:8px 0">'+
-'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
-'<button class="btn" id="conv-webm">WebM में बदलो</button>'+
-'<button class="btn" id="conv-3d">2D → 3D SBS</button>'+
-'<button class="btn" id="conv-ana">SBS → Anaglyph</button>'+
-'<button class="btn" id="conv-norm">Normal करो</button></div>'+
-'<p id="conv-msg" style="color:#ffd54f;font-size:.85rem"></p>';
-drawer.appendChild(sec);
-var menu=document.getElementById('feature-menu');
-if(menu){
-var b=document.createElement('button');
-b.className='btn';b.textContent='▶ 🔄 कनवर्टर';
-b.style.cssText='justify-content:flex-start;padding:12px';
-b.onclick=function(){
-menu.style.display='none';
-drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none'});
-sec.style.display='block';
-};
-menu.appendChild(b);
-}
-function clickMode(t){
-drawer.querySelectorAll('button').forEach(function(x){if(x.textContent.includes(t))x.click();});
-}
-document.getElementById('conv-3d').onclick=function(){clickMode('3D SBS');};
-document.getElementById('conv-ana').onclick=function(){clickMode('Dubois');};
-document.getElementById('conv-norm').onclick=function(){clickMode('Normal');};
-document.getElementById('conv-webm').onclick=function(){
-var f=document.getElementById('conv-file').files[0];
-var msg=document.getElementById('conv-msg');
-if(!f){msg.textContent='पहले ऊपर से वीडियो चुनो दोस्त';return;}
-msg.textContent='बदल रहा है... वीडियो चलने दो, बंद मत करो';
-var v=document.createElement('video');
-v.src=URL.createObjectURL(f);v.muted=false;
-var c=document.createElement('canvas');
-v.onloadedmetadata=function(){
-c.width=v.videoWidth;c.height=v.videoHeight;
-var ctx=c.getContext('2d');
-var rec=new MediaRecorder(c.captureStream(30),{mimeType:'video/webm'});
-var chunks=[];
-rec.ondataavailable=function(e){chunks.push(e.data);};
-rec.onstop=function(){
-var a=document.createElement('a');
-a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
-a.download='lion-converted.webm';a.click();
-msg.textContent='हो गया दोस्त ✅ Download हो गया';
-};
-(function draw(){ctx.drawImage(v,0,0);if(!v.ended)requestAnimationFrame(draw);})();
-rec.start();v.play();
-v.onended=function(){rec.stop();};
-};
-};
-},900);
-</script><style>
-.btn{padding:8px 11px!important;font-size:0.8rem!important;border-radius:11px!important;width:auto!important;height:auto!important;min-height:0!important;flex:0 0 auto!important;white-space:nowrap}
-#controls,.controls,.control-bar,.controls-bar,#control-bar{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:6px!important}
-#settings-drawer .btn{white-space:normal;text-align:center;justify-content:center}
-#settings-drawer .drawer-section>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
-#feature-menu{display:flex!important;flex-direction:column!important}
-#feature-menu .btn{width:100%!important;justify-content:flex-start!important;text-align:left}
-</style><script>
-setTimeout(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('फुलस्क्रीन'))b.textContent='⛶';
-if(b.textContent.trim()==='⛶'&&b.style.position==='fixed')b.remove();
-});
-var drawer=document.getElementById('settings-drawer');
-drawer.querySelectorAll('.drawer-section').forEach(function(s){
-if(s.querySelector('h3')&&s.querySelector('h3').textContent.includes('कनवर्टर'))s.remove();
-});
-var menu=document.getElementById('feature-menu');
-if(menu)menu.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('कनवर्टर'))b.remove();
-});
-var sec=document.createElement('div');
-sec.className='drawer-section';sec.style.display='none';
-sec.innerHTML='<h3>🗣️ भाषा कनवर्टर</h3>'+
-'<textarea id="lang-in" rows="3" placeholder="यहाँ लिखो या 🎤 बोलो" style="width:100%;border-radius:10px;padding:8px"></textarea>'+
-'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">'+
-'<select id="lang-from" class="btn"><option value="hi">हिंदी</option><option value="en">English</option><option value="ur">उर्दू</option><option value="bn">बंगाली</option><option value="ta">तमिल</option><option value="te">तेलुगु</option><option value="mr">मराठी</option><option value="gu">गुजराती</option><option value="pa">पंजाबी</option></select>'+
-'<select id="lang-to" class="btn"><option value="en">English</option><option value="hi">हिंदी</option><option value="ur">उर्दू</option><option value="bn">बंगाली</option><option value="ta">तमिल</option><option value="te">तेलुगु</option><option value="mr">मराठी</option><option value="gu">गुजराती</option><option value="pa">पंजाबी</option></select></div>'+
-'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
-'<button class="btn" id="lang-go">🔄 बदलो</button>'+
-'<button class="btn" id="lang-mic">🎤 बोलो</button>'+
-'<button class="btn" id="lang-speak">🔊 सुनो</button>'+
-'<button class="btn" id="lang-swap">⇄ उल्टा करो</button></div>'+
-'<p id="lang-out" style="color:#7CFC00;font-size:1rem;margin-top:8px"></p>';
-drawer.appendChild(sec);
-if(menu){
-var b=document.createElement('button');
-b.className='btn';b.textContent='▶ 🗣️ भाषा कनवर्टर';
-b.style.cssText='justify-content:flex-start;padding:12px;width:100%';
-b.onclick=function(){
-menu.style.display='none';
-drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none'});
-sec.style.display='block';
-};
-menu.appendChild(b);
-}
-var out=document.getElementById('lang-out');
-document.getElementById('lang-go').onclick=function(){
-var t=document.getElementById('lang-in').value.trim();
-if(!t){out.textContent='पहले कुछ लिखो दोस्त';return;}
-out.textContent='बदल रहा है...';
-var f=document.getElementById('lang-from').value;
-var to=document.getElementById('lang-to').value;
-fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+f+'|'+to)
-.then(function(r){return r.json();})
-.then(function(d){out.textContent=d.responseData.translatedText;})
-.catch(function(){out.textContent='इंटरनेट से नहीं जुड़ा दोस्त';});
-};
-document.getElementById('lang-speak').onclick=function(){
-if(!out.textContent)return;
-var u=new SpeechSynthesisUtterance(out.textContent);
-u.lang=document.getElementById('lang-to').value+'-IN';
-speechSynthesis.speak(u);
-};
-document.getElementById('lang-swap').onclick=function(){
-var f=document.getElementById('lang-from'),t=document.getElementById('lang-to');
-var v=f.value;f.value=t.value;t.value=v;
-};
-document.getElementById('lang-mic').onclick=function(){
-var R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){out.textContent='इस ब्राउज़र में 🎤 नहीं है दोस्त';return;}
-var r=new R();
-r.lang=document.getElementById('lang-from').value+'-IN';
-r.onresult=function(e){document.getElementById('lang-in').value=e.results[0][0].transcript;};
-r.start();out.textContent='बोलो दोस्त, सुन रहा हूँ...';
-};
-},1200);
-</script><style>
-#feature-menu{flex-direction:column}
-</style>
-<script>
-setTimeout(function(){
-var lion=document.createElement('div');
-lion.innerHTML='<div style="font-size:3in;line-height:1;filter:grayscale(1) brightness(1.7) contrast(1.2);text-shadow:0 0 25px silver">🦁</div><div style="font-size:1.1rem;font-weight:900;letter-spacing:4px;background:linear-gradient(silver,#fff,silver);-webkit-background-clip:text;color:transparent">MAKE IN INDIA</div>';
-lion.style.cssText='position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:.9';
-//document.body.appendChild(lion);
-var vid=document.querySelector('video');
-if(vid){vid.addEventListener('play',function(){lion.style.display='none';});
-vid.addEventListener('pause',function(){lion.style.display='flex';});}
-var drawer=document.getElementById('settings-drawer');
-drawer.querySelectorAll('.drawer-section').forEach(function(s){
-if(s.textContent.includes('भाषा कनवर्टर'))s.remove();
-});
-var menu=document.getElementById('feature-menu');
-if(menu)menu.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('भाषा कनवर्टर'))b.remove();
-});
-var langs=[['hi','हिंदी'],['en','English'],['ur','उर्दू'],['bn','बंगाली'],['ta','तमिल'],['te','तेलुगु'],['mr','मराठी'],['gu','गुजराती'],['pa','पंजाबी'],['kn','कन्नड़'],['ml','मलयालम'],['or','ओड़िया'],['as','असमिया'],['ne','नेपाली'],['sa','संस्कृत'],['sd','सिंधी'],['ks','कश्मीरी'],['mai','मैथिली'],['doi','डोगरी'],['kok','कोंकणी'],['mni','मणिपुरी'],['sat','संथाली'],['ar','अरबी'],['fr','फ्रेंच'],['de','जर्मन'],['es','स्पेनिश'],['ru','रूसी'],['zh','चीनी'],['ja','जापानी'],['ko','कोरियाई']];
-function opts(sel){return langs.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===sel?' selected':'')+'>'+l[1]+'</option>';}).join('');}
-var sec=document.createElement('div');
-sec.className='drawer-section';sec.style.display='none';
-sec.innerHTML='<h3>🗣️ भाषा कनवर्टर</h3>'+
-'<textarea id="lc-in" rows="3" placeholder="यहाँ लिखो, अपने आप बदलेगा" style="width:100%;border-radius:10px;padding:9px;font-size:1rem"></textarea>'+
-'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">'+
-'<select id="lc-from" class="btn">'+opts('hi')+'</select>'+
-'<select id="lc-to" class="btn">'+opts('en')+'</select></div>'+
-'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
-'<button class="btn" id="lc-go">🔄 अभी बदलो</button>'+
-'<button class="btn" id="lc-mic">🎤 बोलो</button>'+
-'<button class="btn" id="lc-speak">🔊 पढ़कर सुनाओ</button>'+
-'<button class="btn" id="lc-swap">⇄ उल्टा करो</button></div>'+
-'<div id="lc-out" style="color:#7CFC00;font-size:1.1rem;margin-top:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:9px;min-height:44px"></div>';
-drawer.appendChild(sec);
-if(menu){
-var b=document.createElement('button');
-b.className='btn';b.textContent='▶ 🗣️ भाषा कनवर्टर';
-b.style.cssText='justify-content:flex-start;padding:12px;width:100%';
-b.onclick=function(){
-menu.style.setProperty('display','none','important');
-drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none';});
-sec.style.display='block';
-};
-menu.appendChild(b);
-var head=drawer.querySelector('.drawer-header span');
-if(head)head.onclick=function(){
-drawer.querySelectorAll('.drawer-section').forEach(function(x){x.style.display='none';});
-menu.style.setProperty('display','flex','important');
-};
-}
-var inp=document.getElementById('lc-in'),out=document.getElementById('lc-out');
-var timer=null;
-function translate(){
-var t=inp.value.trim();if(!t){out.textContent='';return;}
-out.textContent='⚡ बदल रहा है...';
-var f=document.getElementById('lc-from').value;
-var to=document.getElementById('lc-to').value;
-fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+f+'&tl='+to+'&dt=t&q='+encodeURIComponent(t))
-.then(function(r){return r.json();})
-.then(function(d){out.textContent=d[0].map(function(x){return x[0];}).join('');})
-.catch(function(){out.textContent='इंटरनेट नहीं जुड़ा दोस्त';});
-}
-inp.oninput=function(){clearTimeout(timer);timer=setTimeout(translate,500);};
-document.getElementById('lc-from').onchange=translate;
-document.getElementById('lc-to').onchange=translate;
-document.getElementById('lc-go').onclick=translate;
-document.getElementById('lc-swap').onclick=function(){
-var f=document.getElementById('lc-from'),t=document.getElementById('lc-to');
-var v=f.value;f.value=t.value;t.value=v;
-inp.value=out.textContent;translate();
-};
-document.getElementById('lc-speak').onclick=function(){
-if(!out.textContent)return;
-speechSynthesis.cancel();
-var u=new SpeechSynthesisUtterance(out.textContent);
-u.lang=document.getElementById('lc-to').value+'-IN';u.rate=0.95;
-speechSynthesis.speak(u);
-};
-document.getElementById('lc-mic').onclick=function(){
-var R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){out.textContent='Chrome में खोलो दोस्त, 🎤 वहीं चलता है';return;}
-var r=new R();
-r.lang=document.getElementById('lc-from').value+'-IN';
-r.interimResults=true;
-r.onresult=function(e){
-inp.value=e.results[0][0].transcript;
-if(e.results[0].isFinal)translate();
-};
-r.onerror=function(){out.textContent='🎤 अनुमति दो दोस्त';};
-r.start();out.textContent='🎤 बोलो दोस्त...';
-};
-},1500);
-</script><!--<script>
-setTimeout(function(){
-var old=document.getElementById('silver-lion');
-if(old)old.remove();
-var lion=document.createElement('div');
-lion.id='silver-lion';
-lion.innerHTML='<div style="font-size:260px;line-height:1.05;filter:grayscale(1) brightness(2.2) contrast(1.1);text-shadow:0 0 35px #fff,0 0 70px silver">🦁</div>'+
-'<div style="font-size:22px;font-weight:900;letter-spacing:5px;color:#e8e8e8;text-shadow:0 0 12px silver,0 2px 4px #000">MAKE IN INDIA</div>';
-lion.style.cssText='position:fixed;left:0;right:0;top:18%;z-index:45;display:flex;flex-direction:column;align-items:center;pointer-events:none';
-document.body.appendChild(lion);
-var vid=document.querySelector('video');
-if(vid){
-vid.addEventListener('play',function(){lion.style.display='none';});
-vid.addEventListener('pause',function(){lion.style.display='flex';});
-}
-},1700);
-</script><script>
-setTimeout(function(){
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-lion.innerHTML='<img src="https://image.pngaaa.com/558/1098558-middle.png" style="width:3in;max-width:85vw;filter:grayscale(1) brightness(1.9) contrast(1.15) drop-shadow(0 0 22px silver)">'+
-'<div style="font-size:22px;font-weight:900;letter-spacing:5px;color:#e8e8e8;text-shadow:0 0 12px silver,0 2px 4px #000;margin-top:6px">MAKE IN INDIA</div>';
-},1900);
-</script><script>
-setTimeout(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('सेटिंग्स')||b.textContent.includes('AI वॉइस')){
-b.style.cssText+=';opacity:1!important;color:#fff!important;font-weight:900!important;background:linear-gradient(135deg,rgba(0,229,255,.55),rgba(255,255,255,.25))!important;border:2px solid #00e5ff!important;box-shadow:0 0 18px #00e5ff,inset 0 1px 0 #fff!important;text-shadow:0 1px 3px #000!important';
-}
-});
-var title=null;
-document.querySelectorAll('*').forEach(function(e){
-if(e.children.length===0&&e.textContent.trim()==='लायन प्लेयर')title=e;
-});
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-lion.style.top='30%';
-lion.style.pointerEvents='none';
-lion.innerHTML='<img id="lion-img" src="https://www.seekpng.com/png/detail/871-8718860_india-to-pace-up-its-textile-export-make.png" style="width:3in;max-width:88vw;filter:grayscale(1) brightness(1.8) drop-shadow(0 0 22px silver)">';
-var box=document.createElement('div');
-box.style.cssText='position:fixed;left:0;right:0;top:63%;z-index:46;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-weight:700;text-shadow:0 1px 3px #000';
-var colors=[['silver','#c0c0c0'],['gold','#ffd700'],['orange','#ff8c00'],['cyan','#00e5ff'],['green','#00ff66'],['pink','#ff4fd8'],['red','#ff3333'],['white','#ffffff']];
-function row(label,fn){
-var r=document.createElement('div');
-r.style.cssText='display:flex;align-items:center;gap:7px';
-r.innerHTML='<span>'+label+'</span>';
-colors.forEach(function(c){
-var d=document.createElement('button');
-d.style.cssText='width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:'+c[1]+';box-shadow:0 0 10px '+c[1];
-d.onclick=function(){fn(c[0],c[1]);};
-r.appendChild(d);
-});
-box.appendChild(r);
-}
-row('🦁 शेर रंग',function(name,hex){
-var img=document.getElementById('lion-img');
-var f={
-silver:'grayscale(1) brightness(1.8)',
-gold:'sepia(1) saturate(4) hue-rotate(5deg) brightness(1.2)',
-orange:'sepia(1) saturate(6) hue-rotate(-15deg)',
-cyan:'sepia(1) saturate(5) hue-rotate(140deg)',
-green:'sepia(1) saturate(5) hue-rotate(70deg)',
-pink:'sepia(1) saturate(6) hue-rotate(280deg)',
-red:'sepia(1) saturate(7) hue-rotate(-35deg)',
-white:'grayscale(1) brightness(2.6)'
-}[name];
-img.style.filter=f+' drop-shadow(0 0 22px '+hex+')';
-});
-row('लायन प्लेयर रंग',function(name,hex){
-if(title){title.style.color=hex;title.style.textShadow='0 0 16px '+hex;}
-});
-document.body.appendChild(box);
-var vid=document.querySelector('video');
-if(vid){
-vid.addEventListener('play',function(){box.style.display='none';});
-vid.addEventListener('pause',function(){box.style.display='flex';});
-}
-},2100);
-</script><script>
-setTimeout(function(){
-var img=document.getElementById('lion-img');
-if(img){
-img.src='https://icon2.kisspng.net/ki4/2nj/kwsaq8qpty4j.webp';
-img.style.width='3.4in';
-img.style.clipPath='inset(17% 0 7% 0)';
-img.style.filter='grayscale(1) brightness(1.35) contrast(1.15) drop-shadow(0 0 18px silver)';
-}
-var panel=null;
-document.querySelectorAll('div').forEach(function(d){
-if(d.textContent.includes('शेर रंग')&&d.textContent.includes('लायन प्लेयर रंग')&&d.style.top==='63%')panel=d;
-});
-if(!panel)return;
-panel.style.cssText='position:fixed;left:14px;top:62px;z-index:61;display:none;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:rgba(10,18,35,.78);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);box-shadow:0 0 20px rgba(0,229,255,.4);color:#fff;font-weight:700;transform:scale(.88);transform-origin:top left';
-var btn=document.createElement('button');
-btn.className='btn';btn.textContent='🎨 रंग';
-btn.style.cssText='position:fixed;left:208px;top:16px;z-index:61';
-btn.onclick=function(){
-panel.style.display=(panel.style.display==='flex')?'none':'flex';
-};
-document.body.appendChild(btn);
-},2300);
-</script><style>
-#silver-lion{opacity:0}
-</style>
-<script>
-setTimeout(function(){
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-var src='https://image.pngaaa.com/558/1098558-middle.png';
-lion.innerHTML='<div id="lion-img" style="position:relative;width:3in;max-width:88vw;height:2.05in;filter:grayscale(1) brightness(1.45) contrast(1.15) drop-shadow(0 0 18px silver)">'+
-'<img src="'+src+'" style="position:absolute;left:0;top:0;width:100%;clip-path:inset(0 0 56% 0)">'+
-'<img src="'+src+'" style="position:absolute;left:0;top:-0.28in;width:100%;clip-path:inset(56% 0 0 0)">'+
-'</div>';
-lion.style.opacity='1';
-lion.style.transition='opacity .5s';
-},2500);
-</script><script>
-setTimeout(function(){
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-var src='https://w7.pngwing.com/pngs/853/487/png-transparent-make-in-india-logo.png';
-lion.style.top='44%';
-lion.style.transform='translateY(-50%)';
-lion.innerHTML='<div id="lion-img" style="position:relative;width:4.5in;max-width:96vw;height:3in;filter:grayscale(1) brightness(1.5) contrast(1.15) drop-shadow(0 0 20px silver)">'+
-'<img src="'+src+'" style="position:absolute;left:0;top:0;width:100%;clip-path:inset(0 0 56% 0)">'+
-'<img src="'+src+'" style="position:absolute;left:0;top:-0.42in;width:100%;clip-path:inset(56% 0 0 0)">'+
-'</div>';
-lion.style.opacity='1';
-},2700);
-</script><script>
-setTimeout(function(){
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-lion.style.top='44%';
-lion.style.transform='translateY(-50%)';
-lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6in;max-width:97vw;mix-blend-mode:screen;filter:drop-shadow(0 0 20px silver)">';
-lion.style.opacity='1';
-},2800);
-</script><script>
-setTimeout(function(){
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6in;max-width:97vw;display:block;-webkit-mask-image:radial-gradient(ellipse 72% 88% at 50% 50%,black 62%,transparent 98%);mask-image:radial-gradient(ellipse 72% 88% at 50% 50%,black 62%,transparent 98%)">'+
-'<div style="text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;margin-top:-8px;text-shadow:0 0 16px silver">LION-PLAYER</div>';
-lion.style.opacity='1';
-},2900);
-</script><script>
-setTimeout(function(){
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-lion.style.background='radial-gradient(circle at 50% 45%,#0a1428,#02040a 75%)';
-lion.style.isolation='isolate';
-lion.style.overflow='visible';
-lion.innerHTML='<img id="lion-img" src="IMG-20261227-WA0270.webp" style="width:6in;max-width:97vw;display:block;mix-blend-mode:screen">'+
-'<div id="lion-player-text" style="position:relative;z-index:5;text-align:center;color:silver;font-size:30px;font-weight:900;letter-spacing:6px;margin-top:4px;text-shadow:0 0 16px currentColor">LION-PLAYER</div>';
-lion.style.opacity='1';
-document.querySelectorAll('img,svg').forEach(function(e){
-if(e.id!=='lion-img'&&!lion.contains(e))e.style.display='none';
-});
-document.querySelectorAll('body *').forEach(function(e){
-var t=(e.textContent||'').trim();
-if((t==='🦁'||t==='🦁🦁')&&!lion.contains(e))e.style.display='none';
-});
-document.querySelectorAll('body *').forEach(function(e){
-if((e.textContent||'').indexOf('लायन प्लेयर रंग')>-1&&e.children.length>3){
-Array.prototype.forEach.call(e.children,function(d){
-d.addEventListener('click',function(){
-var c=getComputedStyle(d).backgroundColor;
-var txt=document.getElementById('lion-player-text');
-if(txt&&c&&c!=='rgba(0, 0, 0, 0)')txt.style.color=c;
-});
-});
-}
-});
-},3200);
-</script><script>
-(function(){
-var m=document.querySelector('meta[name=viewport]');
-if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}
-m.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';
-var s=document.createElement('style');
-s.textContent='html,body{overflow:hidden!important;position:fixed!important;width:100%!important;height:100%!important;touch-action:none!important}#silver-lion,#silver-lion *{animation:none!important;transition:none!important}';
-document.head.appendChild(s);
-var cover=document.createElement('div');
-cover.style.cssText='position:fixed;inset:0;background:#02040a;z-index:99998';
-document.body.appendChild(cover);
-var n=0;
-var t=setInterval(function(){
-document.querySelectorAll('img,svg').forEach(function(e){
-if(e.id!=='lion-img')e.style.display='none';
-});
-if(++n>14){clearInterval(t);cover.remove();}
-},250);
-})();
-</script><script>
-(function(){
-var done=false;
-var t=setInterval(function(){
-var img=document.getElementById('lion-img');
-if(!img||done||!img.complete||!img.naturalWidth)return;
-done=true;clearInterval(t);
-var c=document.createElement('canvas');
-c.width=img.naturalWidth;c.height=img.naturalHeight;
-var x=c.getContext('2d');
-x.drawImage(img,0,0);
-var d=x.getImageData(0,0,c.width,c.height);
-for(var i=0;i<d.data.length;i+=4){
-var r=d.data[i],g=d.data[i+1],b=d.data[i+2];
-var a=Math.max(r,g,b);
-d.data[i+3]=a;
-if(a>0){d.data[i]=r*255/a;d.data[i+1]=g*255/a;d.data[i+2]=b*255/a;}
-}
-x.putImageData(d,0,0);
-img.style.mixBlendMode='normal';
-img.src=c.toDataURL('image/png');
-var lion=document.getElementById('silver-lion');
-if(lion)lion.style.background='transparent';
-},300);
-})();
-</script><script>
-(function(){
-var im=new Image();
-im.onload=function(){
-var c=document.createElement('canvas');
-c.width=im.naturalWidth;c.height=im.naturalHeight;
-var x=c.getContext('2d');x.drawImage(im,0,0);
-var d=x.getImageData(0,0,c.width,c.height);
-for(var i=0;i<d.data.length;i+=4){
-var r=d.data[i],g=d.data[i+1],b=d.data[i+2];
-var a=Math.max(r,g,b);
-if(a<20){d.data[i+3]=0;}
-else{d.data[i+3]=a;d.data[i]=r*255/a;d.data[i+1]=g*255/a;d.data[i+2]=b*255/a;}
-}
-x.putImageData(d,0,0);
-var url=c.toDataURL('image/png');
-var t=setInterval(function(){
-var img=document.getElementById('lion-img');
-if(!img)return;
-clearInterval(t);
-img.src=url;
-img.style.setProperty('background','transparent','important');
-img.style.setProperty('box-shadow','none','important');
-var e=img.parentElement;
-while(e&&e!==document.body){
-e.style.setProperty('background','transparent','important');
-e.style.setProperty('box-shadow','none','important');
-e.style.setProperty('border','none','important');
-e=e.parentElement;
-}
-},300);
-};
-im.src='IMG-20261227-WA0270.webp';
-})();
-</script><style>
-#silver-lion::before,#silver-lion::after{content:none!important;display:none!important;background:transparent!important}
-</style>
-<script>
-(function(){
-function killPatch(){
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-var lr=lion.getBoundingClientRect();
-document.querySelectorAll('body *').forEach(function(e){
-if(e.id==='lion-img'||e.id==='lion-player-text')return;
-var r=e.getBoundingClientRect();
-var bg=getComputedStyle(e).backgroundColor;
-if(r.width>innerWidth*0.9&&r.height>60&&r.height<innerHeight*0.6&&r.top<lr.bottom&&r.bottom>lr.top&&bg!=='rgba(0, 0, 0, 0)'){
-e.style.setProperty('background','transparent','important');
-e.style.setProperty('box-shadow','none','important');
-}
-});
-}
-setInterval(killPatch,500);
-history.pushState({lion:0},'');
-var videoOpen=false;
-setInterval(function(){
-var v=document.querySelector('video');
-var open=!!(v&&(v.currentSrc||v.src)&&v.getBoundingClientRect().width>100&&getComputedStyle(v).display!=='none');
-if(open&&!videoOpen){videoOpen=true;history.pushState({lion:2},'');}
-if(!open)videoOpen=false;
-},500);
-window.addEventListener('popstate',function(){
-var v=document.querySelector('video');
-if(videoOpen&&v){
-videoOpen=false;
-v.pause();
-var e=v;
-while(e&&e!==document.body){
-if(getComputedStyle(e).position==='fixed'){e.style.display='none';break;}
-e=e.parentElement;
-}
-v.style.display='none';
-history.pushState({lion:1},'');
-return;
-}
-var homeBtn=null;
-document.querySelectorAll('button,div,span,a').forEach(function(e){
-var t=(e.textContent||'').trim();
-if(t==='🏠'||t==='होम'||t==='Home')homeBtn=e;
-});
-var lion=document.getElementById('silver-lion');
-var homeVisible=lion&&lion.getBoundingClientRect().width>100&&getComputedStyle(lion).display!=='none';
-if(homeBtn&&!homeVisible){
-homeBtn.click();
-history.pushState({lion:0},'');
-}else if(!homeVisible){
-history.pushState({lion:0},'');
-}else{
-history.back();
-}
-});
-})();
-</script><script>
-(function(){
-setInterval(function(){
-document.querySelectorAll('body *').forEach(function(e){
-if(getComputedStyle(e).zIndex==='99998')e.remove();
-});
-var lion=document.getElementById('silver-lion');
-if(!lion)return;
-var r=lion.getBoundingClientRect();
-var e=document.elementFromPoint(8,r.top+r.height/2);
-while(e&&e!==document.body&&e!==lion){
-e.style.setProperty('background','transparent','important');
-e.style.setProperty('box-shadow','none','important');
-e=e.parentElement;
-}
-lion.style.setProperty('box-shadow','none','important');
-},400);
-var level=0,videoOpen=false;
-history.pushState({trap:1},'');
-document.addEventListener('click',function(ev){
-var t=ev.target;
-if(t.id==='lion-player-text'||t.id==='lion-img'){
-level=1;
-var lion=document.getElementById('silver-lion');
-var r=lion.getBoundingClientRect();
-lion.style.pointerEvents='none';
-var under=document.elementFromPoint(r.left+r.width/2,r.top+r.height*0.65);
-lion.style.pointerEvents='auto';
-if(under&&under!==t)under.click();
-}
+document.addEventListener('touchstart',e=>{
+  if(e.target.closest('.bar'))showBars();
 },true);
-setInterval(function(){
-var v=document.querySelector('video');
-var open=!!(v&&(v.currentSrc||v.src)&&v.getBoundingClientRect().width>100&&getComputedStyle(v).display!=='none');
-if(open&&!videoOpen){videoOpen=true;level=2;}
-if(!open&&videoOpen)videoOpen=false;
-},400);
-window.addEventListener('popstate',function(){
-if(level===2){
-level=1;videoOpen=false;
-var v=document.querySelector('video');
-if(v){v.pause();v.style.display='none';
-var e=v.parentElement;
-while(e&&e!==document.body){if(getComputedStyle(e).position==='fixed'){e.style.display='none';break;}e=e.parentElement;}}
-history.pushState({trap:1},'');
-}else if(level===1){
-level=0;
-document.querySelectorAll('button,div,span,a').forEach(function(e){
-var t=(e.textContent||'').trim();
-if(t==='🏠'||t==='होम')e.click();
+v.addEventListener('pause',showBars);
+v.addEventListener('play',showBars);
+$('f').addEventListener('click',()=>$('f').value='');
+$('f').addEventListener('change',()=>{
+  showBars();
+  setTimeout(()=>v.play().catch(()=>{}),400);
 });
-history.pushState({trap:1},'');
-}
-});
-})();
-</script><script>
-(function(){
-var leaving=false;
-function push(){history.pushState(null,'',location.href);}
-push();
-window.addEventListener('popstate',function(e){
-e.stopImmediatePropagation();
-if(leaving){history.back();return;}
-var cont=document.getElementById('player-container');
-var overlay=document.getElementById('drop-overlay');
-var video=document.getElementById('video-el');
-var pl=document.getElementById('playlist-panel');
-var drawer=document.getElementById('settings-drawer');
-var voice=document.getElementById('voice-box');
-if(drawer&&drawer.classList.contains('open')){drawer.classList.remove('open');push();return;}
-if(voice&&voice.classList.contains('open')){voice.classList.remove('open');push();return;}
-if(document.fullscreenElement){document.exitFullscreen();push();return;}
-if(cont&&!cont.classList.contains('is-home')&&pl&&pl.classList.contains('collapsed')){
-if(video)video.pause();
-cont.classList.remove('hud-hidden');
-pl.classList.remove('collapsed');
-if(overlay){overlay.classList.add('hidden');overlay.style.display='none';}
-push();return;
-}
-if(cont&&!cont.classList.contains('is-home')){
-cont.classList.add('is-home');
-if(overlay){overlay.classList.remove('hidden');overlay.style.display='flex';}
-push();return;
-}
-leaving=true;history.back();
-},true);
-})();
-</script><script>
-document.getElementById('video-el').addEventListener('play',function(){document.getElementById('playlist-panel').classList.add('collapsed');});
-</script><script>
-setInterval(function(){var v=document.getElementById('video-el');var p=document.getElementById('playlist-panel');if(v&&p&&!v.paused&&v.currentTime>0)p.classList.add('collapsed');},300);
-</script><script>
-var b=document.createElement('button');b.innerText='⬅';b.style.cssText='position:fixed;top:10px;left:10px;z-index:99999;width:42px;height:42px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:22px;display:none;';document.body.appendChild(b);
-setInterval(function(){var v=document.getElementById('video-el');b.style.display=(v&&!v.paused)?'block':'none';},300);
-b.onclick=function(){var v=document.getElementById('video-el');var p=document.getElementById('playlist-panel');if(v)v.pause();if(p){p.classList.remove('collapsed');p.style.display='block';p.scrollIntoView();}if(document.fullscreenElement)document.exitFullscreen();};
-</script><script>
-var b2=document.createElement('button');b2.innerText='⬅';b2.style.cssText='position:fixed;top:60px;left:10px;z-index:2147483647;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:red;color:#fff;font-size:24px;';document.body.appendChild(b2);
-b2.onclick=function(){var v=document.getElementById('video-el');var p=document.getElementById('playlist-panel');if(v)v.pause();if(p){p.classList.remove('collapsed');p.style.display='block';p.scrollIntoView();}};
-</script><style>
-body.curve-on #player-container{transform:scale(.93);border-radius:28px;overflow:hidden;position:relative;z-index:2;box-shadow:0 0 35px rgba(192,192,192,.45)}
-.curve-layer{position:fixed;inset:3.5vh 3.5vw;border:2px solid rgba(192,192,192,.75);border-radius:28px;background:linear-gradient(135deg,rgba(192,192,192,.16),rgba(0,0,0,.05));pointer-events:none;z-index:1;display:none}
-body.curve-on .curve-layer{display:block}
-</style>
-<script>
-[-15,-10,-5,5,10,15].forEach(function(a,i){
-var d=document.createElement('div');
-d.className='curve-layer';
-d.style.transform='perspective(900px) rotateY('+a+'deg) scale('+(1.015+i*0.012)+')';
-document.body.appendChild(d);
-});
-function addCurveButton(){
-if(document.getElementById('curve-btn'))return;
-var rows=[].slice.call(document.querySelectorAll('button,summary,div')).filter(function(e){
-return e.textContent.indexOf('भाषा कनवर्टर')>-1 && e.textContent.length<60;
-}).sort(function(a,b){return a.textContent.length-b.textContent.length;});
-if(!rows.length)return;
-var row=rows[0].closest('button,summary')||rows[0];
-var btn=row.cloneNode(false);
-btn.removeAttribute('id');
-btn.id='curve-btn';
-btn.style.width='100%';
-btn.style.cursor='pointer';
-function show(on){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(on?'ON':'OFF');}
-function setCurve(on){
-document.body.classList.toggle('curve-on',on);
-localStorage.setItem('curveScreen',on?'1':'0');
-show(on);
-}
-btn.onclick=function(e){e.preventDefault();e.stopPropagation();setCurve(!document.body.classList.contains('curve-on'));};
-row.parentNode.insertBefore(btn,row.nextSibling);
-setCurve(localStorage.getItem('curveScreen')==='1');
-}
-addCurveButton();
-setTimeout(addCurveButton,1000);
-</script><style>
-body.curve-on #player-container{transform:scale(.93);border-radius:28px;overflow:hidden;position:relative;z-index:2}
-.curve-layer{position:fixed;inset:3.5vh 3.5vw;border:2px solid rgba(192,192,192,.75);border-radius:28px;pointer-events:none;z-index:1;display:none}
-body.curve-on .curve-layer{display:block}
-</style>
-<script>
-if(!document.querySelector('.curve-layer')){
-[-15,-10,-5,5,10,15].forEach(function(a,i){
-var d=document.createElement('div');
-d.className='curve-layer';
-d.style.transform='perspective(900px) rotateY('+a+'deg) scale('+(1.015+i*0.012)+')';
-document.body.appendChild(d);
-});
-}
-function addCurve2(){
-if(document.getElementById('curve-btn2'))return;
-var rows=[].slice.call(document.querySelectorAll('button,summary')).filter(function(e){
-return e.textContent.indexOf('कनवर्टर')>-1;
-}).sort(function(a,b){return a.textContent.length-b.textContent.length;});
-if(!rows.length)return;
-var row=rows[0];
-var target=row.closest('details')||row;
-var btn=document.createElement('button');
-btn.id='curve-btn2';
-btn.className=row.className;
-btn.style.width='100%';
-btn.style.marginTop='8px';
-btn.style.padding='12px';
-btn.style.textAlign='left';
-btn.style.cursor='pointer';
-function show(){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(document.body.classList.contains('curve-on')?'ON':'OFF');}
-btn.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.toggle('curve-on');show();};
-target.parentNode.insertBefore(btn,target.nextSibling);
-show();
-}
-addCurve2();
-setInterval(addCurve2,1000);
-</script><script>
-function addCurve3(){
-if(document.getElementById('curve-btn3'))return;
-var heads=[].slice.call(document.querySelectorAll('*')).filter(function(e){
-return e.children.length===0 && e.textContent.indexOf('सभी प्लेयर सेटिंग्स')>-1;
-});
-if(!heads.length)return;
-var panel=heads[0].parentElement;
-while(panel && panel.querySelectorAll('div,button').length<6)panel=panel.parentElement;
-if(!panel)return;
-var btn=document.createElement('button');
-btn.id='curve-btn3';
-btn.style.cssText='width:100%;margin-top:10px;padding:14px;text-align:left;border-radius:12px;border:1px solid silver;background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer';
-function show(){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(document.body.classList.contains('curve-on')?'ON':'OFF');}
-btn.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.toggle('curve-on');show();};
-panel.appendChild(btn);
-show();
-}
-addCurve3();
-setInterval(addCurve3,1000);
-</script><script>
-function addCurve4(){
-if(document.getElementById('curve-btn4'))return;
-var heads=[].slice.call(document.querySelectorAll('*')).filter(function(e){
-return e.textContent.indexOf('सभी प्लेयर सेटिंग्स')>-1 && e.textContent.length<40;
-}).sort(function(a,b){return a.textContent.length-b.textContent.length;});
-if(!heads.length)return;
-var panel=heads[0].parentElement;
-while(panel && panel.querySelectorAll('div,button').length<6)panel=panel.parentElement;
-if(!panel)return;
-var btn=document.createElement('button');
-btn.id='curve-btn4';
-btn.style.cssText='width:100%;margin-top:10px;padding:14px;text-align:left;border-radius:12px;border:1px solid silver;background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer';
-function show(){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(document.body.classList.contains('curve-on')?'ON':'OFF');}
-btn.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.toggle('curve-on');show();};
-panel.appendChild(btn);
-show();
-}
-addCurve4();
-setInterval(addCurve4,1000);
-</script><script>alert('CURVE TEST');</script>-->
---><style>
-</style><script>
-let lionZoom=1.35,lionDist=0;
-function lionApply(){document.querySelectorAll('canvas,video').forEach(e=>{e.style.setProperty('transform','scale(1.06,'+lionZoom+')','important');e.style.transformOrigin='center'})}
-//setInterval(lionApply,700);
-addEventListener('touchmove',e=>{let t=e.touches[0];if(e.touches.length==1&&t.clientX>innerWidth*.35&&t.clientX<innerWidth*.65){e.stopPropagation();if(lionDist)lionZoom=Math.max(.6,Math.min(2.4,lionZoom+(lionDist-t.clientY)*.003));lionDist=t.clientY;lionApply()}},{passive:true,capture:true});
-addEventListener('touchend',()=>lionDist=0);setInterval(()=>{document.querySelectorAll('div').forEach(d=>{let t=d.innerText||'';if(t.startsWith('प्लेलिस्ट >')){let p=d;while(p.parentElement&&p.offsetWidth<340)p=p.parentElement;p.style.setProperty('display','none','important')}if(t.includes('सभी प्लेयर सेटिंग्स')&&d.offsetWidth>250&&d.offsetWidth<600){d.style.setProperty('width','2in','important');d.style.left='auto';d.style.right='0';d.style.top='0';d.style.bottom='0'}})},800);setInterval(()=>{document.querySelectorAll('div,img').forEach(e=>{let t=(e.innerText||'')+' '+(e.alt||'')+' '+(e.src||'');if((t.includes('MAKE')&&t.includes('INDIA'))||(/lion|logo|splash/i.test(t)&&e.offsetWidth>120)){e.style.setProperty('display','none','important');if(e.parentElement&&(e.parentElement.innerText||'').includes('MAKE'))e.parentElement.style.setProperty('display','none','important')}})},500);
-//setInterval(()=>{document.querySelectorAll('div,img').forEach(e=>{let t=(e.innerText||'')+' '+(e.alt||'')+' '+(e.src||'');if(t.startsWith('प्लेलिस्ट >')){let p=e;while(p.parentElement&&p.offsetWidth<340)p=p.parentElement;p.style.setProperty('display','none','important')}if(t.includes('सभी प्लेयर सेटिंग्स')&&e.offsetWidth>250&&e.offsetWidth<600){e.style.setProperty('width','2in','important');e.style.left='auto';e.style.right='0'}if((t.includes('MAKE')&&t.includes('INDIA'))||(/lion|logo|splash/i.test(t)&&e.offsetWidth>120)){e.style.setProperty('display','none','important');if(e.parentElement&&(e.parentElement.innerText||'').includes('MAKE'))e.parentElement.style.setProperty('display','none','important')}})},600);</script><style>
-//setInterval(()=>{document.querySelectorAll('div').forEach(e=>{if(e.querySelector('button,video,canvas,input'))e.style.removeProperty('display')})},200);setInterval(()=>{document.querySelectorAll('div,img').forEach(e=>{let t=(e.innerText||'')+' '+(e.alt||'')+' '+(e.src||'');if((t.includes('MAKE')&&t.includes('INDIA'))||(/lion|logo|splash/i.test(t)&&e.offsetWidth>120)){e.style.setProperty('display','none','important');if(e.parentElement&&(e.parentElement.innerText||'').includes('MAKE'))e.parentElement.style.setProperty('display','none','important')}})},500);</script><style>https://anuj8028-ship-it.github.io/Lion-player/?x=42/*lion*/
-</script><style>[id*="playlist" i],[class*="playlist" i]{display:none!important}
-button{padding:4px 9px!important;font-size:12px!important;border-radius:999px!important;min-height:28px!important}
-input[type=range]{width:calc(100% - 36px)!important;margin-left:18px!important;margin-right:18px!important}
-html,body{height:100%!important;overflow:hidden!important;position:fixed!important;inset:0!important}body *{opacity:1!important;visibility:visible!important}body *{opacity:1!important;visibility:visible!important}</style>
-</style><script>
-function addCurve5(){
-if(document.getElementById('curve-btn5'))return;
-var heads=[].slice.call(document.querySelectorAll('*')).filter(function(e){
-return e.textContent.indexOf('सभी प्लेयर सेटिंग्स')>-1 && e.textContent.length<40;
-}).sort(function(a,b){return a.textContent.length-b.textContent.length;});
-if(!heads.length)return;
-var panel=heads[0].parentElement;
-while(panel && panel.querySelectorAll('div,button').length<6)panel=panel.parentElement;
-if(!panel)return;
-var btn=document.createElement('button');
-btn.id='curve-btn5';
-btn.style.cssText='width:100%;margin-top:10px;padding:14px;text-align:left;border-radius:12px;border:1px solid silver;background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer';
-function show(){btn.textContent='▶ कर्व स्क्रीन (Curve Screen): '+(document.body.classList.contains('curve-on')?'ON':'OFF');}
-btn.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.toggle('curve-on');show();};
-panel.appendChild(btn);
-show();
-}
-addCurve5();
-
-</script></body>
-</html>
+showBars();</script><!--<!--<script>(()=>{let d=document.createElement('div');d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:5;display:none';document.body.appendChild(d);let b=document.createElement('button');b.textContent='Lines';b.style.cssText='position:fixed;right:10px;bottom:130px;z-index:99;padding:10px 16px;border-radius:20px;background:#000a;color:#fff;border:1px solid #fff;font-size:15px';document.body.appendChild(b);let p=document.createElement('div');p.style.cssText='position:fixed;right:10px;bottom:180px;z-index:99;background:#111e;color:#fff;padding:12px;border-radius:12px;display:none;width:215px;font:14px sans-serif;line-height:2';p.innerHTML='<label><input type=checkbox id=lnOn> Lines चालू</label><br>रंग <input type=color id=lnC value=#ff0000><br>मोटाई <input type=range id=lnT min=1 max=20 value=3 style=width:120px><br>दूरी <input type=range id=lnG min=15 max=200 value=60 style=width:120px><br>हल्की-गहरी <input type=range id=lnO min=10 max=100 value=80 style=width:100px><br><select id=lnM><option value=v>खड़ी lines</option><option value=h>आड़ी lines</option><option value=b>दोनों</option></select>';document.body.appendChild(p);b.onclick=()=>p.style.display=p.style.display=='none'?'block':'none';let u=()=>{let c=lnC.value,t=+lnT.value,g=Math.max(+lnG.value,t+2),v=`repeating-linear-gradient(90deg,${c} 0 ${t}px,transparent ${t}px ${g}px)`,h=`repeating-linear-gradient(0deg,${c} 0 ${t}px,transparent ${t}px ${g}px)`;d.style.display=lnOn.checked?'block':'none';d.style.opacity=lnO.value/100;d.style.background=lnM.value=='v'?v:lnM.value=='h'?h:v+','+h};p.oninput=u;u();document.getElementById('row2').appendChild(b);b.className='pill';b.style.cssText='';let ui=['top','row2','bot'].map(i=>document.getElementById(i)),tm,show=()=>{ui.forEach(e=>e.style.visibility='');clearTimeout(tm);tm=setTimeout(()=>{if(!v.paused){ui.forEach(e=>e.style.visibility='hidden');p.style.display='none'}},3000)};let last=0;document.addEventListener('touchend',()=>{let n=Date.now();if(n-last<350)show();0;n});ui.forEach(e=>e.addEventListener('click',()=>setTimeout(show,50)));show()})();(()=>{const c=document.getElementById('lnOn');if(!c)return;const box=c.closest('div');const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='लाइन');if(b&&box){b.textContent='line1';b.style.position='static';b.style.display='block';box.prepend(b);}c.parentElement.lastChild.textContent=' line2';document.addEventListener('pointerdown',()=>{if(typeof showBars==='function')showBars();},true);})();(()=>{const c=document.getElementById('lnOn');if(!c)return;const box=c.closest('div');const side=[...document.querySelectorAll('button,div,span')].find(x=>x.textContent.trim()==='लाइन');if(!side||!box)return;const b=[...document.querySelectorAll('button')].find(x=>['Lines','line1'].includes(x.textContent.trim()));if(b){b.textContent='line1';b.style.position='static';b.style.display='block';box.prepend(b);}c.parentElement.lastChild.textContent=' line2';box.style.position='static';box.style.display='block';side.parentElement.appendChild(box);})();(()=>{let rok=false;const bars=()=>document.querySelectorAll('.bar');const dikhao=()=>{barsOn=true;bars().forEach(b=>b.style.display='');clearTimeout(barsT);barsT=setTimeout(()=>{const v=document.querySelector('video');if(v&&!v.paused){barsOn=false;bars().forEach(b=>b.style.display='none');}},3000);};document.addEventListener('pointerdown',e=>{if(!barsOn){rok=true;e.stopPropagation();dikhao();}else dikhao();},true);document.addEventListener('click',e=>{if(rok){rok=false;e.stopPropagation();e.preventDefault();}},true);})();document.addEventListener('pointerdown',()=>{document.querySelectorAll('*').forEach(e=>{if(e.style&&e.style.visibility=='hidden')e.style.visibility='visible';});},true);document.addEventListener('pointerdown',()=>{document.querySelectorAll('*').forEach(e=>{if(e.style&&e.style.visibility=='hidden')e.style.visibility='visible';});},true);document.addEventListener('click',e=>{if(!e.target.closest('button,.bar,select,input,a,#panel')){e.stopPropagation();e.preventDefault();}},true);setInterval(()=>{document.querySelectorAll('input[type=color]').forEach(i=>{let e=i;while(e&&e!==document.body){if(e.style&&e.style.visibility=='hidden')e.style.visibility='visible';e=e.parentElement;}});},500);setInterval(()=>{let i=document.querySelector('input[type=color]');let p=document.getElementById('panel');if(i&&p&&!window.__lb){let e=i;while(e.parentElement&&e.parentElement!==document.body&&e.parentElement.textContent.includes('line1'))e=e.parentElement;window.__lb=e;p.appendChild(e);e.style.position='static';e.style.width='auto';}if(window.__lb){window.__lb.style.display='block';window.__lb.style.visibility='visible';window.__lb.style.opacity='1';}},500);setInterval(()=>{document.querySelectorAll('button,div,span').forEach(b=>{if(b.textContent.trim()=='Lines')b.style.display='none';});},500);(()=>{let d=document.createElement('div');d.id='lpPage';d.style.cssText='position:fixed;inset:0;background:#111;color:#fff;z-index:9998;overflow:auto;text-align:center;font-family:sans-serif;padding:10px;box-sizing:border-box';d.innerHTML=`<div style="position:relative"><div id="lpLion" style="font-size:110px;line-height:1.1">🦁</div><button id="lpColorBtn" style="position:absolute;right:15px;top:35px;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:conic-gradient(red,orange,gold,silver,blue,red);font-size:22px">🎨</button><div id="lpName" style="font-size:34px;font-weight:bold;letter-spacing:3px;color:#d4af37">LION-PLAYER</div></div><div id="lpColors" style="display:none;background:#222;border:1px solid #555;border-radius:12px;padding:10px;margin:10px auto;max-width:520px"></div><div style="display:flex;gap:10px;max-width:520px;margin:14px auto"><button id="lpPhone" style="flex:1;padding:16px;font-size:20px;border-radius:12px;border:1px solid #666;background:#222;color:#fff">📱 Phone</button><button id="lpSd" style="flex:1;padding:16px;font-size:20px;border-radius:12px;border:1px solid #666;background:#222;color:#fff">💾 SD Card</button></div><div id="lpBack2" style="display:none;max-width:520px;margin:6px auto;text-align:left"><button id="lpUp" style="padding:10px 18px;font-size:17px;border-radius:10px;border:1px solid #666;background:#333;color:#fff">⬅ वापस</button> <span id="lpTitle" style="font-size:19px;font-weight:bold"></span></div><div id="lpList" style="max-width:520px;margin:8px auto;text-align:left"></div><input id="lpPick" type="file" webkitdirectory multiple accept="video/*" style="display:none">`;document.body.appendChild(d);let cols=[['लाल','#e53935','sepia(1) saturate(6) hue-rotate(-35deg)'],['नीला','#1e88e5','sepia(1) saturate(5) hue-rotate(175deg)'],['सिल्वर','#c0c0c0','grayscale(1) brightness(1.25)'],['गोल्डन','#d4af37','sepia(1) saturate(4) hue-rotate(5deg)'],['ऑरेंज','#fb8c00','sepia(1) saturate(6) hue-rotate(-15deg)']];let lion=d.querySelector('#lpLion'),name=d.querySelector('#lpName'),box=d.querySelector('#lpColors');function setLion(c){lion.style.filter=c[2]+' drop-shadow(0 0 14px '+c[1]+')';localStorage.lpLion=JSON.stringify(c);}function setName(c){name.style.color=c[1];localStorage.lpName=JSON.stringify(c);}try{if(localStorage.lpLion)setLion(JSON.parse(localStorage.lpLion));if(localStorage.lpName)setName(JSON.parse(localStorage.lpName));}catch(e){}box.innerHTML='<div style="font-size:18px;margin:4px">शेर का रंग</div><div id="lpRow1"></div><div style="font-size:18px;margin:10px 4px 4px">LION-PLAYER का रंग</div><div id="lpRow2"></div>';cols.forEach(c=>{let b1=document.createElement('button');b1.textContent=c[0];b1.style.cssText='margin:4px;padding:10px 14px;border-radius:20px;border:2px solid #fff;background:'+c[1]+';color:#000;font-weight:bold';b1.onclick=()=>setLion(c);box.querySelector('#lpRow1').appendChild(b1);let b2=b1.cloneNode(true);b2.onclick=()=>setName(c);box.querySelector('#lpRow2').appendChild(b2);});d.querySelector('#lpColorBtn').onclick=()=>{box.style.display=box.style.display=='none'?'block':'none';};let pick=d.querySelector('#lpPick'),list=d.querySelector('#lpList'),groups={},cur='';d.querySelector('#lpPhone').onclick=()=>pick.click();d.querySelector('#lpSd').onclick=()=>pick.click();function row(html){let r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:12px;background:#1d1d1d;border:1px solid #444;border-radius:12px;padding:10px;margin:8px 0;cursor:pointer;font-size:17px;word-break:break-all';r.innerHTML=html;list.appendChild(r);return r;}function showFolders(){cur='';d.querySelector('#lpBack2').style.display='none';list.innerHTML='';Object.keys(groups).forEach(f=>{let r=row('<span style="font-size:34px">📁</span><span>'+f+'<br><small style="color:#aaa">'+groups[f].length+' files</small></span>');r.onclick=()=>showFiles(f);});if(!Object.keys(groups).length)list.innerHTML='<div style="text-align:center;color:#aaa;padding:20px">कोई video file नहीं मिली</div>';}function showFiles(f){cur=f;d.querySelector('#lpBack2').style.display='block';d.querySelector('#lpTitle').textContent=f;list.innerHTML='';groups[f].forEach(file=>{let url=URL.createObjectURL(file);let r=row('<video muted preload="metadata" src="'+url+'#t=1" style="width:96px;height:58px;object-fit:cover;background:#000;border-radius:8px"></video><span>'+file.name+'</span>');r.onclick=()=>{let v=document.querySelector('video:not(#lpList video)');if(v){v.src=url;d.style.display='none';back.style.display='block';v.play();}};});}d.querySelector('#lpUp').onclick=showFolders;pick.onchange=()=>{groups={};[...pick.files].filter(f=>f.type.startsWith('video')).forEach(f=>{let p=(f.webkitRelativePath||f.name).split('/');let folder=p.length>2?p[1]:p[0];(groups[folder]=groups[folder]||[]).push(f);});showFolders();};let back=document.createElement('button');back.textContent='⬅ Playlist';back.style.cssText='position:fixed;left:10px;top:10px;z-index:9999;display:none;padding:10px 16px;font-size:16px;border-radius:10px;border:1px solid #888;background:rgba(0,0,0,.65);color:#fff';document.body.appendChild(back);back.onclick=()=>{let v=document.querySelector('video:not(#lpList video)');if(v)v.pause();back.style.display='none';d.style.display='block';if(cur)showFiles(cur);};})();(()=>{let lion=document.getElementById('lpLion');if(!lion)return;lion.innerHTML='<img id="lpLionImg" alt="शेर की photo चुनने के लिए touch करो" style="width:200px;height:200px;object-fit:cover;border-radius:50%;background:#222;color:#fff;font-size:18px">';let img=document.getElementById('lpLionImg');if(localStorage.lpLionImg)img.src=localStorage.lpLionImg;let pick=document.createElement('input');pick.type='file';pick.accept='image/*';pick.style.display='none';document.body.appendChild(pick);lion.onclick=()=>pick.click();pick.onchange=()=>{let f=pick.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{img.src=r.result;try{localStorage.lpLionImg=r.result;}catch(e){}};r.readAsDataURL(f);};})();(()=>{let lion=document.getElementById('lpLion');if(!lion)return;lion.innerHTML='<a id="lpLionLink" href="javascript:void(0)"><img id="lpLionImg" alt="शेर की photo चुनने के लिए touch करो" style="display:block;margin:auto;width:200px;height:200px;object-fit:cover;border-radius:50%;background:#222;color:#fff;font-size:18px"></a>';let img=document.getElementById('lpLionImg');if(localStorage.lpLionImg)img.src=localStorage.lpLionImg;let pick=document.createElement('input');pick.type='file';pick.accept='image/*';pick.style.display='none';document.body.appendChild(pick);document.getElementById('lpLionLink').onclick=()=>pick.click();pick.onchange=()=>{let f=pick.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{img.src=r.result;try{localStorage.lpLionImg=r.result;}catch(e){}};r.readAsDataURL(f);};})();(()=>{let img=document.getElementById('lpLionImg');if(!img)return;img.style.cssText='display:block;margin:auto;width:min(82vw,360px);height:auto;object-fit:contain;border-radius:18px;background:#000';})();(()=>{window.lpFiles=[];document.addEventListener('change',e=>{let t=e.target;if(t&&t.type==='file'&&t.files){[...t.files].forEach(f=>{if(/video|\.mp4|\.mkv|\.webm/i.test(f.type+f.name)&&!window.lpFiles.some(x=>x.name===f.name))window.lpFiles.push(f);});}},true);document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=window.lpFiles.find(x=>x.name===m[0]);if(!f)return;e.preventDefault();e.stopPropagation();let v=document.getElementById('lpPlay');if(!v){v=document.createElement('video');v.id='lpPlay';v.controls=true;v.autoplay=true;v.style.cssText='position:fixed;inset:0;width:100%;height:100%;background:#000;z-index:99999';document.body.appendChild(v);v.ondblclick=()=>{v.pause();v.remove();};}v.src=URL.createObjectURL(f);v.play();},true);})();(()=>{setInterval(()=>{let v=document.getElementById('lpPlay');if(!v||document.getElementById('lpBar'))return;let b=document.createElement('div');b.id='lpBar';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:100000;display:flex;gap:8px;justify-content:center;padding:10px;background:rgba(0,0,0,.75)';let mk=(t,fn)=>{let x=document.createElement('button');x.innerText=t;x.style.cssText='background:#111;color:#f5c542;border:2px solid #f5c542;border-radius:20px;padding:8px 14px;font-size:16px';x.onclick=fn;b.appendChild(x);return x;};mk('✕ बंद',()=>{v.pause();v.remove();b.remove();});let sp=mk('गति 1x',()=>{let a=[0.5,1,1.25,1.5,2];let i=(a.indexOf(v.playbackRate)+1)%a.length;v.playbackRate=a[i];sp.innerText='गति '+a[i]+'x';});mk('पूरा/कट',()=>{v.style.objectFit=v.style.objectFit==='cover'?'contain':'cover';});let lp=mk('दोहराओ',()=>{v.loop=!v.loop;lp.style.background=v.loop?'#f5c542':'#111';lp.style.color=v.loop?'#000':'#f5c542';});document.body.appendChild(b);},500);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f)return;setTimeout(()=>{let o=document.getElementById('lpPlay');if(o){o.pause();o.remove();}let b=document.getElementById('lpBar');if(b)b.remove();let v=document.querySelector('video:not(#lpPlay)');if(!v)return;let p=v;while(p&&p!==document.body){if(getComputedStyle(p).display==='none')p.style.display='block';p=p.parentElement;}v.src=URL.createObjectURL(f);v.scrollIntoView();v.play();},80);},true);})();(()=>{let s=document.createElement('style');s.innerHTML='#lpPlay,#lpBar{display:none!important}';document.head.appendChild(s);document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f)return;setTimeout(()=>{let v=document.querySelector('video:not(#lpPlay)');if(!v)return;let c=v.parentElement;c.style.cssText+=';position:fixed;inset:0;z-index:99998;background:#000;display:block;visibility:visible;opacity:1;transform:none';v.style.cssText+=';width:100%;height:100%;display:block;visibility:visible;opacity:1';v.src=URL.createObjectURL(f);v.play();},120);},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;if(!/\.(mp4|mkv|webm)/i.test(el.innerText||''))return;setTimeout(()=>{let v=document.querySelector('video:not(#lpPlay)');if(!v)return;let c=v.parentElement;c.style.position='relative';c.style.inset='auto';c.style.zIndex='auto';let a=c;while(a.parentElement&&a.parentElement!==document.body&&!a.querySelector('#lpLion')){a=a.parentElement;if(a.querySelectorAll('button').length>=5)break;}a.style.cssText+=';position:fixed;inset:0;z-index:99997;background:#000;display:block;visibility:visible;opacity:1;transform:none';a.querySelectorAll('*').forEach(x=>{let s=getComputedStyle(x);if(s.opacity==='0')x.style.opacity='1';if(s.visibility==='hidden')x.style.visibility='visible';});a.querySelectorAll('button').forEach(x=>{x.style.visibility='visible';x.style.opacity='1';x.style.pointerEvents='auto';});v.play();},220);},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;if(!/\.(mp4|mkv|webm)/i.test(el.innerText||''))return;setTimeout(()=>{document.querySelectorAll('.bar').forEach(x=>{x.style.cssText+=';display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;left:0;right:0;bottom:0;z-index:100001!important;pointer-events:auto!important';});},350);},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f)return;window.lpLast=f;setTimeout(()=>{let bar=document.querySelector('.bar');let a=bar;while(a&&!a.querySelector('video'))a=a.parentElement;let v=a?a.querySelector('video'):document.querySelector('video');if(!v)return;document.querySelectorAll('video').forEach(x=>{if(x!==v){x.pause();x.style.display='none';}});v.style.cssText+=';display:block;width:100%;height:100%;visibility:visible;opacity:1';v.src=URL.createObjectURL(window.lpLast);v.play();},500);},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f)return;setTimeout(()=>{let v=document.querySelector('video:not(#lpPlay)');if(!v)return;let o=document.getElementById('lpPlay');if(o){o.pause();o.remove();}v.style.cssText+=';display:block!important;width:100%;height:100%;visibility:visible;opacity:1';v.src=URL.createObjectURL(f);v.load();v.play();},650);},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f){void('File nahi mili: '+m[0]);return;}setTimeout(()=>{let v=document.querySelector('video:not(#lpPlay)');void('Video mili: '+(v?(v.id||'bina id'):'nahi')+' | '+f.name);if(!v)return;v.src=URL.createObjectURL(f);v.load();v.play();},900);},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f)return;setTimeout(()=>{let v=document.getElementById('v');v.src=URL.createObjectURL(f);v.load();v.play();setTimeout(()=>{let s=getComputedStyle(v),r=v.getBoundingClientRect();void('ready:'+v.readyState+' time:'+v.currentTime.toFixed(1)+' dur:'+v.duration+' paused:'+v.paused+' op:'+s.opacity+' disp:'+s.display+' size:'+Math.round(r.width)+'x'+Math.round(r.height)+' err:'+(v.error?v.error.code:'no'));},2500);},900);},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();let v=document.getElementById('v');v.querySelectorAll('source').forEach(s=>s.remove());v.src=URL.createObjectURL(f);v.load();v.play();let t=document.querySelector('.ttl,#ttl,.title');if(t)t.textContent=f.name;},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;let m=(el.innerText||'').match(/[^\s]+\.(mp4|mkv|webm)/i);if(!m)return;let f=(window.lpFiles||[]).find(x=>x.name===m[0]);if(!f)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();let v=document.getElementById('v');try{v.srcObject=null;}catch(x){}v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load();v.src=URL.createObjectURL(f);v.load();v.play();},true);})();(()=>{document.addEventListener('click',e=>{let el=e.target.closest('div,li,button,a');if(!el)return;if(!/\.(mp4|mkv|webm)/i.test(el.innerText||''))return;setTimeout(()=>{let v=document.getElementById('v');void(v.outerHTML.slice(0,300)+' || srcObject:'+(!!v.srcObject)+' currentSrc:'+v.currentSrc.slice(0,60));},4000);},true);})();(()=>{let n=0,last='';setInterval(()=>{let f=(window.lpFiles||[])[0];let v=document.getElementById('v');if(!f||!v)return;let k=f.name+f.size;if(k!==last){last=k;n=0;}if(v.readyState>0||n>6)return;n++;try{v.srcObject=null;}catch(x){}v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.src=URL.createObjectURL(f);v.load();v.play();},1200);})();(()=>{setInterval(()=>{let v=document.getElementById('v');if(!v||!v.duration)return;if(v.paused&&v.currentTime<1){v.currentTime=0.1;v.muted=false;v.play();}},1000);})();(()=>{setInterval(()=>{let v=document.getElementById('v');if(!v||!v.duration)return;if(v.paused){v.muted=true;v.play();}else if(v.currentTime>1){v.muted=false;}},800);})();(()=>{let last='';setInterval(()=>{let f=(window.lpFiles||[])[0];if(!f)return;let k=f.name+f.size;['v','v2'].forEach(id=>{let x=document.getElementById(id);if(!x)return;if(x.dataset.k!==k){x.dataset.k=k;try{x.srcObject=null;}catch(e){}x.src=URL.createObjectURL(f);x.load();}if(x.paused){x.muted=true;x.play();}else if(x.currentTime>1&&id==='v'){x.muted=false;}});},900);})();(()=>{setInterval(()=>{['v','v2'].forEach(id=>{let x=document.getElementById(id);if(x)x.style.cssText+=';position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;z-index:50;background:transparent;opacity:1;visibility:visible;filter:none;transform:none';});document.querySelectorAll('.bar,.top,#bar,#top').forEach(b=>{b.style.zIndex='9999';b.style.position='relative';});},900);})(); </script></body></html>
