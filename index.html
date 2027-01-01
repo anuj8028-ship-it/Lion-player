@@ -1,4 +1,27 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="hi"><head><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+#lion-splash{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+#lion-splash img{width:min(92vw,512px);height:auto}
+#lion-splash.hide{opacity:0;pointer-events:none}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var s=document.createElement('div');
+s.id='lion-splash';
+s.innerHTML='<img src="icon-512.png" alt="Lion Player">';
+document.body.appendChild(s);
+setTimeout(function(){s.classList.add('hide');},1800);
+setTimeout(function(){s.remove();},2500);
+});
+if('serviceWorker' in navigator){
+window.addEventListener('load',function(){
+navigator.serviceWorker.register('sw.js');
+});
+}
+</script><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Video Player</title><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
