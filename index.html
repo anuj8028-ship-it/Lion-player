@@ -13,8 +13,8 @@ var s=document.createElement('div');
 s.id='lion-splash';
 s.innerHTML='<img src="icon-512.png" alt="Lion Player">';
 document.body.appendChild(s);
-//setTimeout(function(){s.classList.add('hide');},1800);
-//setTimeout(function(){s.remove();},2500);
+setTimeout(function(){s.classList.add('hide');},1800);
+setTimeout(function(){s.remove();},2500);
 });
 if('serviceWorker' in navigator){
 window.addEventListener('load',function(){
