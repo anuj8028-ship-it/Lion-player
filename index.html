@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded',function(){
 var s=document.createElement('div');
 s.id='lion-splash';
 s.innerHTML='<img src="icon-512.png" alt="Lion Player">';
-document.body.appendChild(s);(function(){s.classList.add('अ');},1800);
+document.body.appendChild(s);setTimeout(function(){s.classList.add('hide');},1800);
 s.style.pointerEvents='none';document.getElementById('panel').style.zIndex='10000';document.addEventListener('change',function(){document.getElementById('panel').style.display='none'});document.addEventListener('change',function(){s.remove();},2500);
 });
 if('serviceWorker' in navigator){
