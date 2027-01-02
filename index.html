@@ -95,7 +95,7 @@ body.locked #unlock{display:block}
 <button onclick="$('subs').style.display='none'">बंद करो</button></div>
 <div id="panel"></div><div id="sub"></div>
 
-<script>window.onerror=e=>alert(e)</script><script>
+<script>window.onerror=e=>console.log(e)</script><script>
 const $=i=>document.getElementById(i),v=$('v'),v2=$('v2');
 let active='Normal',combo='Red/Cyan',vrMode='Plain 3D L/R',curve=18,depth=14,pop=10,motion=false,seeking=false,objUrl='';
 let audioMode='2D',quality='HD',lineColor='',lineW=4,lineO=100;
