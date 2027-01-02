@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded',function(){
 var s=document.createElement('div');
 s.id='lion-splash';
 s.innerHTML='<img src="icon-512.png" alt="Lion Player">';
-document.body.appendChild(s);setTimeout(function(){s.classList.add('hide');},1800);
+document.body.appendChild(s);setTimeout(function(){s.classList.add('hide');},999999);document.addEventListener('click',function(e){var t=(e.target.textContent||'')+(e.target.className||'')+(e.target.id||'');if(/playlist|list|☰/i.test(t))s.classList.add('hide');},true);
+window.addEventListener('load',function(){var img=s.querySelector('img');var box=document.createElement('div');box.innerHTML='🎨 Lion <input type="color" id="lc" value="#f5c542"> 🎨 LION-PLAYER <input type="color" id="tc" value="#ffffff">';box.style.cssText='margin-top:18px;background:#222;color:#fff;padding:10px 14px;border-radius:12px;font-size:15px;pointer-events:auto';s.appendChild(box);document.getElementById('lc').oninput=function(){img.style.filter='drop-shadow(0 0 30px '+this.value+')';localStorage.lc=this.value;};document.getElementById('tc').oninput=function(){var v=this.value;document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&/LION-PLAYER/i.test(e.textContent))e.style.color=v;});localStorage.tc=v;};if(localStorage.lc){var a=document.getElementById('lc');a.value=localStorage.lc;a.oninput();}if(localStorage.tc){var b=document.getElementById('tc');b.value=localStorage.tc;b.oninput();}});
 s.style.pointerEvents='none';document.getElementById('panel').style.zIndex='10000';document.addEventListener('change',function(){document.getElementById('panel').style.display='none'});document.addEventListener('change',function(){s.remove();},2500);
 });
 if('serviceWorker' in navigator){
