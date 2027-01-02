@@ -1,4 +1,4 @@
-const CACHE = 'lion-v7-offline-v99';
+const CACHE = 'lion-v7-offline-v100';
 const FILES = [
   './',
   './index.html',
