@@ -452,3 +452,22 @@ if(localStorage.lionColor){var a=document.getElementById('lionColor');a.value=lo
 if(localStorage.titleColor){var b=document.getElementById('titleColor');b.value=localStorage.titleColor;b.oninput();}
 })();
 </script>
+<script>
+(function(){
+var img=document.querySelector('img[src*="icon-512"]');
+if(!img)return;
+var splash=img.parentElement;
+function show(){
+ splash.classList.remove('hide');
+ splash.style.cssText+=';display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:none;background:transparent;z-index:1';
+}
+show();
+var keep=setInterval(show,300);
+document.addEventListener('click',function(e){
+ var t=(e.target.textContent||'')+' '+(e.target.className||'')+' '+(e.target.id||'');
+ if(/playlist|list|☰|≡/i.test(t)){clearInterval(keep);splash.style.display='none';}
+},true);
+var c=document.getElementById('lionColor');
+if(c)c.addEventListener('input',function(){img.style.filter='drop-shadow(0 0 30px '+this.value+')';});
+})();
+</script>
