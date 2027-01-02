@@ -413,3 +413,42 @@ showBars();</script><!--<!--<script>(()=>{let d=document.createElement('div');d.
 <script>var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9998';d.innerHTML="<img src='icon-512.png' style='width:85%;max-width:500px'>";document.body.appendChild(d);window.lpSet=function(c){var m={'#ff0000':-45,'#00ff00':75,'#0000ff':195,'#ff00ff':235,'#ff8800':-15};d.querySelector('img').style.filter='hue-rotate('+(m[c]||0)+'deg) drop-shadow(0 0 30px '+c+')'};d.onclick=function(){d.style.display='none'};</script>
 <script>setInterval(function(){var d=document.body.lastElementChild;if(d&&d.querySelector('img')){d.style.zIndex='99999';document.body.appendChild(d)}var p=document.getElementById('lpColor');if(p)p.style.zIndex='100000'},500);</script>
 <script>if(window.d){d.onclick=function(){window.hideLion=1;d.style.display='none'}}setInterval(function(){if(window.d&&!window.hideLion){d.style.display='flex';d.style.opacity='1';d.style.visibility='visible';var i=d.querySelector('img');if(i){i.style.opacity='1';i.style.visibility='visible'}}},300);</script>
+<script>
+(function(){
+var lion=null;
+document.querySelectorAll('*').forEach(function(e){
+ if(e.children.length===0 && e.textContent.trim()==='🦁' && parseFloat(getComputedStyle(e).fontSize)>60) lion=e;
+});
+var splash=lion?lion.parentElement:null;
+function showLion(){
+ if(!splash)return;
+ splash.classList.remove('hide');
+ splash.style.cssText+=';display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:none;background:transparent;z-index:1';
+}
+showLion();
+var keep=setInterval(showLion,300);
+document.addEventListener('click',function(e){
+ var t=(e.target.textContent||'')+' '+(e.target.className||'')+' '+(e.target.id||'');
+ if(/playlist|list|☰|≡/i.test(t)){
+   clearInterval(keep);
+   if(splash)splash.style.display='none';
+ }
+},true);
+var box=document.createElement('div');
+box.innerHTML='🎨 Lion <input type="color" id="lionColor" value="#f5c542"><br>🎨 LION-PLAYER <input type="color" id="titleColor" value="#ffffff">';
+box.style.cssText='position:fixed;right:10px;bottom:90px;z-index:9999;background:#222;color:#fff;padding:10px;border-radius:12px;font-size:14px;line-height:2';
+document.body.appendChild(box);
+document.getElementById('lionColor').oninput=function(){
+ if(lion){lion.style.color=this.value;lion.style.textShadow='0 0 35px '+this.value;lion.style.filter='drop-shadow(0 0 25px '+this.value+')';}
+ localStorage.lionColor=this.value;
+};
+document.getElementById('titleColor').oninput=function(){
+ document.querySelectorAll('*').forEach(function(e){
+  if(e.children.length===0 && /LION-PLAYER/i.test(e.textContent)) e.style.color=this.value;
+ }.bind(this));
+ localStorage.titleColor=this.value;
+};
+if(localStorage.lionColor){var a=document.getElementById('lionColor');a.value=localStorage.lionColor;a.oninput();}
+if(localStorage.titleColor){var b=document.getElementById('titleColor');b.value=localStorage.titleColor;b.oninput();}
+})();
+</script>
